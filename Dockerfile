@@ -25,11 +25,11 @@ WORKDIR /app
 # Install uv for deterministic fast dependency install
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-COPY backend/pyproject.toml /app/backend/
-WORKDIR /app/backend
-RUN uv sync --no-dev --no-editable
-
+COPY backend/pyproject.toml backend/uv.lock /app/backend/
 COPY backend/app /app/backend/app
+WORKDIR /app/backend
+RUN uv sync --frozen --no-dev --no-editable
+
 COPY --from=frontend-builder /build/frontend/dist /app/frontend/dist
 
 # Non-root container user for defence hardening
@@ -40,4 +40,4 @@ USER aegis
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
+CMD ["sh", "-c", "/app/backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
