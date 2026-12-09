@@ -4,7 +4,7 @@
 | Document Control | Value |
 |---|---|
 | **Document ID** | `AEGIS-CAAT-SDD` |
-| **Version** | `v1.0.0` (SemVer — tagged `sdd-v1.0.0` in Git) |
+| **Version** | `v1.1.0` (SemVer — tagged `sdd-v1.1.0` in Git) |
 | **Status** | Approved Baseline |
 | **Classification Scope** | `OFFICIAL` / `OFFICIAL-SENSITIVE` (ABAC-Compartmented, OSCAL 1.1.2 Export-Ready) |
 | **Target Cloud Platform** | Google Cloud Platform (GCP) — `europe-west2` (London) |
@@ -15,6 +15,7 @@
 | Version | Date (UTC) | Author / Approver | Summary of Changes | Related ADR / Tag |
 |---|---|---|---|---|
 | `v1.0.0` | `2026-12-09` | Programme Architect / Approved | Initial ratified production architecture synthesizing `aegis-assurance-facilitator`, `mod-caat-cross-domain-assurance-prototype`, and `uk-defence-cyber-assurance-&-risk-hub` on GCP `europe-west2`. | `ADR-0001`..`0003` · `sdd-v1.0.0` |
+| `v1.1.0` | `2026-12-09` | Programme Architect / User Requested | Replaced dark-first slate theme with the official **GOV.UK Design System** visual language (`#0b0c0c` Crown header, `#1d70b8` GOV.UK Blue rule & links, `#ffffff`/`#f3f2f1` surfaces, `#00703c` green primary CTAs, `#ffdd00` yellow focus states, GOV.UK tags/banners, and Crown Copyright footer) while retaining all Aegis layouts and `uk-defence-cyber` dashboards. | `ADR-0004` · `sdd-v1.1.0` |
 
 > [!IMPORTANT]
 > This blueprint synthesizes the strongest architectural, visual, data, and governance patterns from three reference prototypes — `aegis-assurance-facilitator`, `mod-caat-cross-domain-assurance-prototype`, and `uk-defence-cyber-assurance-&-risk-hub` — into a single cohesive, production-grade UK MOD enterprise system designed to compress the full Secure by Design (SbD) assurance loop from months to days.
@@ -47,7 +48,7 @@ The existing UK MOD Cyber Assurance & Accreditation Tooling (CAAT) lifecycle suf
 | **D3** | **Assurance Framework & Multi-System Model** | Unified 3-Layer Model: Conversational Front-Door & Smart Triage → auto-scopes 108 granular controls & required documents → rolls up to 7 JSP 440 Leaflet 5C SbD Principles (`0–5` maturity) & Statement of Assurance (SoA), with Programme/Platform Control & Evidence Inheritance. |
 | **D4** | **Document AI & Staleness** | Full multimodal parsing (PDF, DOCX, architecture diagrams, CycloneDX SBOMs) via Document AI + Vertex AI, clause/page-level control gap mapping, dual staleness engine (calendar expiry + architecture drift), and provenance-guarded guided drafting (`empty → auto-drafted → confirmed`). |
 | **D5** | **Assessor AI Loop & Governance** | Two-Stage Loop: Self-service Delivery Co-Pilot pre-check during drafting + Human-Gated Assessor AI Dispatch (Assessor AI drafts Gap & Remediation Pack on submission; human Assessor approves with 1 click → pushes linked remediation tasks into Project Lead's workspace & dispatches Email/Teams brief). |
-| **D6** | **Look & Feel & Dashboards** | Aegis dark-first defence aesthetic (with Light toggle), branch photography/emblems, and 3-zone header + full re-skinned `uk-defence-cyber` executive dashboard suite upgraded with Verified vs. Self-Attested scoring, SoA/Doc Expiry Timeline, local filters, and slide-over SRO AI Advisor Drawer. |
+| **D6** | **Look & Feel & Dashboards** | **GOV.UK Design System** visual language (`v1.1.0` — `ADR-0004`: `#0b0c0c` Crown header, `#1d70b8` GOV.UK Blue border & links, `#ffffff`/`#f3f2f1` light surfaces, `#00703c` green buttons, `#ffdd00` yellow focus rings, official GOV.UK tags/banners, Crown Copyright footer) applied across Aegis's branch photography/split workspace layouts and `uk-defence-cyber`'s full executive dashboard suite + slide-over SRO AI Advisor Drawer. |
 | **D7** | **External Integrations** | Core MOD Internal Only: Defence Gateway SSO (OIDC/SAML), live CySOC/Tenable/CI-CD telemetry ingestion, Email/Teams notifications, and OSCAL 1.1.2 export (no external contractor login portal; supplier SBOMs/artefacts uploaded by internal MOD teams). |
 | **D8** | **GCP & AI Runtime** | Serverless GCP + Google ADK Multi-Agent Architecture: Cloud Run (Web/API + ADK Agents + async Pub/Sub workers), Cloud SQL PostgreSQL (`pgvector` + ABAC RLS), CMEK Cloud Storage Vault, Document AI, Vertex AI Gemini models in `europe-west2` with VPC-SC & zero data retention. |
 | **D9** | **Lifecycle & Risk Acceptance** | Full Continuous SbD Lifecycle: CADMID/SbD stages (`Initiation → Design → Pre-Live → Assured/Live → Renewal`), immutable versioned submission snapshots, strict 1LA/2LA separation of duties, time-bound SRO SoA & formal Risk Balance Case (RBC) sign-offs, and automated drift/expiry triggers. |
@@ -60,7 +61,7 @@ The existing UK MOD Cyber Assurance & Accreditation Tooling (CAAT) lifecycle suf
 
 | Capability Area | Primary Source Prototype | Exact Elements Adopted | Enhancements for Production |
 |---|---|---|---|
-| **Visual Design System & Shell** | `aegis-assurance-facilitator` | Dark-first `#020617`/`#0f172a` slate surfaces + Light toggle; `Plus Jakarta Sans`, `DM Sans`, `IBM Plex Mono` (`tabular-nums`); 5 UK Defence Branch photography cards (`Army`, `Navy`, `RAF`, `Cyber`, `Space`) + SVG insignias; 6-col asymmetric Front Door bento; 3-zone sticky top nav; viewport-locked split workspace. | Persistent `OFFICIAL-SENSITIVE` classification bar (`mod-caat` / `uk-defence-cyber`); WCAG 2.2 AA focus/reduced-motion compliance; responsive drawer layout for SRO Chatbot. |
+| **Visual Design System & Shell** | **GOV.UK Design System** + `aegis-assurance-facilitator` layouts (`v1.1.0`) | Official GOV.UK Crown header (`#0b0c0c` + `10px` `#1d70b8` rule), Phase Banner, `#f3f2f1` Service Navigation bar, `#ffffff` canvas, `#00703c` primary CTA buttons, `#ffdd00` focus states, official GOV.UK semantic tags, square `0px` geometry, and Crown Copyright footer paired with Aegis's 6-col UK Defence branch photography bento, geometric SVG insignias, and viewport-locked split workspace. | Persistent `OFFICIAL-SENSITIVE` phase/handling strip; strict WCAG 2.2 AA (`19.6:1` text contrast); print-friendly SRO executive views; responsive slide-over SRO Chatbot drawer. |
 | **AI Authoring & Provenance** | `aegis-assurance-facilitator` | Zero-blank-form conversational Co-Pilot; per-field provenance (`empty` / `auto-drafted` / `confirmed`) protecting confirmed facts from silent AI overwrite; explicit plain-English override flag; honest grounding invariant (zero fabricated citations when ungrounded); dual-party mitigations (Inputer Actions vs. Assurer Governance Controls). | Migrate off AI Studio preview `'gemini-4-hydrogen'` to production Vertex AI Gemini models via Google ADK; replace naive `\n{2,}` chunking and 12-passage truncation with Document AI + `pgvector` hybrid RAG; stream responses via SSE. |
 | **Assurance Data Model & Assessor Governance** | `mod-caat-cross-domain-assurance-prototype` | 7 UK MOD JSP 440 Leaflet 5C SbD Principles (`SbD-P1`–`SbD-P7`, `0–5` maturity); Statement of Assurance (SoA) lifecycle & expiry; distinct `1LA`, `2LA (CyDR/CySAAS)`, and `SRO` governance roles; live cATO feed status model; immutable cryptographically hash-chained Audit Trail; strict allow-list OSCAL export & Quarantine validator. | Upgrade to full relational PostgreSQL schema with granular controls, evidence documents, PoA&Ms, and RBCs; full NIST OSCAL 1.1.2 schema conformance (`findings`/`observations`/`back-matter` + real WebCrypto/KMS Ed25519 signing); derive SbD maturity mathematically from granular controls instead of linear slider approximation. |
 | **Executive Dashboards & Control Ergonomics** | `uk-defence-cyber-assurance-&-risk-hub` | Sovereign Posture Radial Dial + 5-Domain Readiness Strip; 4-Col Precision KPI Strip; 5×10 Multi-Domain Control Heatmap with **Discrepancy-Override RAG**; 4-Quadrant **Blindspot Scatter Matrix** (collision-free labels + crosshairs) paired with System Telemetry Dossier; risk-sorted Bottleneck Register; linked PoA&M / RBC Register; 6-tag **Smart Triage** auto-scoping (`AUTO_NOT_APPLICABLE`); Smart Accordion Compression; SME Delegation. | Re-skin in Aegis dark aesthetic; add **Verified vs. Self-Attested** dual scoring, **SoA & Document Expiry Timeline**, historical velocity trends, dashboard-local search/filters, and slide-over SRO Chatbot. |
@@ -389,19 +390,26 @@ Before promoting any prompt, tool, or model update to production, CI/CD runs **`
 
 ## 7. UX Architecture, Visual Design System & Executive Dashboards
 
-### 7.1 Visual Design System (Inherited from `aegis-assurance-facilitator`)
-- **Theme Foundation:** Dark-first default (`#020617` `slate-950` canvas, `#0f172a` `slate-900` crisp `1px` `slate-800` bordered panels, `#0b1220` subtle tactical grid command heroes) with a persistent **Light / Dark mode toggle** (`#f8fafc` / `#ffffff` crisp gov light theme). Zero glassmorphism or decorative clutter.
-- **Persistent Classification Banner:** Slim full-width top bar (`#1E3A5F` Navy for `OFFICIAL` / `#7C2D12` or `#991B1B` accented strip with `amber-300` monospace text for `OFFICIAL-SENSITIVE // UK EYES ONLY` compartment notice) including an explicit handling reminder never to enter `SECRET` / `TOP SECRET` material.
-- **Typography:**
-  - Display Headings: `Plus Jakarta Sans` (`500–700`, tight tracking, balanced wrap).
-  - Body Prose: `DM Sans` (`400–700`).
-  - Technical / Metrics: `IBM Plex Mono` (`tabular-nums`) for all IDs, percentages, CVE counts, SbD maturity scores, policy codes, and cryptographic hashes.
-- **Domain Identity:** All 5 UK Defence Branch photographic assets and geometric 32×32 SVG insignias (`Army` emerald, `Navy` sky, `RAF` indigo, `Cyber` teal, `Space` amber + `Joint` badge).
-- **Accessible RAG Semantics:** Never color-only — every status badge combines icon + color + explicit label (`Verified Green`, `Attention Amber`, `Blindspot / Action Red`, `Risk Accepted Time-Bound`, `Auto-N/A`).
+### 7.1 Visual Design System (GOV.UK Design System — `v1.1.0` / `ADR-0004`)
+- **Theme Foundation (`design-system.service.gov.uk`):** Strictly light-first UK Government digital service styling: `#ffffff` pure white canvas, `#f3f2f1` light grey secondary panels/table headers, `#b1b4b6` hairline borders, `#0b0c0c` primary body text (`19.6:1` contrast), `#505a5f` secondary text, and crisp `0px` square geometry across buttons, cards, tags, and `2px solid #0b0c0c` form inputs.
+- **GOV.UK Header, Phase Banner & Service Navigation:**
+  - Full-width **`#0b0c0c` GOV.UK Black Crown Header** featuring the official Tudor Crown SVG + `GOV.UK` logotype, service title (`Aegis CAAT`), and signature **`10px` solid `#1d70b8` GOV.UK Blue bottom border**.
+  - **GOV.UK Service Navigation Bar** (`#f3f2f1` with `4px` `#1d70b8` active tab underlines) + live ABAC persona switcher.
+  - **GOV.UK Phase & Classification Banner:** `#1d70b8` `BETA` tag alongside persistent **`OFFICIAL-SENSITIVE // UK EYES ONLY`** handling reminder (*never enter SECRET / TOP SECRET material*).
+  - **GOV.UK Crown Copyright Footer** (`#f3f2f1`, `1px solid #b1b4b6` top border) with Ministry of Defence Cyber Assurance attribution.
+- **Official GOV.UK Interactive & Semantic Tokens:**
+  - **Primary CTA:** `#00703c` GOV.UK Green with `2px solid #002d18` bottom shadow (hover `#005a30`).
+  - **Secondary CTA:** `#f3f2f1` with `#0b0c0c` text and `2px solid #929191` bottom shadow.
+  - **Warning / Destructive:** `#d4351c` GOV.UK Red (`2px solid #55150b` shadow).
+  - **Links & Keyboard Focus:** `#1d70b8` underlined links (`#003078` hover) and signature **GOV.UK Yellow `#ffdd00` focus highlight** (`box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c`) across every interactive control.
+  - **GOV.UK Semantic Tags (never color-only):** Green (`#cce2d8`/`#005a30`), Red (`#f6d7d2`/`#942514`), Yellow (`#fff7bf`/`#594d00`), Blue (`#d2e2f1`/`#144e81`), Purple (`#ebd3e8`/`#3d2375`), Grey (`#eeefef`/`#383f43`).
+  - **Inset Text & Notification Banners:** Thick `10px` left border (`#1d70b8` / `#00703c` / `#d4351c` / `#b1b4b6`) for governance alerts, telemetry contradictions, and guidance callouts.
+- **Typography:** Humanist GOV.UK sans-serif (`"GDS Transport", "DM Sans", Arial, sans-serif`) for headings & prose, paired with `IBM Plex Mono` (`tabular-nums`) for control IDs, percentages, CVE counts, SbD maturity scores, policy codes, and cryptographic hashes.
+- **Domain Identity:** Retains all 5 UK Defence Branch photographic assets and geometric 32×32 SVG insignias (`Army`, `Navy`, `RAF`, `Cyber`, `Space` + `Joint`) framed cleanly in GOV.UK square cards.
 
 ### 7.2 Primary Application Views & Component Map
 
-The 3-zone sticky top navigation bar (`Aegis CAAT` wordmark · centered role-aware tabs: `Front Door`, `Portfolio Dashboard`, `Workspace`, `Assessor Workbench`, `Records` · right primary CTA + `SRO Advisor` trigger) hosts four core workspaces:
+The GOV.UK Crown Header + `#f3f2f1` Service Navigation bar (`Front Door`, `Executive Portfolio`, `Facilitator Workspace`, `Assessor Workbench`) hosts four core workspaces plus the slide-over `SRO AI` drawer:
 
 #### View 1 — Front Door & Multi-System Programme Hub (`aegis` + `uk-defence-cyber`)
 - **Programme & Branch Launch Grid:** Aegis's 6-column asymmetric photographic bento (`Army`, `Navy`, `RAF` 3-up; `Cyber`, `Space` 2-up) plus a **"Register Under Existing Programme"** fast-path so multi-system teams immediately inherit parent controls & shared documents.
