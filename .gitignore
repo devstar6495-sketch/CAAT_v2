@@ -1,0 +1,27 @@
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Local databases & secrets
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/uploads/
+.env
+.env.local
+*.tfvars
+!terraform.tfvars.example
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# OS / IDE
+.DS_Store
+.vscode/

@@ -1,0 +1,2129 @@
+{
+  "scoping_tags": [
+    {
+      "id": "MOD_CLOUD_OS",
+      "label": "MOD Cloud (OS Hosting)",
+      "description": "System runs on accredited MOD Cloud OFFICIAL-SENSITIVE landing zones with inherited hyperscaler physical & hypervisor controls.",
+      "trim_summary": "Marks 8 bespoke on-premise facility & physical rack controls as AUTO_NOT_APPLICABLE."
+    },
+    {
+      "id": "CROSS_DOMAIN_DIODE",
+      "label": "Cross-Domain Diode / Guard",
+      "description": "System exchanges telemetry or mission packages across security boundaries via NCSC-approved hardware diodes or content guards.",
+      "trim_summary": "Activates 7 boundary guard, XML/JSON schema validation, and diode inspection controls."
+    },
+    {
+      "id": "TACTICAL_EDGE",
+      "label": "Tactical / Deployed Edge",
+      "description": "System operates on forward-deployed ruggedised nodes with intermittent SATCOM/HF backhaul.",
+      "trim_summary": "Activates 6 disconnected auth cache, local buffer, and zeroise controls."
+    },
+    {
+      "id": "AIRGAPPED_CRYPTO",
+      "label": "Airgapped / Standalone Crypto",
+      "description": "System operates in an airgapped enclave using physical key loaders and offline cryptographic fill.",
+      "trim_summary": "Activates 4 offline key-fill controls and marks 5 public-cloud API controls AUTO_NOT_APPLICABLE."
+    },
+    {
+      "id": "LEGACY_SCADA",
+      "label": "Legacy OT / Platform Bus",
+      "description": "System bridges legacy platform serial buses, MIL-STD-1553, or marine machinery control OT networks.",
+      "trim_summary": "Activates 4 compensating network segmentation controls for unpatchable firmware."
+    },
+    {
+      "id": "DEVSECOPS_PIPELINE",
+      "label": "Containerised DevSecOps CI/CD",
+      "description": "System deploys signed container images via accredited GitOps pipelines with automated SBOM attestation.",
+      "trim_summary": "Activates 5 container signing, admission policy, and SBOM supply-chain controls."
+    }
+  ],
+  "assurance_domains": [
+    {
+      "id": "D01",
+      "code": "GOV",
+      "name": "Governance & Risk Management",
+      "short_name": "Governance",
+      "description": "JSP 604 governance, SRO accountability, Risk Balance Cases, and continuous assurance cadence.",
+      "control_count": 12
+    },
+    {
+      "id": "D02",
+      "code": "AST",
+      "name": "Asset & Configuration Management",
+      "short_name": "Assets & CMDB",
+      "description": "Authoritative CMDB inventory, accredited hardware baselines, and configuration drift detection.",
+      "control_count": 10
+    },
+    {
+      "id": "D03",
+      "code": "IAM",
+      "name": "Identity, PKI & Access Control",
+      "short_name": "Identity & PKI",
+      "description": "MOD PKI smartcard MFA, privileged access management, and joiner-mover-leaver enforcement.",
+      "control_count": 12
+    },
+    {
+      "id": "D04",
+      "code": "NET",
+      "name": "Network & Cross-Domain Boundaries",
+      "short_name": "Network & Guards",
+      "description": "Zero-trust micro-segmentation, cross-domain diodes, and boundary traffic inspection.",
+      "control_count": 12
+    },
+    {
+      "id": "D05",
+      "code": "EPP",
+      "name": "Endpoint Hardening & Patching",
+      "short_name": "Patching & EPP",
+      "description": "Tenable vulnerability scanning, 14-day critical patch SLAs, and CIS/NCSC OS hardening.",
+      "control_count": 10
+    },
+    {
+      "id": "D06",
+      "code": "CRY",
+      "name": "Data Protection & Cryptography",
+      "short_name": "Data & Crypto",
+      "description": "UK sovereign encryption, HSM key lifecycle, and data-at-rest zeroisation.",
+      "control_count": 10
+    },
+    {
+      "id": "D07",
+      "code": "SOC",
+      "name": "Protective Monitoring & CySOC",
+      "short_name": "CySOC & Logging",
+      "description": "Real-time SIEM ingestion, EDR telemetry coverage, and time-synchronised audit trails.",
+      "control_count": 12
+    },
+    {
+      "id": "D08",
+      "code": "SUP",
+      "name": "Supply Chain & Sovereign Assurance",
+      "short_name": "Supply Chain",
+      "description": "DefStan 05-138 supplier compliance, SBOM verification, and third-party remote access.",
+      "control_count": 10
+    },
+    {
+      "id": "D09",
+      "code": "INC",
+      "name": "Incident Response & Resilience",
+      "short_name": "Resilience & IR",
+      "description": "CySOC playbook testing, immutable backups, and degraded-mode continuity.",
+      "control_count": 10
+    },
+    {
+      "id": "D10",
+      "code": "PHY",
+      "name": "Physical, Personnel & Media",
+      "short_name": "Physical & Media",
+      "description": "SC/DV vetting validation, physical rack custody, and sanitisation of removable media.",
+      "control_count": 10
+    }
+  ],
+  "controls": [
+    {
+      "id": "Q1.1",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 1,
+      "title": "Senior Responsible Owner (SRO) Charter",
+      "prompt": "Is a named SRO formally appointed in writing with delegated cyber risk ownership?",
+      "guidance": "Verify signed JSP 604 SRO appointment letter dated within 12 months.",
+      "reference": "JSP 604 \u00a72.1",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.2",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 1,
+      "title": "Accreditation Scope & Boundary Register",
+      "prompt": "Does the System Security Policy accurately reflect the current accredited boundary and connected enclaves?",
+      "guidance": "Cross-check architecture diagram against active enclave interconnections.",
+      "reference": "JSP 604 \u00a72.4",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.3",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 3,
+      "title": "Risk Balance Case (RBC) Governance",
+      "prompt": "Are all accepted residual cyber risks documented in active Risk Balance Cases signed by the DAA?",
+      "guidance": "Every High/Critical unmitigated risk requires a time-bound RBC.",
+      "reference": "JSP 440 \u00a74.2",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.4",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 2,
+      "title": "Continuous Assurance Review Cadence",
+      "prompt": "Are quarterly assurance health checks conducted and minuted between full accreditation cycles?",
+      "guidance": "Inspect last two quarterly review minutes and action trackers.",
+      "reference": "NCSC CAF A1.b",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.5",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 3,
+      "title": "Change Control Security Impact Assessment",
+      "prompt": "Do all major software and topology changes undergo Security Impact Assessment prior to deployment?",
+      "guidance": "Sample recent CAB tickets for DAA/ISO sign-off.",
+      "reference": "JSP 604 \u00a73.1",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.6",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 2,
+      "title": "Cloud Shared Responsibility Matrix",
+      "prompt": "Is the MOD Cloud shared responsibility matrix mapped and signed for inherited OS Sphere controls?",
+      "guidance": "Required when hosting on accredited MOD Cloud OS landing zones.",
+      "reference": "MOD Cloud Policy \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": "Only applicable when MOD_CLOUD_OS hosting tag is active."
+    },
+    {
+      "id": "Q1.7",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 1,
+      "title": "Cross-Domain Security Operating Procedures",
+      "prompt": "Are Cross-Domain SyOPs approved for data release officers operating guard/diode transfers?",
+      "guidance": "Confirm named release officers and escalation paths.",
+      "reference": "NCSC CDS \u00a72",
+      "weight": 3,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": "Auto-trimmed: system does not use CROSS_DOMAIN_DIODE."
+    },
+    {
+      "id": "Q1.8",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 1,
+      "title": "Regulatory & Statutory Compliance Mapping",
+      "prompt": "Are DPA 2018 / UK GDPR and Official Secrets Act obligations mapped to system data holdings?",
+      "guidance": "Check Data Protection Impact Assessment currency.",
+      "reference": "DPA 2018 Pt.3",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.9",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 6,
+      "title": "Penetration Test Remediation Tracking",
+      "prompt": "Are findings from annual CHECK/CREST IT Health Checks tracked to closure within agreed SLAs?",
+      "guidance": "Verify closure evidence for all Critical/High ITHC findings.",
+      "reference": "JSP 604 \u00a75.3",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.10",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 7,
+      "title": "Decommissioning & Data Retention Plan",
+      "prompt": "Does the system hold an approved end-of-life sanitisation and archive retention schedule?",
+      "guidance": "Confirm HMG IA Standard No. 5 sanitisation method.",
+      "reference": "IAS5 \u00a73",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q1.11",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 1,
+      "title": "Tactical Deployed Risk Waiver Register",
+      "prompt": "Are operational waivers for disconnected tactical edge nodes reviewed prior to each deployment?",
+      "guidance": "Inspect deployment readiness certificate.",
+      "reference": "JSP 604 Tac-Annex",
+      "weight": 2,
+      "required_if_any_tags": [
+        "TACTICAL_EDGE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": "Auto-trimmed: TACTICAL_EDGE tag not selected."
+    },
+    {
+      "id": "Q1.12",
+      "domain_id": "D01",
+      "domain_code": "GOV",
+      "sbd_principle_id": 6,
+      "title": "Independent Assurance Audit Readiness",
+      "prompt": "Is an indexed evidence pack maintained continuously for unannounced DAA audit sampling?",
+      "guidance": "Confirm evidence repository links resolve without stale drafts.",
+      "reference": "NCSC CAF A2.a",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC",
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q2.1",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Authoritative Hardware & VM Inventory",
+      "prompt": "Are 100% of compute nodes, virtual machines, and network appliances reconciled against the CMDB weekly?",
+      "guidance": "Compare Tenable/EDR agent count against CMDB active records.",
+      "reference": "NCSC CAF A4.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q2.2",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Approved Software & Binary Allow-Listing",
+      "prompt": "Is an approved software inventory enforced with unauthorised executable execution blocked?",
+      "guidance": "Verify AppLocker / fapolicyd / admission controller logs.",
+      "reference": "NCSC CAF B4.b",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q2.3",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Golden Image & Baseline Configuration Drift",
+      "prompt": "Are OS builds deployed from signed golden images with automated daily drift detection?",
+      "guidance": "Review CIS Level 2 compliance scan score.",
+      "reference": "CIS-v8 \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q2.4",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "End-of-Support Component Elimination",
+      "prompt": "Are all OS kernels, middleware, and firmware versions within vendor extended support windows?",
+      "guidance": "Flag any EOL components requiring legacy compensating controls.",
+      "reference": "JSP 604 \u00a74.1",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q2.5",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Container Image Registry & Immutability",
+      "prompt": "Are runtime containers pulled exclusively from the signed sovereign registry with immutable tags?",
+      "guidance": "Inspect Kubernetes admission webhook policy.",
+      "reference": "NCSC Container \u00a73",
+      "weight": 2,
+      "required_if_any_tags": [
+        "DEVSECOPS_PIPELINE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: DEVSECOPS_PIPELINE tag not active."
+    },
+    {
+      "id": "Q2.6",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Data Flow & Interface Control Document",
+      "prompt": "Is every ingress/egress port, protocol, and service documented in an approved ICD?",
+      "guidance": "Cross-check firewall rulebase against ICD table.",
+      "reference": "JSP 440 \u00a75.1",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q2.7",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Cloud Resource Tagging & Owner Attribution",
+      "prompt": "Do 100% of cloud workloads carry mandatory cost-centre, owner, and classification tags?",
+      "guidance": "Check landing zone policy compliance report.",
+      "reference": "MOD Cloud Tagging",
+      "weight": 1,
+      "required_if_any_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: MOD_CLOUD_OS tag not active."
+    },
+    {
+      "id": "Q2.8",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Legacy OT/SCADA Asset Fingerprinting",
+      "prompt": "Are passive network sensors deployed to inventory legacy OT/platform controllers without active probing?",
+      "guidance": "Confirm passive tap inventory matches engineering drawings.",
+      "reference": "NCSC CAF OT-A4",
+      "weight": 2,
+      "required_if_any_tags": [
+        "LEGACY_SCADA"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: LEGACY_SCADA tag not active."
+    },
+    {
+      "id": "Q2.9",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "Physical Rack & Serial Custody Log",
+      "prompt": "Are physical server chassis serial numbers and tamper-evident seals audited quarterly?",
+      "guidance": "Inherited by MOD Cloud hyperscaler when MOD_CLOUD_OS is active.",
+      "reference": "JSP 440 \u00a76.2",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS hyperscaler physical custody attestation."
+    },
+    {
+      "id": "Q2.10",
+      "domain_id": "D02",
+      "domain_code": "AST",
+      "sbd_principle_id": 1,
+      "title": "DNS, Certificate & IPAM Hygiene",
+      "prompt": "Are all internal domains, TLS certificates, and IP allocations tracked with expiry alerting?",
+      "guidance": "Check automated 30-day certificate expiry alerts.",
+      "reference": "NCSC TLS \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.1",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Privileged Account Separation",
+      "prompt": "Are administrative tasks restricted to dedicated privileged accounts separate from standard user identities?",
+      "guidance": "Verify Tier-0/Tier-1 admin accounts have no email or web browsing.",
+      "reference": "NCSC CAF B2.b",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.2",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Just-in-Time Privileged Access (PAM)",
+      "prompt": "Is privileged elevation brokered through time-bound PAM approval with session recording?",
+      "guidance": "Inspect CyberArk / PAM elevation audit logs.",
+      "reference": "JSP 604 \u00a74.4",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.3",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Joiner-Mover-Leaver Automated Deprovisioning",
+      "prompt": "Are user accounts automatically suspended within 4 hours of posting or clearance revocation?",
+      "guidance": "Sample last 10 leavers against Active Directory / IdP timestamps.",
+      "reference": "NCSC CAF B2.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.4",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "PKI Smartcard & Hardware MFA Enforcement",
+      "prompt": "Is phishing-resistant MOD PKI smartcard / FIDO2 hardware MFA enforced for 100% of user and admin logins?",
+      "guidance": "Must match CySOC IdP authentication telemetry with zero legacy password-only bypasses.",
+      "reference": "JSP 604 \u00a74.3",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.5",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Service Account Secret Rotation",
+      "prompt": "Are non-human service account credentials and API tokens rotated automatically every 90 days?",
+      "guidance": "Verify Vault / HSM secret rotation policies.",
+      "reference": "NCSC CAF B2.c",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.6",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Least Privilege RBAC Reviews",
+      "prompt": "Are role-based access entitlements recertified by data owners every 90 days?",
+      "guidance": "Inspect last quarterly access recertification sign-off.",
+      "reference": "NCSC CAF B2.d",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.7",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Tactical Offline Authentication Cache",
+      "prompt": "Are deployed edge nodes configured with bounded offline PKI OCSP/CRL caching for comms-denied ops?",
+      "guidance": "Verify max cache TTL does not exceed 72 hours.",
+      "reference": "JSP 604 Tac-IAM",
+      "weight": 2,
+      "required_if_any_tags": [
+        "TACTICAL_EDGE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: TACTICAL_EDGE tag not active."
+    },
+    {
+      "id": "Q3.8",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Emergency Break-Glass Account Custody",
+      "prompt": "Are break-glass accounts sealed, monitored by immediate CySOC alert, and tested bi-annually?",
+      "guidance": "Confirm immediate high-priority SIEM alert on any use.",
+      "reference": "NCSC CAF B2.b",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.9",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Federated Cloud Identity Governance",
+      "prompt": "Are MOD Cloud IAM federation policies restricted to approved conditional access claims?",
+      "guidance": "Review SAML/OIDC federation trust policies.",
+      "reference": "MOD Cloud IAM \u00a72",
+      "weight": 2,
+      "required_if_any_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: MOD_CLOUD_OS tag not active."
+    },
+    {
+      "id": "Q3.10",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Default Vendor Credential Removal",
+      "prompt": "Have all default BIOS, IPMI, hypervisor, and application passwords been replaced and vaulted?",
+      "guidance": "Check automated credential scan results.",
+      "reference": "NCSC CAF B1.b",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.11",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Session Lock & Idle Timeout",
+      "prompt": "Do interactive workstations and web portals enforce <= 10 minute idle session locking?",
+      "guidance": "Verify GPO / IdP token lifetime settings.",
+      "reference": "JSP 440 \u00a75.4",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q3.12",
+      "domain_id": "D03",
+      "domain_code": "IAM",
+      "sbd_principle_id": 4,
+      "title": "Workload Identity & mTLS Auth",
+      "prompt": "Do microservice-to-microservice calls authenticate mutually using SPIFFE/mTLS workload certificates?",
+      "guidance": "Inspect service mesh mTLS strict mode policy.",
+      "reference": "NCSC ZeroTrust \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [
+        "DEVSECOPS_PIPELINE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: DEVSECOPS_PIPELINE tag not active."
+    },
+    {
+      "id": "Q4.1",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Zero-Trust Micro-Segmentation",
+      "prompt": "Is east-west lateral traffic between application tiers restricted by default-deny network policies?",
+      "guidance": "Verify NSG / firewall rules deny inter-host SMB/RDP/SSH.",
+      "reference": "NCSC CAF B3.b",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q4.2",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Cross-Domain Diode Hardware Integrity",
+      "prompt": "Is the cross-domain data diode an NCSC-assured hardware unit with physical flow direction enforcement?",
+      "guidance": "Verify CPA/CAPS assurance certificate and serial number.",
+      "reference": "NCSC CDS \u00a73.1",
+      "weight": 3,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: CROSS_DOMAIN_DIODE tag not selected."
+    },
+    {
+      "id": "Q4.3",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Structured Content Validation & Sanitisation",
+      "prompt": "Are all payloads traversing cross-domain guards validated against strict allow-listed XML/JSON schemas?",
+      "guidance": "Confirm schema parser drops malformed or nested attachments.",
+      "reference": "NCSC CDS \u00a74.2",
+      "weight": 3,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: CROSS_DOMAIN_DIODE tag not selected."
+    },
+    {
+      "id": "Q4.4",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Cross-Domain AV & CDR Multi-Engine Scan",
+      "prompt": "Do inbound files undergo multi-engine anti-malware and Content Disarm & Reconstruction prior to guard egress?",
+      "guidance": "Inspect CDR quarantine logs and engine signature currency.",
+      "reference": "NCSC CDS \u00a74.4",
+      "weight": 3,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: CROSS_DOMAIN_DIODE tag not selected."
+    },
+    {
+      "id": "Q4.5",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Cross-Domain Replay & Rate Limiting",
+      "prompt": "Are diode ingress queues protected against replay storms and sequence-number spoofing?",
+      "guidance": "Verify cryptographic framing and rate caps.",
+      "reference": "NCSC CDS \u00a74.6",
+      "weight": 2,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: CROSS_DOMAIN_DIODE tag not selected."
+    },
+    {
+      "id": "Q4.6",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "External Egress Proxy & Allow-Listing",
+      "prompt": "Is all outbound OS Sphere traffic routed via inspected egress proxies with domain allow-lists?",
+      "guidance": "Confirm direct NAT egress is blocked.",
+      "reference": "JSP 604 \u00a74.6",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO systems have no external egress."
+    },
+    {
+      "id": "Q4.7",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Wireless & RF Emission Containment",
+      "prompt": "Are Bluetooth, Wi-Fi, and unauthorised RF transceivers disabled at BIOS/firmware level?",
+      "guidance": "Inherited in MOD Cloud virtualised workloads.",
+      "reference": "JSP 440 \u00a76.5",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS virtualised compute isolation."
+    },
+    {
+      "id": "Q4.8",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Management Plane Out-of-Band Isolation",
+      "prompt": "Are hypervisor, BMC/iLO, and firewall management interfaces isolated on a dedicated admin VLAN?",
+      "guidance": "Inherited on MOD Cloud managed control planes.",
+      "reference": "NCSC CAF B3.c",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS provider-managed hypervisor plane."
+    },
+    {
+      "id": "Q4.9",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "DDoS & Edge Ingress Filtering",
+      "prompt": "Are public or MOD-wide ingress endpoints protected by rate-limiting WAF and DDoS mitigation?",
+      "guidance": "Not applicable to standalone airgapped enclaves.",
+      "reference": "NCSC CAF B3.a",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO enclave has no routed ingress."
+    },
+    {
+      "id": "Q4.10",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "OT/SCADA Unidirectional Gateway Segmentation",
+      "prompt": "Is legacy OT/platform telemetry separated from enterprise IT networks via DMZ or unidirectional gateway?",
+      "guidance": "Inspect Purdue Level 3/3.5 firewall rules.",
+      "reference": "IEC 62443 \u00a73",
+      "weight": 3,
+      "required_if_any_tags": [
+        "LEGACY_SCADA"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: LEGACY_SCADA tag not active."
+    },
+    {
+      "id": "Q4.11",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Encrypted Overlay & Transit Inspection",
+      "prompt": "Is inter-site WAN traffic encrypted with MOD-approved IPsec / Prime / TLS 1.3 profiles?",
+      "guidance": "Confirm cipher suites exclude TLS 1.0/1.1 and weak CBC.",
+      "reference": "JSP 604 \u00a74.7",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q4.12",
+      "domain_id": "D04",
+      "domain_code": "NET",
+      "sbd_principle_id": 4,
+      "title": "Quarterly Firewall Rulebase Recertification",
+      "prompt": "Are unused, shadowed, or any-any firewall rules purged every 90 days?",
+      "guidance": "Review last firewall hygiene audit report.",
+      "reference": "NCSC CAF B3.d",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD",
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q5.1",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 6,
+      "title": "Authenticated Weekly Vulnerability Scanning",
+      "prompt": "Do 100% of endpoints and servers undergo authenticated Tenable vulnerability scans weekly?",
+      "guidance": "Check credentialed scan success rate across CMDB assets.",
+      "reference": "NCSC CAF B4.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q5.2",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "Tenable Critical & High Vulnerability Patch SLA",
+      "prompt": "Are Critical CVEs (CVSS >= 9.0) patched or mitigated within 14 days of vendor release?",
+      "guidance": "Correlated directly with CySOC Tenable Nessus active plugin telemetry.",
+      "reference": "JSP 604 \u00a75.1",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q5.3",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 6,
+      "title": "OS & Hypervisor CIS Hardening Baseline",
+      "prompt": "Do servers and workstations achieve >= 95% compliance against NCSC/CIS hardened baselines?",
+      "guidance": "Verify automated SCAP compliance results.",
+      "reference": "NCSC EndUser \u00a72",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q5.4",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "Endpoint Detection & Response (EDR) Coverage",
+      "prompt": "Is the approved CySOC EDR agent active, healthy, and reporting on >= 98% of eligible hosts?",
+      "guidance": "Compare EDR console active agents to CMDB.",
+      "reference": "CySOC Mandate \u00a73",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q5.5",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "USB & Removable Media Port Blocking",
+      "prompt": "Are mass-storage USB ports blocked by technical policy except for encrypted whitelist devices?",
+      "guidance": "Inherited for cloud-native serverless/PaaS layers.",
+      "reference": "JSP 440 \u00a76.4",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS cloud compute abstraction."
+    },
+    {
+      "id": "Q5.6",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "Secure Boot & TPM 2.0 Attestation",
+      "prompt": "Do physical and edge endpoints enforce UEFI Secure Boot and TPM 2.0 measured boot?",
+      "guidance": "Verify BitLocker / LUKS TPM binding.",
+      "reference": "NCSC Device \u00a73",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS shielded VM hypervisor."
+    },
+    {
+      "id": "Q5.7",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "Browser & Office Macro Hardening",
+      "prompt": "Are unsigned VBA macros blocked and browsers isolated/hardened against zero-day exploit vectors?",
+      "guidance": "Inspect GPO attack surface reduction rules.",
+      "reference": "NCSC Macro \u00a71",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q5.8",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 6,
+      "title": "Container Base Image Vulnerability Gating",
+      "prompt": "Does the CI/CD pipeline fail builds containing Critical or High CVEs in container layers?",
+      "guidance": "Verify Trivy/Grype gate enforcement in GitOps.",
+      "reference": "NCSC DevSecOps \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [
+        "DEVSECOPS_PIPELINE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: DEVSECOPS_PIPELINE tag not active."
+    },
+    {
+      "id": "Q5.9",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "Legacy OT Compensating Virtual Patching",
+      "prompt": "Are unpatchable legacy OT nodes shielded by IPS virtual patching and application allow-listing?",
+      "guidance": "Check IPS signature block mode on OT segment.",
+      "reference": "NCSC CAF OT-B4",
+      "weight": 3,
+      "required_if_any_tags": [
+        "LEGACY_SCADA"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": "Auto-trimmed: LEGACY_SCADA tag not active."
+    },
+    {
+      "id": "Q5.10",
+      "domain_id": "D05",
+      "domain_code": "EPP",
+      "sbd_principle_id": 3,
+      "title": "Firmware & BIOS Integrity Monitoring",
+      "prompt": "Are UEFI/BMC firmware versions tracked and updated during scheduled maintenance windows?",
+      "guidance": "Inherited via MOD Cloud infrastructure provider.",
+      "reference": "NIST 800-193",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "ITHC"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS hardware lifecycle SLA."
+    },
+    {
+      "id": "Q6.1",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Data-at-Rest Cryptographic Protection",
+      "prompt": "Are all databases, object stores, and endpoint volumes encrypted using AES-256 or UK sovereign crypto?",
+      "guidance": "Verify KMS/BitLocker encryption status across all volumes.",
+      "reference": "NCSC CAF B5.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q6.2",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "FIPS 140-3 / NCSC CAPS Key Management",
+      "prompt": "Are cryptographic keys generated and stored inside validated HSMs with strict split-knowledge custody?",
+      "guidance": "Inspect HSM attestation and key rotation audit trail.",
+      "reference": "JSP 440 Cry \u00a72",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q6.3",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Protective Marking & Metadata Propagation",
+      "prompt": "Do exported documents and telemetry payloads retain machine-readable OFFICIAL-SENSITIVE labels?",
+      "guidance": "Verify Titus/Purview or XML security label headers.",
+      "reference": "JSP 440 \u00a72.3",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q6.4",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Airgapped Physical Key Fill Custody",
+      "prompt": "Are cryptographic key fills for airgapped links conducted under dual-person integrity and logged?",
+      "guidance": "Inspect physical key fill ledger and tamper seals.",
+      "reference": "JSP 440 Cry \u00a75",
+      "weight": 3,
+      "required_if_any_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO tag not active."
+    },
+    {
+      "id": "Q6.5",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Offline Crypto Material Zeroisation Drill",
+      "prompt": "Can operators execute emergency crypto zeroisation on tactical/airgapped units within 60 seconds?",
+      "guidance": "Verify last witnessed zeroise drill log.",
+      "reference": "JSP 440 Tac-Cry",
+      "weight": 2,
+      "required_if_any_tags": [
+        "AIRGAPPED_CRYPTO",
+        "TACTICAL_EDGE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: requires AIRGAPPED_CRYPTO or TACTICAL_EDGE."
+    },
+    {
+      "id": "Q6.6",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Cloud KMS Customer-Managed Key Control",
+      "prompt": "Are MOD Cloud storage accounts encrypted with Customer-Managed Keys held in sovereign UK regions?",
+      "guidance": "Confirm key region = UK South / UK West only.",
+      "reference": "MOD Cloud Cry \u00a71",
+      "weight": 2,
+      "required_if_any_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: MOD_CLOUD_OS tag not active."
+    },
+    {
+      "id": "Q6.7",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Cross-Domain Security Label Binding",
+      "prompt": "Are security classification labels cryptographically bound to payloads prior to diode traversal?",
+      "guidance": "Check HMAC/signature verification on guard ingress.",
+      "reference": "NCSC CDS \u00a75.1",
+      "weight": 2,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": "Auto-trimmed: CROSS_DOMAIN_DIODE tag not active."
+    },
+    {
+      "id": "Q6.8",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Production Data Masking in Non-Prod",
+      "prompt": "Are non-production and test environments strictly populated with synthetic data rather than live holdings?",
+      "guidance": "Confirm zero OFFICIAL-SENSITIVE PII in dev/test.",
+      "reference": "NCSC CAF B5.b",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q6.9",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "TLS Cipher Suite & Certificate Pinning",
+      "prompt": "Do service APIs enforce TLS 1.3 (or 1.2 AEAD) with automated revocation checks?",
+      "guidance": "Inspect SSL Labs / internal TLS scanner output.",
+      "reference": "NCSC TLS \u00a72",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q6.10",
+      "domain_id": "D06",
+      "domain_code": "CRY",
+      "sbd_principle_id": 4,
+      "title": "Database Column-Level Audit & Encryption",
+      "prompt": "Are sensitive operational tables protected with TDE and query-level audit logging?",
+      "guidance": "Verify DB audit stream reaches CySOC.",
+      "reference": "JSP 604 \u00a74.8",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "LLD"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.1",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "CySOC SIEM Real-Time Log Ingestion",
+      "prompt": "Are OS, IdP, firewall, and application security events forwarded to CySOC within 5 minutes?",
+      "guidance": "Check SIEM heartbeat and ingestion lag metrics.",
+      "reference": "NCSC CAF C1.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.2",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "NTP / PTP Authorised Time Synchronisation",
+      "prompt": "Are all logging hosts synchronised to an authoritative UK Defence Stratum-1/2 NTP source?",
+      "guidance": "Verify clock skew < 500ms across enclaves.",
+      "reference": "NCSC CAF C1.b",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.3",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Immutable Write-Once Log Retention",
+      "prompt": "Are security logs retained in tamper-evident WORM storage for at least 12 months?",
+      "guidance": "Confirm local administrators cannot purge SIEM buffers.",
+      "reference": "JSP 604 \u00a76.1",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.4",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 6,
+      "title": "MITRE ATT&CK Detection Rule Coverage",
+      "prompt": "Are CySOC correlation use cases mapped to priority TTPs and tested via purple-team emulation?",
+      "guidance": "Review last purple-team detection score.",
+      "reference": "NCSC CAF C2.a",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.5",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Cross-Domain Guard Audit Telemetry",
+      "prompt": "Does the cross-domain guard emit signed pass/drop verdicts and content inspection hashes to CySOC?",
+      "guidance": "Confirm guard syslog stream is parsed cleanly.",
+      "reference": "NCSC CDS \u00a76",
+      "weight": 2,
+      "required_if_any_tags": [
+        "CROSS_DOMAIN_DIODE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": "Auto-trimmed: CROSS_DOMAIN_DIODE tag not active."
+    },
+    {
+      "id": "Q7.6",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Disconnected Edge Store-and-Forward Logs",
+      "prompt": "Do tactical nodes buffer >= 14 days of local logs and auto-replay to CySOC upon link restoration?",
+      "guidance": "Verify local ring buffer sizing and backpressure alert.",
+      "reference": "JSP 604 Tac-Log",
+      "weight": 2,
+      "required_if_any_tags": [
+        "TACTICAL_EDGE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": "Auto-trimmed: TACTICAL_EDGE tag not active."
+    },
+    {
+      "id": "Q7.7",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Cloud Control Plane & API Audit Trail",
+      "prompt": "Are all CloudTrail / Activity Logs and IAM policy changes streamed continuously to CySOC?",
+      "guidance": "Not applicable to airgapped standalone networks.",
+      "reference": "MOD Cloud Log \u00a71",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO enclave has no cloud control plane."
+    },
+    {
+      "id": "Q7.8",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Privileged Session Keystroke & Video Audit",
+      "prompt": "Are Tier-0 administrative sessions recorded and indexed for forensic replay?",
+      "guidance": "Check PAM session recording retention.",
+      "reference": "NCSC CAF C1.c",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.9",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Anomalous Data Exfiltration Thresholds",
+      "prompt": "Are DLP and egress volume anomaly alerts tuned and routed to the 24/7 CySOC duty desk?",
+      "guidance": "Verify alert escalation SLA < 15 mins.",
+      "reference": "NCSC CAF C1.d",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.10",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "DNS Query & Sinkhole Telemetry",
+      "prompt": "Are recursive DNS queries logged and correlated against UK NCSC PDNS threat feeds?",
+      "guidance": "Not applicable in fully airgapped networks.",
+      "reference": "NCSC PDNS \u00a72",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO enclave has no external DNS."
+    },
+    {
+      "id": "Q7.11",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 6,
+      "title": "Threat Intelligence Indicator Sweeps",
+      "prompt": "Are newly published UK Defence CERT IoCs swept retrospectively across 90 days of telemetry?",
+      "guidance": "Inspect automated MISP/STIX feed ingestion.",
+      "reference": "NCSC CAF C2.b",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q7.12",
+      "domain_id": "D07",
+      "domain_code": "SOC",
+      "sbd_principle_id": 7,
+      "title": "Log Pipeline Health & Drop Alerting",
+      "prompt": "Does CySOC trigger an alert within 15 minutes if a system stops shipping telemetry?",
+      "guidance": "Confirm silent-host watchdog rule is active.",
+      "reference": "CySOC Std \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "HLD",
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q8.1",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "DefStan 05-138 Supplier Risk Profile",
+      "prompt": "Do all prime and tier-1 suppliers hold valid Cyber Risk Profile certifications matched to contract level?",
+      "guidance": "Check DCPP / Supplier Assurance Questionnaire records.",
+      "reference": "DefStan 05-138 \u00a74",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q8.2",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Software Bill of Materials (SBOM) Attestation",
+      "prompt": "Are CycloneDX or SPDX SBOMs generated and archived for every release build?",
+      "guidance": "Verify SBOM artifacts in release repository.",
+      "reference": "NCSC Supply \u00a73",
+      "weight": 2,
+      "required_if_any_tags": [
+        "DEVSECOPS_PIPELINE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": "Auto-trimmed: DEVSECOPS_PIPELINE tag not active."
+    },
+    {
+      "id": "Q8.3",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Third-Party Support Remote Access Governance",
+      "prompt": "Is vendor maintenance access strictly time-boxed, MFA-authenticated, and escorted via jump hosts?",
+      "guidance": "Confirm zero persistent vendor VPN tunnels.",
+      "reference": "NCSC CAF A3.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q8.4",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Open-Source Dependency Provenance",
+      "prompt": "Are external packages mirrored through a vetted internal artifact proxy with license and hash checks?",
+      "guidance": "Not applicable to airgapped deployments without build pipelines.",
+      "reference": "NCSC DevSecOps \u00a72",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO enclave blocks external package mirrors."
+    },
+    {
+      "id": "Q8.5",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Sovereign UK Hosting & Support Residency",
+      "prompt": "Are system data, backups, and L2/L3 support staff restricted to UK sovereign jurisdiction?",
+      "guidance": "Verify supplier residency schedules.",
+      "reference": "JSP 440 \u00a73.2",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q8.6",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Signed Artifact & Provenance Verification",
+      "prompt": "Are deployment packages cryptographically signed in CI/CD before promotion to production?",
+      "guidance": "Verify Cosign/Sigstore or GPG signature gate.",
+      "reference": "SLSA Level 2",
+      "weight": 2,
+      "required_if_any_tags": [
+        "DEVSECOPS_PIPELINE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": "Auto-trimmed: DEVSECOPS_PIPELINE tag not active."
+    },
+    {
+      "id": "Q8.7",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Hardware Provenance & Anti-Tamper Checks",
+      "prompt": "Are mission-critical network and crypto hardware units sourced via MOD-approved trusted channels?",
+      "guidance": "Inherited from MOD Cloud provider for cloud-only workloads.",
+      "reference": "JSP 440 \u00a77.1",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS accredited cloud supply chain."
+    },
+    {
+      "id": "Q8.8",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Cloud Marketplace Image Governance",
+      "prompt": "Are third-party cloud marketplace AMIs/images prohibited unless rebuilt by the internal pipeline?",
+      "guidance": "Verify Azure/AWS marketplace restriction policy.",
+      "reference": "MOD Cloud Sup \u00a72",
+      "weight": 2,
+      "required_if_any_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": "Auto-trimmed: MOD_CLOUD_OS tag not active."
+    },
+    {
+      "id": "Q8.9",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Sub-Contractor Flow-Down Assurance",
+      "prompt": "Are cyber security contract clauses flowed down identically to sub-tier contractors?",
+      "guidance": "Inspect prime contract Schedule 9 flow-down.",
+      "reference": "DefStan 05-138 \u00a76",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q8.10",
+      "domain_id": "D08",
+      "domain_code": "SUP",
+      "sbd_principle_id": 5,
+      "title": "Annual Supplier Incident Notification Drill",
+      "prompt": "Are key suppliers tested annually on 24-hour cyber incident notification obligations?",
+      "guidance": "Review tabletop exercise log.",
+      "reference": "NCSC CAF A3.b",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "SBOM"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.1",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "System-Specific Cyber Incident Playbooks",
+      "prompt": "Are ransomware, credential compromise, and diode breach playbooks documented and accessible offline?",
+      "guidance": "Confirm printed/offline copies exist for comms loss.",
+      "reference": "NCSC CAF D1.a",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.2",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Immutable Air-Gapped Backup Integrity",
+      "prompt": "Are critical system backups stored immutably with cryptographic isolation from production admin keys?",
+      "guidance": "Verify WORM / airgapped vault separation.",
+      "reference": "NCSC CAF D1.b",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.3",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Quarterly Backup Restoration Testing",
+      "prompt": "Has a full bare-metal / workload restore from backup been verified within the last 90 days?",
+      "guidance": "Inspect RTO/RPO measured test report.",
+      "reference": "JSP 604 \u00a77.2",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.4",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "CySOC Escalation & Containment Authority",
+      "prompt": "Does CySOC hold pre-authorised authority to isolate compromised hosts within 15 minutes?",
+      "guidance": "Confirm SOAR/EDR host containment agreement.",
+      "reference": "CySOC Mandate \u00a75",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.5",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Degraded-Mode Operational Continuity",
+      "prompt": "Can mission-essential functions continue in degraded or manual mode during a 72-hour cyber outage?",
+      "guidance": "Review Business Continuity Plan exercise outcome.",
+      "reference": "NCSC CAF D1.c",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.6",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Tactical Node Re-Image & Recovery Kit",
+      "prompt": "Do deployed edge units carry sealed golden-image recovery media for field rebuild under 2 hours?",
+      "guidance": "Verify tamper-evident recovery kit checksums.",
+      "reference": "JSP 604 Tac-IR",
+      "weight": 2,
+      "required_if_any_tags": [
+        "TACTICAL_EDGE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": "Auto-trimmed: TACTICAL_EDGE tag not active."
+    },
+    {
+      "id": "Q9.7",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Post-Incident Lessons Learned & Root Cause",
+      "prompt": "Are all Priority 1/2 security incidents followed by a blameless PIR within 10 working days?",
+      "guidance": "Check PIR tracker and control updates.",
+      "reference": "NCSC CAF D2.a",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.8",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Live Tabletop Exercise Cadence",
+      "prompt": "Has the system team completed a joint cyber-kinetic tabletop exercise with CySOC in the past 12 months?",
+      "guidance": "Inspect exercise after-action report.",
+      "reference": "NCSC CAF D1.a",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.9",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Forensic Memory & Disk Capture Readiness",
+      "prompt": "Are forensic triage scripts and clean staging media available to preserve volatile evidence?",
+      "guidance": "Verify IR kit availability.",
+      "reference": "NCSC IR \u00a74",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q9.10",
+      "domain_id": "D09",
+      "domain_code": "INC",
+      "sbd_principle_id": 7,
+      "title": "Automated Failover & Multi-Zone Availability",
+      "prompt": "Are critical services architected across dual UK availability zones with tested failover?",
+      "guidance": "Confirm DNS/load-balancer failover test results.",
+      "reference": "MOD Cloud Res \u00a73",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DR_PLAN"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q10.1",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Security Clearance (BPSS/SC) Verification",
+      "prompt": "Do 100% of users and administrators hold verified valid BPSS/SC clearances matching OS Sphere access?",
+      "guidance": "Reconcile active IdP list against NSVS clearance register.",
+      "reference": "JSP 440 \u00a73.1",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q10.2",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Annual Role-Specific Cyber Awareness",
+      "prompt": "Have >= 98% of system personnel completed annual Defence Cyber Awareness & Phishing training?",
+      "guidance": "Check Defence Learning Environment completion stats.",
+      "reference": "NCSC CAF B1.a",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q10.3",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Privileged Admin Integrity & Vet Currency",
+      "prompt": "Do Tier-0 administrators undergo annual clearance re-validation and privileged duty briefings?",
+      "guidance": "Verify SC/DV expiry dates.",
+      "reference": "JSP 440 \u00a73.4",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q10.4",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "List-X / Server Room Physical Access Control",
+      "prompt": "Is physical server hosting protected by dual-factor access, CCTV, and visitor escort logs?",
+      "guidance": "Inherited from MOD Cloud hyperscaler facility accreditation.",
+      "reference": "JSP 440 \u00a76.1",
+      "weight": 3,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS sovereign facility physical controls."
+    },
+    {
+      "id": "Q10.5",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Environmental Power, Cooling & Fire Suppression",
+      "prompt": "Are physical racks protected by redundant UPS, generator failover, and inert-gas fire suppression?",
+      "guidance": "Inherited from MOD Cloud hyperscaler facility.",
+      "reference": "JSP 440 \u00a76.3",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS tier-3 data centre SLA."
+    },
+    {
+      "id": "Q10.6",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Tactical Physical Tamper & Intrusion Detection",
+      "prompt": "Are field-deployed chassis protected with tamper switches and physical security cages?",
+      "guidance": "Inspect physical inspection log.",
+      "reference": "JSP 440 Tac-Phy",
+      "weight": 2,
+      "required_if_any_tags": [
+        "TACTICAL_EDGE"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": "Auto-trimmed: TACTICAL_EDGE tag not active."
+    },
+    {
+      "id": "Q10.7",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 7,
+      "title": "HMG IAS5 Media Sanitisation & Destruction",
+      "prompt": "Are failed SSDs, HDDs, and crypto tokens destroyed via NPSA-approved shredders with destruction certificates?",
+      "guidance": "Inherited for provider disks under MOD_CLOUD_OS.",
+      "reference": "IAS5 \u00a74",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [
+        "MOD_CLOUD_OS"
+      ],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": "Inherited via MOD_CLOUD_OS certified media destruction."
+    },
+    {
+      "id": "Q10.8",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Clean Desk & Visual Privacy Screens",
+      "prompt": "Do operator terminals handling OFFICIAL-SENSITIVE data enforce privacy filters and physical screen locks?",
+      "guidance": "Inspect site physical security checklist.",
+      "reference": "JSP 440 \u00a76.6",
+      "weight": 1,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    },
+    {
+      "id": "Q10.9",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 2,
+      "title": "Cross-Domain Transfer Media Register",
+      "prompt": "If physical media bridges airgaps, is every transfer logged in a dual-signed media register?",
+      "guidance": "Verify dual-signature ledger and dedicated clean workstation.",
+      "reference": "JSP 440 \u00a76.7",
+      "weight": 2,
+      "required_if_any_tags": [
+        "AIRGAPPED_CRYPTO"
+      ],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": "Auto-trimmed: AIRGAPPED_CRYPTO tag not active."
+    },
+    {
+      "id": "Q10.10",
+      "domain_id": "D10",
+      "domain_code": "PHY",
+      "sbd_principle_id": 5,
+      "title": "Contractor Offboarding Escort & Token Recovery",
+      "prompt": "Are smartcards, site passes, and hardware tokens physically recovered on contractor exit day?",
+      "guidance": "Cross-check security office pass return receipts.",
+      "reference": "JSP 440 \u00a73.6",
+      "weight": 2,
+      "required_if_any_tags": [],
+      "excluded_if_tags": [],
+      "required_doc_types": [
+        "DPIA"
+      ],
+      "auto_na_reason": ""
+    }
+  ]
+}

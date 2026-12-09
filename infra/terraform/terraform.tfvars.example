@@ -1,0 +1,5 @@
+project_id      = "naddaichack26lon-649"
+region          = "europe-west2"
+environment     = "dev"
+container_image = "europe-west2-docker.pkg.dev/naddaichack26lon-649/aegis-caat/aegis-caat:latest"
+vertex_model    = "gemini-3.5-flash"
