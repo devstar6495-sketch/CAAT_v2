@@ -101,6 +101,18 @@ def _build_sro_tools(
             "total_unresolved_discrepancies": dash.total_unresolved_discrepancies,
             "total_critical_cves": dash.total_critical_cves,
             "stale_or_expiring_items": dash.stale_or_expiring_items,
+            "tlb_sbd_breakdown": [
+                {
+                    "tlb_code": t.tlb_code,
+                    "tlb_name": t.tlb_name,
+                    "system_count": t.system_count,
+                    "mean_verified_pct": t.mean_verified_pct,
+                    "mean_sbd_maturity": t.mean_sbd_maturity,
+                    "unresolved_discrepancies": t.unresolved_discrepancies,
+                    "sbd_scores": {p.code: p.maturity for p in t.sbd_principles},
+                }
+                for t in dash.tlb_sbd_summary
+            ],
             "systems_ranked_by_risk": summary_systems,
             "urgent_expiries": [t.model_dump() for t in dash.expiry_timeline[:6]],
         }

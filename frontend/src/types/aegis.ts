@@ -1,4 +1,5 @@
 export type BranchId = 'ARMY' | 'NAVY' | 'RAF' | 'CYBER' | 'SPACE';
+export type TlbCode = 'ARMY_CMD' | 'NAVY_CMD' | 'AIR_CMD' | 'STRATCOM' | 'DES_DD';
 export type RoleType = 'SYSTEM_OWNER' | 'SME' | 'ASSESSOR_1LA' | 'AUDITOR_2LA' | 'SRO' | 'ADMIN';
 export type Provenance = 'empty' | 'auto-drafted' | 'confirmed';
 export type ScopeState = 'APPLICABLE' | 'INHERITED_VERIFIED' | 'INHERITED_STALE' | 'AUTO_NOT_APPLICABLE';
@@ -278,6 +279,8 @@ export interface SystemRecord {
   programme_id: string | null;
   name: string;
   branch: BranchId;
+  tlb_code: TlbCode;
+  tlb_name: string;
   is_joint: boolean;
   lifecycle_stage: string;
   sro_user_id: string;
@@ -369,6 +372,28 @@ export interface VelocityPoint {
   open_blindspots: number;
 }
 
+export interface TlbCatalogItem {
+  tlb_code: TlbCode;
+  tlb_name: string;
+  short_label: string;
+  color: string;
+}
+
+export interface TlbSbdSummary {
+  tlb_code: TlbCode;
+  tlb_name: string;
+  short_label: string;
+  color: string;
+  system_count: number;
+  assured_count: number;
+  blindspot_count: number;
+  mean_verified_pct: number;
+  mean_sbd_maturity: number;
+  unresolved_discrepancies: number;
+  sbd_principles: SbdPrincipleScore[];
+  system_ids: string[];
+}
+
 export interface PortfolioDashboardPayload {
   persona: UserPersona;
   total_systems: number;
@@ -391,6 +416,8 @@ export interface PortfolioDashboardPayload {
     self_attested_pct: number | null;
     discrepancies: number;
   }>;
+  overall_sbd_principles: SbdPrincipleScore[];
+  tlb_sbd_summary: TlbSbdSummary[];
   heatmap: HeatmapCell[];
   systems: SystemWithMetrics[];
   telemetry_alerts: TelemetryAlert[];
@@ -407,6 +434,7 @@ export interface BootstrapPayload {
   scoping_tags: ScopingTagDef[];
   assurance_domains: AssuranceDomainDef[];
   sbd_principles: Array<{ id: number; code: string; title: string; summary: string; target_maturity: number }>;
+  tlb_catalog: TlbCatalogItem[];
   policy_excerpts: Array<{ id: string; code: string; title: string; branch_scope: string; clause_code: string; text: string }>;
   my_delegations: Array<{
     system_id: string;

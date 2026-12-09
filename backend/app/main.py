@@ -60,6 +60,9 @@ from .seed_data import (
     POLICY_EXCERPTS,
     SBD_PRINCIPLES,
     SCOPING_TAGS,
+    TLB_BY_CODE,
+    TLB_CATALOG,
+    default_tlb_for_branch,
 )
 
 app = FastAPI(
@@ -184,6 +187,7 @@ def bootstrap(persona: UserPersona = Depends(get_persona)):
         "scoping_tags": [t.model_dump() for t in SCOPING_TAGS],
         "assurance_domains": [d.model_dump() for d in ASSURANCE_DOMAINS],
         "sbd_principles": [p.model_dump() for p in SBD_PRINCIPLES],
+        "tlb_catalog": TLB_CATALOG,
         "policy_excerpts": [p.model_dump() for p in POLICY_EXCERPTS],
         "my_delegations": delegated_to_me,
         "my_remediation_tasks": open_remediation_tasks,
@@ -202,6 +206,7 @@ def reset_seed(persona: UserPersona = Depends(get_persona)):
 @app.get("/api/v1/portfolio/dashboard")
 def get_portfolio_dashboard(
     branch: Optional[str] = Query(default=None),
+    tlb_code: Optional[str] = Query(default=None),
     programme_id: Optional[str] = Query(default=None),
     lifecycle_stage: Optional[str] = Query(default=None),
     blindspot_only: bool = Query(default=False),
@@ -211,6 +216,8 @@ def get_portfolio_dashboard(
     systems = repo.filter_systems_for_persona(persona)
     if branch and branch != "ALL":
         systems = [s for s in systems if s.branch == branch]
+    if tlb_code and tlb_code != "ALL":
+        systems = [s for s in systems if s.tlb_code == tlb_code]
     if programme_id and programme_id != "ALL":
         systems = [s for s in systems if s.programme_id == programme_id]
     if lifecycle_stage and lifecycle_stage != "ALL":
@@ -279,12 +286,20 @@ def create_system(req: CreateSystemRequest, persona: UserPersona = Depends(get_p
             updated_at=now_s,
         ),
     )
+    if req.tlb_code and req.tlb_code in TLB_BY_CODE:
+        resolved_tlb_code = req.tlb_code
+        resolved_tlb_name = TLB_BY_CODE[req.tlb_code]["tlb_name"]
+    else:
+        resolved_tlb_code, resolved_tlb_name = default_tlb_for_branch(req.branch, req.is_joint)
+
     sys_rec = SystemRecord(
         id=sys_id,
         code=code,
         programme_id=req.programme_id,
         name=req.name.strip(),
         branch=req.branch,
+        tlb_code=resolved_tlb_code,  # type: ignore[arg-type]
+        tlb_name=resolved_tlb_name,
         is_joint=req.is_joint,
         lifecycle_stage="DRAFTING",
         sro_user_id=sro_id,

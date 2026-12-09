@@ -43,6 +43,7 @@ export const api = {
 
   portfolioDashboard: (params?: {
     branch?: string;
+    tlb_code?: string;
     programme_id?: string;
     lifecycle_stage?: string;
     blindspot_only?: boolean;
@@ -50,6 +51,7 @@ export const api = {
   }) => {
     const sp = new URLSearchParams();
     if (params?.branch && params.branch !== 'ALL') sp.set('branch', params.branch);
+    if (params?.tlb_code && params.tlb_code !== 'ALL') sp.set('tlb_code', params.tlb_code);
     if (params?.programme_id && params.programme_id !== 'ALL') sp.set('programme_id', params.programme_id);
     if (params?.lifecycle_stage && params.lifecycle_stage !== 'ALL') sp.set('lifecycle_stage', params.lifecycle_stage);
     if (params?.blindspot_only) sp.set('blindspot_only', 'true');

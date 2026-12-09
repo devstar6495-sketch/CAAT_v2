@@ -6,6 +6,7 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field
 
 BranchId = Literal["ARMY", "NAVY", "RAF", "CYBER", "SPACE"]
+TlbCode = Literal["ARMY_CMD", "NAVY_CMD", "AIR_CMD", "STRATCOM", "DES_DD"]
 RoleType = Literal["SYSTEM_OWNER", "SME", "ASSESSOR_1LA", "AUDITOR_2LA", "SRO", "ADMIN"]
 ClassificationTier = Literal["OFFICIAL", "OFFICIAL-SENSITIVE"]
 LifecycleStage = Literal[
@@ -355,6 +356,8 @@ class SystemRecord(BaseModel):
     programme_id: Optional[str] = None
     name: str
     branch: BranchId
+    tlb_code: TlbCode = "STRATCOM"
+    tlb_name: str = "UK Strategic Command"
     is_joint: bool = False
     lifecycle_stage: LifecycleStage = "DRAFTING"
     sro_user_id: str
@@ -448,6 +451,21 @@ class VelocityPoint(BaseModel):
     open_blindspots: int
 
 
+class TlbSbdSummary(BaseModel):
+    tlb_code: TlbCode
+    tlb_name: str
+    short_label: str
+    color: str
+    system_count: int
+    assured_count: int
+    blindspot_count: int
+    mean_verified_pct: int
+    mean_sbd_maturity: float
+    unresolved_discrepancies: int
+    sbd_principles: list[SbdPrincipleScore]
+    system_ids: list[str]
+
+
 class PortfolioDashboardPayload(BaseModel):
     persona: UserPersona
     total_systems: int
@@ -462,6 +480,8 @@ class PortfolioDashboardPayload(BaseModel):
     open_poams: int
     stale_or_expiring_items: int
     branch_readiness: list[dict[str, Any]]
+    overall_sbd_principles: list[SbdPrincipleScore] = Field(default_factory=list)
+    tlb_sbd_summary: list[TlbSbdSummary] = Field(default_factory=list)
     heatmap: list[HeatmapCell]
     systems: list[SystemWithMetrics]
     telemetry_alerts: list[TelemetryAlert]
@@ -477,6 +497,7 @@ class PortfolioDashboardPayload(BaseModel):
 class CreateSystemRequest(BaseModel):
     name: str
     branch: BranchId
+    tlb_code: Optional[TlbCode] = None
     is_joint: bool = False
     programme_id: Optional[str] = None
     description: str = ""

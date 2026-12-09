@@ -53,6 +53,30 @@ ASSURANCE_DOMAINS: list[AssuranceDomainDef] = [
 CONTROLS: list[ControlDef] = [ControlDef(**c) for c in _BASELINE["controls"]]
 CONTROLS_BY_ID: dict[str, ControlDef] = {c.id: c for c in CONTROLS}
 
+# UK MOD Top Level Budgets (TLB) catalog with accessible GOV.UK chart palette
+TLB_CATALOG: list[dict[str, str]] = [
+    {"tlb_code": "ARMY_CMD", "tlb_name": "Army Command", "short_label": "Army Cmd", "color": "#00703c"},
+    {"tlb_code": "NAVY_CMD", "tlb_name": "Navy Command", "short_label": "Navy Cmd", "color": "#1d70b8"},
+    {"tlb_code": "AIR_CMD", "tlb_name": "Air Command", "short_label": "Air Cmd", "color": "#003078"},
+    {"tlb_code": "STRATCOM", "tlb_name": "UK Strategic Command", "short_label": "UKStratCom", "color": "#4c2c92"},
+    {"tlb_code": "DES_DD", "tlb_name": "DE&S / Defence Digital", "short_label": "DE&S / DD", "color": "#f47738"},
+]
+TLB_BY_CODE: dict[str, dict[str, str]] = {t["tlb_code"]: t for t in TLB_CATALOG}
+
+
+def default_tlb_for_branch(branch: str, is_joint: bool = False) -> tuple[str, str]:
+    if is_joint and branch in ("NAVY", "ARMY", "RAF"):
+        return ("DES_DD", TLB_BY_CODE["DES_DD"]["tlb_name"])
+    mapping = {
+        "ARMY": "ARMY_CMD",
+        "NAVY": "NAVY_CMD",
+        "RAF": "AIR_CMD",
+        "CYBER": "STRATCOM",
+        "SPACE": "STRATCOM",
+    }
+    code = mapping.get(branch, "STRATCOM")
+    return (code, TLB_BY_CODE[code]["tlb_name"])
+
 SBD_PRINCIPLES: list[SbdPrincipleDef] = [
     SbdPrincipleDef(
         id=1,
@@ -357,6 +381,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id="PRG-MODCLOUD",
             name="Bowman OS Field Logistics Portal",
             branch="ARMY",
+            tlb_code="ARMY_CMD",
+            tlb_name="Army Command",
             is_joint=False,
             lifecycle_stage="ASSESSOR_REVIEW",
             sro_user_id="usr-sro-land",
@@ -391,6 +417,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id="PRG-MODCLOUD",
             name="Project Aegis Joint Logistics Portal",
             branch="NAVY",
+            tlb_code="DES_DD",
+            tlb_name="DE&S / Defence Digital",
             is_joint=True,
             lifecycle_stage="AWAITING_SRO_SIGNOFF",
             sro_user_id="usr-sro-land",
@@ -425,6 +453,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id=None,
             name="Tactical Fires Command Gateway",
             branch="ARMY",
+            tlb_code="ARMY_CMD",
+            tlb_name="Army Command",
             is_joint=False,
             lifecycle_stage="ASSURED_LIVE",
             sro_user_id="usr-sro-land",
@@ -459,6 +489,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id=None,
             name="Typhoon Mission Planning OS Node",
             branch="RAF",
+            tlb_code="AIR_CMD",
+            tlb_name="Air Command",
             is_joint=False,
             lifecycle_stage="REMEDIATION_LOOP",
             sro_user_id="usr-sro-maritime",
@@ -493,6 +525,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id="PRG-FLEET-T26",
             name="Type 26 Combat Logistics & Fleet Twin",
             branch="NAVY",
+            tlb_code="NAVY_CMD",
+            tlb_name="Navy Command",
             is_joint=False,
             lifecycle_stage="ASSURED_LIVE",
             sro_user_id="usr-sro-maritime",
@@ -527,6 +561,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id=None,
             name="Skynet Ground Segment Telemetry Hub",
             branch="SPACE",
+            tlb_code="STRATCOM",
+            tlb_name="UK Strategic Command",
             is_joint=False,
             lifecycle_stage="SUBMITTED_SNAPSHOT",
             sro_user_id="usr-sro-maritime",
@@ -561,6 +597,8 @@ def build_seed_dataset(now: datetime | None = None) -> dict[str, Any]:
             programme_id="PRG-MODCLOUD",
             name="CySOC Federated Cross-Domain Guard",
             branch="CYBER",
+            tlb_code="STRATCOM",
+            tlb_name="UK Strategic Command",
             is_joint=True,
             lifecycle_stage="ASSURED_LIVE",
             sro_user_id="usr-sro-land",

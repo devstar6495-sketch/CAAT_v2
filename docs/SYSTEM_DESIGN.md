@@ -4,7 +4,7 @@
 | Document Control | Value |
 |---|---|
 | **Document ID** | `AEGIS-CAAT-SDD` |
-| **Version** | `v1.1.0` (SemVer — tagged `sdd-v1.1.0` in Git) |
+| **Version** | `v1.2.0` (SemVer — tagged `sdd-v1.2.0` in Git) |
 | **Status** | Approved Baseline |
 | **Classification Scope** | `OFFICIAL` / `OFFICIAL-SENSITIVE` (ABAC-Compartmented, OSCAL 1.1.2 Export-Ready) |
 | **Target Cloud Platform** | Google Cloud Platform (GCP) — `europe-west2` (London) |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|
 | `v1.0.0` | `2026-12-09` | Programme Architect / Approved | Initial ratified production architecture synthesizing `aegis-assurance-facilitator`, `mod-caat-cross-domain-assurance-prototype`, and `uk-defence-cyber-assurance-&-risk-hub` on GCP `europe-west2`. | `ADR-0001`..`0003` · `sdd-v1.0.0` |
 | `v1.1.0` | `2026-12-09` | Programme Architect / User Requested | Replaced dark-first slate theme with the official **GOV.UK Design System** visual language (`#0b0c0c` Crown header, `#1d70b8` GOV.UK Blue rule & links, `#ffffff`/`#f3f2f1` surfaces, `#00703c` green primary CTAs, `#ffdd00` yellow focus states, GOV.UK tags/banners, and Crown Copyright footer) while retaining all Aegis layouts and `uk-defence-cyber` dashboards. | `ADR-0004` · `sdd-v1.1.0` |
+| `v1.2.0` | `2026-12-09` | Programme Architect / User Requested | Added first-class UK MOD **Top Level Budget (TLB)** taxonomy (`Army Command`, `Navy Command`, `Air Command`, `UK Strategic Command`, `DE&S / Defence Digital`), deterministic 7-axis **TLB × SbD (`SbD-P1`–`SbD-P7`)** rollup analytics, and an interactive **3-Level Drill-Down Spider Diagram** on the Executive Portfolio Dashboard (Whole Defence → TLB Command Area → Individual Project) with SRO AI Advisor TLB integration. | `ADR-0005` · `sdd-v1.2.0` |
 
 > [!IMPORTANT]
 > This blueprint synthesizes the strongest architectural, visual, data, and governance patterns from three reference prototypes — `aegis-assurance-facilitator`, `mod-caat-cross-domain-assurance-prototype`, and `uk-defence-cyber-assurance-&-risk-hub` — into a single cohesive, production-grade UK MOD enterprise system designed to compress the full Secure by Design (SbD) assurance loop from months to days.
@@ -427,27 +428,32 @@ The GOV.UK Crown Header + `#f3f2f1` Service Navigation bar (`Front Door`, `Execu
       3. **Evidence Documents & Gap Checker** *(NEW)* — Required artefact checklist, drag-and-drop upload, live freshness badges (`Current` / `Expiring 24d` / `Arch-Drift Stale`), AI clause-level gap scorecard per document, and *"Draft Missing Section"* button.
       4. **Assessor Feedback & Remediation Inbox** *(NEW)* — Structured remediation tasks pushed by 1LA/2LA Assessors, deep-linking directly to the offending control or document with status toggles (`Open → Addressed`) that feed straight into the next submission snapshot.
 
-#### View 3 — SRO & Executive Portfolio Dashboard (`uk-defence-cyber` re-skinned in `aegis` + `mod-caat`)
-- **Dashboard-Local Filter Bar:** Filter live by Programme, Service Branch, Lifecycle Stage, SoA Status, Blindspot-Only, or free-text search (no longer tied strictly to switching personas!).
+#### View 3 — SRO & Executive Portfolio Dashboard (GOV.UK Design System + `uk-defence-cyber` + `mod-caat` + `v1.2.0` TLB Spider)
+- **Dashboard-Local Filter Bar:** Filter live by **Top Level Budget (TLB)**, Programme, Service Branch, Lifecycle Stage, SoA Status, Blindspot-Only, or free-text search (no longer tied strictly to switching personas!).
 - **1. Sovereign Command Posture Hero (12-col split: 7/5):**
-  - Dual Radial Posture Gauges: **Assessor-Verified Effective Posture %** alongside **Self-Attested Posture %** (immediately exposing any trust gap) + **5-Domain Horizontal Readiness Strip** (turns rose whenever active discrepancies exist).
-  - Direct CTA buttons: **`Ask SRO AI Advisor`** (opens slide-over chatbot scoped to the current dashboard filter), `Export Executive Pack (PDF/CSV/JSON)`, and `Export OSCAL 1.1.2`.
+  - Dual Radial Posture Gauges: **Assessor-Verified Effective Posture %** alongside **Self-Attested Posture %** (immediately exposing any trust gap) + **5-Domain Horizontal Readiness Strip** (turns red whenever active discrepancies exist).
+  - Direct CTA buttons: **`Interrogate portfolio with SRO AI`** (opens slide-over chatbot scoped to the current dashboard filter), `Export CSV / JSON`, and `Reset Seed`.
 - **2. 4-Column Precision KPI Strip:**
   - *Portfolio Systems* (`N Assured / M Total` + Programme grouping)
   - *Verified vs. Self-Attested Score* (plus mean JSP 440 SbD Maturity `/5.0`)
-  - *Active Blindspots & CySOC Discrepancies* (rose alert micro-bar)
-  - *Expiring SoAs, RBCs & Stale Docs (<=30d)* (amber countdown micro-bar)
-- **3. 5-Domain × 10-Control Assurance Heatmap (Discrepancy-Override RAG):**
-  - Clicking a multi-system cell opens a compact popover listing the affected systems sorted by risk (fixing `uk-defence-cyber`'s silent single-system jump) before drilling into the workspace.
-- **4. 4-Quadrant Blindspot Scatter Matrix + Selected System Telemetry Dossier (7/5 split):**
-  - Self-Attested % (X) vs. Active Critical CVEs / Weighted Telemetry Risk (Y), unified quadrant thresholds (`75%` / `4 CVEs`), collision-free labels, dashed blindspot rings, and keyboard-accessible quick-select pills.
+  - *Active Blindspots & CySOC Discrepancies* (red alert bar)
+  - *Expiring SoAs, RBCs & Stale Docs (<=30d)* (amber countdown bar)
+- **3. Interactive 3-Level TLB vs. Secure by Design (SbD) Spider Diagram (`v1.2.0` / `ADR-0005`):**
+  - Maps all 7 UK MOD **JSP 440 Leaflet 5C SbD Principles (`SbD-P1`–`SbD-P7`, scale `0.0–5.0`, target polygon `4.0`)** with seamless breadcrumb drill-down strictly scoped by ABAC:
+    - **Level 1 — Whole-Defence Overall Picture (`All TLBs`):** Plots the Defence Overall Mean + Target `4.0` baseline alongside toggleable overlays for each authorised TLB (**Army Command**, **Navy Command**, **Air Command**, **UK Strategic Command**, **DE&S / Defence Digital**) and clickable TLB summary cards.
+    - **Level 2 — TLB / Command Area Drill-Down:** Compares the selected TLB's mean against Target `4.0` and overlays every individual project inside that TLB, paired with clickable mini-spider cards per system.
+    - **Level 3 — Individual Project Spider Diagram:** Plots a single system's 7-principle verified profile against both its parent TLB average and Target `4.0`, marking discrepancy vertices in GOV.UK Red (`#d4351c`), with a full 7-principle breakdown panel and 1-click drill-in to SRO AI, Facilitator Workspace, or SoA/RBC Sign-Off.
+- **4. 5-Domain × 10-Control Assurance Heatmap (Discrepancy-Override RAG):**
+  - Clicking a multi-system cell opens a compact picker listing the affected systems sorted by risk (fixing `uk-defence-cyber`'s silent single-system jump) before drilling into the workspace.
+- **5. 4-Quadrant Blindspot Scatter Matrix + Selected System Telemetry Dossier (7/5 split):**
+  - Self-Attested % (X) vs. Active Critical CVEs (Y), unified quadrant thresholds (`75%` / `4 CVEs`), collision-free labels, dashed blindspot rings, and keyboard-accessible quick-select pills.
   - Right-hand **Telemetry Dossier** adds a 1-click **`Interrogate This System in SRO AI`** button that pre-loads that system into the slide-over chatbot.
-- **5. SoA, RBC & Document Expiry Timeline + Posture Velocity Trend** *(NEW)*:
+- **6. SoA, RBC & Document Expiry Timeline + Posture Velocity Trend:**
   - 90-day forward timeline showing upcoming Statement of Assurance renewals, Risk Balance Case expiries, and stale ITHC/HLD deadlines alongside a 6-month trend of Verified Posture & Mean Time-to-Assure.
-- **6. Operational Bottleneck Register & Linked PoA&M / RBC Register:**
+- **7. Operational Bottleneck Register & Linked PoA&M / RBC Register:**
   - Risk-sorted multi-system table + filterable PoA&M/RBC table with 1-click drill-down into the SRO Sign-Off Modal or Assessor Workbench.
 - **Slide-Over SRO AI Portfolio Advisor Drawer:**
-  - Docked right-hand 440px drawer with context pill (`Scoped to: Royal Navy · 6 Systems`), executive quick-prompts (*"Summarize my highest-risk gaps"*, *"Which expired docs block SoA renewal?"*, *"Simulate closing Top 3 CVEs on Bowman OS"*), inline clickable citations linking directly to systems/documents, and *"Draft Risk Balance Case Rationale"* action.
+  - Docked right-hand drawer with context pill (`ABAC Scope: N Systems`), executive quick-prompts (including TLB vs. SbD maturity comparisons), inline clickable citations linking directly to systems/documents, and *"Draft Risk Balance Case Rationale"* action.
 
 #### View 4 — Assessor (1LA / 2LA) Review & Automated Reporting Workbench (`aegis` + `mod-caat` + `uk-defence-cyber`)
 - **Left Priority Queue (4 cols):** Filter by `Awaiting Review`, `CySOC Contradictions`, `2LA Escalations`, `Branch`, or `System` (paginated, removing the 80-item cap). Badges show Snapshot version (`v3`), AI Pre-Audit status, Gap count, and Telemetry flags.

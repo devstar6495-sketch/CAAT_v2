@@ -29,7 +29,7 @@ from .models import (
 )
 from .oscal import sign_canonical_payload
 from .scoring import compute_system_metrics, evaluate_control_scope, evaluate_document_freshness
-from .seed_data import CONTROLS, SBD_PRINCIPLES, build_seed_dataset
+from .seed_data import CONTROLS, SBD_PRINCIPLES, build_seed_dataset, default_tlb_for_branch
 
 GENESIS_HASH = "sha256:" + "0" * 64
 
@@ -246,10 +246,18 @@ class AegisRepository:
             ).fetchone()
             return Programme(**json.loads(row["payload_json"])) if row else None
 
+    def _hydrate_system(self, raw_json: str) -> SystemRecord:
+        obj = json.loads(raw_json)
+        if "tlb_code" not in obj or not obj.get("tlb_code"):
+            tc, tn = default_tlb_for_branch(obj.get("branch", "CYBER"), bool(obj.get("is_joint", False)))
+            obj["tlb_code"] = tc
+            obj["tlb_name"] = tn
+        return SystemRecord(**obj)
+
     def list_all_systems(self) -> list[SystemRecord]:
         with self._lock, self._connect() as conn:
             rows = conn.execute("SELECT payload_json FROM kv_entities WHERE entity_type='system'").fetchall()
-            return [SystemRecord(**json.loads(r["payload_json"])) for r in rows]
+            return [self._hydrate_system(r["payload_json"]) for r in rows]
 
     def filter_systems_for_persona(self, persona: UserPersona, systems: Optional[list[SystemRecord]] = None) -> list[SystemRecord]:
         """Enforces ABAC compartment + branch + assignment isolation."""
@@ -282,7 +290,7 @@ class AegisRepository:
             row = conn.execute(
                 "SELECT payload_json FROM kv_entities WHERE entity_type='system' AND id=?", (system_id,)
             ).fetchone()
-            return SystemRecord(**json.loads(row["payload_json"])) if row else None
+            return self._hydrate_system(row["payload_json"]) if row else None
 
     def save_system(self, system: SystemRecord) -> SystemRecord:
         system.updated_at = utc_now()
