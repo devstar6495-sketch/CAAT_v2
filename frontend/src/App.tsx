@@ -34,6 +34,7 @@ export default function App() {
 
   const [filters, setFilters] = useState({
     branch: 'ALL',
+    tlb_code: 'ALL',
     programme_id: 'ALL',
     blindspot_only: false,
     q: '',
@@ -179,6 +180,7 @@ export default function App() {
             dashboard={dashboard}
             programmes={bootstrap.programmes}
             domains={bootstrap.assurance_domains}
+            tlbCatalog={bootstrap.tlb_catalog}
             filters={filters}
             onChangeFilters={setFilters}
             onOpenWorkspace={(sid, domId) => handleSelectSystem(sid, domId ? 'controls' : 'documents', domId)}

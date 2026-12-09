@@ -22,21 +22,26 @@ import type {
   PortfolioDashboardPayload,
   Programme,
   SystemWithMetrics,
+  TlbCatalogItem,
 } from '../types/aegis';
 import { BranchInsignia } from './BranchInsignia';
+import { TlbSbdSpiderSection } from './TlbSbdSpiderSection';
 
 interface ExecutiveDashboardProps {
   dashboard: PortfolioDashboardPayload;
   programmes: Programme[];
   domains: AssuranceDomainDef[];
+  tlbCatalog: TlbCatalogItem[];
   filters: {
     branch: string;
+    tlb_code: string;
     programme_id: string;
     blindspot_only: boolean;
     q: string;
   };
   onChangeFilters: (next: {
     branch: string;
+    tlb_code: string;
     programme_id: string;
     blindspot_only: boolean;
     q: string;
@@ -103,6 +108,7 @@ export function ExecutiveDashboard({
   dashboard,
   programmes,
   domains,
+  tlbCatalog,
   filters,
   onChangeFilters,
   onOpenWorkspace,
@@ -143,13 +149,14 @@ export function ExecutiveDashboard({
 
   const exportCsv = () => {
     const headers = [
-      'Code', 'System', 'Branch', 'Programme', 'Lifecycle', 'SoA Status',
+      'Code', 'System', 'TLB', 'Branch', 'Programme', 'Lifecycle', 'SoA Status',
       'Self-Attested %', 'Verified Effective %', 'SbD Maturity', 'Blindspot',
       'Unresolved Discrepancies', 'Critical CVEs', 'Stale Docs', 'Open POAMs',
     ];
     const rows = dashboard.systems.map((s) => [
       s.system.code,
       `"${s.system.name.replace(/"/g, '""')}"`,
+      `"${s.system.tlb_name}"`,
       s.system.branch,
       `"${s.programme_name ?? 'Standalone'}"`,
       s.system.lifecycle_stage,
@@ -337,6 +344,18 @@ export function ExecutiveDashboard({
             />
           </div>
           <select
+            aria-label="Filter by Top Level Budget"
+            value={filters.tlb_code}
+            onChange={(e) => onChangeFilters({ ...filters, tlb_code: e.target.value })}
+            className="govuk-input text-xs px-2.5 py-1.5"
+          >
+            <option value="ALL">All Top Level Budgets (TLBs)</option>
+            {tlbCatalog.map((t) => (
+              <option key={t.tlb_code} value={t.tlb_code}>{t.tlb_name}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Filter by Defence Branch"
             value={filters.branch}
             onChange={(e) => onChangeFilters({ ...filters, branch: e.target.value })}
             className="govuk-input text-xs px-2.5 py-1.5"
@@ -452,6 +471,16 @@ export function ExecutiveDashboard({
             </div>
           </div>
         </section>
+
+        {/* 2b. SDD v1.2.0 — 3-Level TLB × JSP 440 Secure by Design Spider Diagram */}
+        <TlbSbdSpiderSection
+          overallSbd={dashboard.overall_sbd_principles}
+          tlbSummaries={dashboard.tlb_sbd_summary}
+          systems={dashboard.systems}
+          onOpenWorkspace={(sid) => onOpenWorkspace(sid)}
+          onOpenSroAdvisor={(sid, name) => onOpenSroAdvisor(sid, name)}
+          onOpenSignOff={onOpenSignOff}
+        />
 
         {/* 3. 5-Domain x 10-Control Discrepancy-Override Heatmap */}
         <section className="bg-white border border-[#b1b4b6] p-5 space-y-4">
@@ -738,7 +767,7 @@ export function ExecutiveDashboard({
                       </div>
                       <div>
                         <div className="font-mono text-[11px] text-[#505a5f]">
-                          {selectedItem.system.code} · {selectedItem.system.lifecycle_stage}
+                          {selectedItem.system.code} · {selectedItem.system.tlb_name} · {selectedItem.system.lifecycle_stage}
                         </div>
                         <h3 className="font-bold text-lg text-[#0b0c0c] leading-tight">
                           {selectedItem.system.name}
@@ -953,7 +982,7 @@ export function ExecutiveDashboard({
               <thead className="bg-[#f3f2f1] border-b-2 border-[#0b0c0c] text-[#0b0c0c] font-bold text-left">
                 <tr>
                   <th className="px-4 py-3">System and programme</th>
-                  <th className="px-3 py-3">Branch</th>
+                  <th className="px-3 py-3">TLB / Branch</th>
                   <th className="px-3 py-3">SoA status</th>
                   <th className="px-3 py-3 text-right">Claimed / Verified</th>
                   <th className="px-3 py-3 text-right">SbD</th>
@@ -979,7 +1008,10 @@ export function ExecutiveDashboard({
                         {item.system.code} · {item.programme_name ?? 'Standalone'} · SRO: {item.sro_name}
                       </div>
                     </td>
-                    <td className="px-3 py-3 font-mono font-bold text-[#0b0c0c]">{item.system.branch}</td>
+                    <td className="px-3 py-3">
+                      <div className="font-bold text-[#0b0c0c] leading-tight">{item.system.tlb_name}</div>
+                      <div className="font-mono text-[11px] text-[#505a5f]">{item.system.branch}</div>
+                    </td>
                     <td className="px-3 py-3">
                       <span
                         className={`govuk-tag ${

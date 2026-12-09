@@ -20,6 +20,7 @@ interface SroAdvisorDrawerProps {
 }
 
 const DEFAULT_PROMPTS = [
+  'Compare TLB maturity across all 7 JSP 440 SbD principles and highlight weakest areas',
   'Which of my systems are Blindspots or highest risk right now, and why?',
   'Which expired or architecture-drift stale documents threaten upcoming SoAs?',
   'Simulate closing critical CVEs & issuing an RBC on Bowman OS — how does posture move?',

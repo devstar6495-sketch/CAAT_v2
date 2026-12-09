@@ -101,3 +101,37 @@ def test_document_ingestion_contradiction_detection(tmp_path):
 def test_audit_chain_cryptographic_integrity(tmp_path):
     r = AegisRepository(db_path=tmp_path / "test.db")
     assert r.verify_audit_chain() is True
+
+
+def test_tlb_sbd_spider_rollups(tmp_path):
+    from app.scoring import compute_portfolio_dashboard
+    from app.seed_data import ASSURANCE_DOMAINS, SBD_PRINCIPLES
+
+    r = AegisRepository(db_path=tmp_path / "test.db")
+    admin = r.get_user("usr-vance")
+    systems = r.filter_systems_for_persona(admin)
+    dash = compute_portfolio_dashboard(
+        persona=admin,
+        systems=systems,
+        programmes={p.id: p for p in r.list_programmes()},
+        users={u.id: u for u in r.list_users()},
+        controls=CONTROLS,
+        domains=ASSURANCE_DOMAINS,
+        sbd_defs=SBD_PRINCIPLES,
+        responses_by_system=r.get_all_responses_by_system(),
+        docs_by_system=r.get_all_documents_by_parent(),
+        alerts=r.list_telemetry(),
+        poams=r.list_poams(),
+        tasks=r.list_dispatched_tasks(),
+        soas_by_system=r.get_soas_by_system(),
+        audit_trail=r.list_audit_trail(10),
+    )
+
+    assert len(dash.overall_sbd_principles) == 7
+    # All 5 UK MOD TLBs must be represented in full Admin view
+    tlb_codes = {t.tlb_code for t in dash.tlb_sbd_summary}
+    assert tlb_codes == {"ARMY_CMD", "NAVY_CMD", "AIR_CMD", "STRATCOM", "DES_DD"}
+    for tlb in dash.tlb_sbd_summary:
+        assert len(tlb.sbd_principles) == 7
+        assert tlb.system_count == len(tlb.system_ids)
+        assert all(0.0 <= p.maturity <= 5.0 for p in tlb.sbd_principles)

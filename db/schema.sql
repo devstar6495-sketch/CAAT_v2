@@ -53,6 +53,10 @@ CREATE TABLE IF NOT EXISTS systems (
     programme_id                TEXT REFERENCES programmes(id) ON DELETE SET NULL,
     name                        TEXT NOT NULL,
     branch                      TEXT NOT NULL CHECK (branch IN ('ARMY','NAVY','RAF','CYBER','SPACE')),
+    tlb_code                    TEXT NOT NULL DEFAULT 'STRATCOM' CHECK (
+                                    tlb_code IN ('ARMY_CMD','NAVY_CMD','AIR_CMD','STRATCOM','DES_DD')
+                                ),
+    tlb_name                    TEXT NOT NULL DEFAULT 'UK Strategic Command',
     is_joint                    BOOLEAN NOT NULL DEFAULT FALSE,
     lifecycle_stage             TEXT NOT NULL DEFAULT 'INITIATION' CHECK (
                                     lifecycle_stage IN (

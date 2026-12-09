@@ -39,12 +39,20 @@ from .models import (
     SystemWithMetrics,
     TelemetryAlert,
     TimelineItem,
+    TlbSbdSummary,
     UserPersona,
     VelocityPoint,
 )
 
 ALL_BRANCHES: list[BranchId] = ["ARMY", "NAVY", "RAF", "CYBER", "SPACE"]
 CORE_REQUIRED_DOC_TYPES = ["HLD", "ITHC", "DPIA", "DR_PLAN"]
+TLB_META: list[dict[str, str]] = [
+    {"tlb_code": "ARMY_CMD", "tlb_name": "Army Command", "short_label": "Army Cmd", "color": "#00703c"},
+    {"tlb_code": "NAVY_CMD", "tlb_name": "Navy Command", "short_label": "Navy Cmd", "color": "#1d70b8"},
+    {"tlb_code": "AIR_CMD", "tlb_name": "Air Command", "short_label": "Air Cmd", "color": "#003078"},
+    {"tlb_code": "STRATCOM", "tlb_name": "UK Strategic Command", "short_label": "UKStratCom", "color": "#4c2c92"},
+    {"tlb_code": "DES_DD", "tlb_name": "DE&S / Defence Digital", "short_label": "DE&S / DD", "color": "#f47738"},
+]
 
 
 def parse_iso(ts: Optional[str]) -> datetime:
@@ -833,6 +841,84 @@ def compute_portfolio_dashboard(
         ),
     ]
 
+    # 7-Axis Overall & Per-TLB Secure by Design (SbD) Rollup for Interactive Spider Diagram (SDD v1.2.0)
+    def _aggregate_sbd(group: list[SystemWithMetrics]) -> list[SbdPrincipleScore]:
+        out: list[SbdPrincipleScore] = []
+        for pdef in sbd_defs:
+            if not group:
+                out.append(
+                    SbdPrincipleScore(
+                        id=pdef.id,
+                        code=pdef.code,
+                        title=pdef.title,
+                        summary=pdef.summary,
+                        maturity=0.0,
+                        target_maturity=pdef.target_maturity,
+                        rag="RED",
+                        controls_verified=0,
+                        controls_applicable=0,
+                        controls_inherited=0,
+                        discrepancy_count=0,
+                    )
+                )
+                continue
+            matching = [
+                next(p for p in item.metrics.sbd_principles if p.id == pdef.id)
+                for item in group
+            ]
+            avg_mat = round(sum(p.maturity for p in matching) / len(matching), 2)
+            tot_disc = sum(p.discrepancy_count for p in matching)
+            out.append(
+                SbdPrincipleScore(
+                    id=pdef.id,
+                    code=pdef.code,
+                    title=pdef.title,
+                    summary=pdef.summary,
+                    maturity=avg_mat,
+                    target_maturity=pdef.target_maturity,
+                    rag=rag_from_maturity(avg_mat, tot_disc),
+                    controls_verified=sum(p.controls_verified for p in matching),
+                    controls_applicable=sum(p.controls_applicable for p in matching),
+                    controls_inherited=sum(p.controls_inherited for p in matching),
+                    discrepancy_count=tot_disc,
+                )
+            )
+        return out
+
+    overall_sbd_principles = _aggregate_sbd(enriched)
+
+    tlb_sbd_summary: list[TlbSbdSummary] = []
+    for meta in TLB_META:
+        t_code = meta["tlb_code"]
+        t_group = [e for e in enriched if e.system.tlb_code == t_code]
+        if not t_group:
+            continue
+        t_sbd = _aggregate_sbd(t_group)
+        tlb_sbd_summary.append(
+            TlbSbdSummary(
+                tlb_code=t_code,  # type: ignore[arg-type]
+                tlb_name=meta["tlb_name"],
+                short_label=meta["short_label"],
+                color=meta["color"],
+                system_count=len(t_group),
+                assured_count=len(
+                    [e for e in t_group if e.metrics.soa_status in ("VALID", "RISK_ACCEPTED")]
+                ),
+                blindspot_count=len([e for e in t_group if e.metrics.is_blindspot]),
+                mean_verified_pct=round(
+                    sum(e.metrics.verified_effective_pct for e in t_group) / len(t_group)
+                ),
+                mean_sbd_maturity=round(
+                    sum(e.metrics.overall_sbd_maturity for e in t_group) / len(t_group), 2
+                ),
+                unresolved_discrepancies=sum(
+                    e.metrics.unresolved_discrepancies for e in t_group
+                ),
+                sbd_principles=t_sbd,
+                system_ids=[e.system.id for e in t_group],
+            )
+        )
+
     return PortfolioDashboardPayload(
         persona=persona,
         total_systems=total_systems,
@@ -847,6 +933,8 @@ def compute_portfolio_dashboard(
         open_poams=open_poams_cnt,
         stale_or_expiring_items=stale_or_expiring_items,
         branch_readiness=branch_readiness,
+        overall_sbd_principles=overall_sbd_principles,
+        tlb_sbd_summary=tlb_sbd_summary,
         heatmap=heatmap,
         systems=enriched,
         telemetry_alerts=scoped_alerts,
