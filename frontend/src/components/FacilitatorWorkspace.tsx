@@ -78,17 +78,15 @@ export function FacilitatorWorkspace({
   const [expandedCtrls, setExpandedCtrls] = useState<Record<string, boolean>>({});
   const [submittingSnap, setSubmittingSnap] = useState(false);
 
-  // Co-Pilot Chat State
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: 'assistant',
-      text: `Connected to **${detail.system.name}** (${detail.system.code}). Paste rough engineering notes, ask how to satisfy a JSP 440 / JSP 604 control, or click **Run Pre-Check** to pinpoint document shortfalls and telemetry contradictions before submitting to your Assessor.`,
+      text: `Connected to **${detail.system.name}** (${detail.system.code}). Paste rough engineering notes, ask how to satisfy a JSP 440 / JSP 604 control, or select **Run pre-check** to pinpoint document shortfalls and telemetry contradictions before submitting to your Assessor.`,
     },
   ]);
   const [chatInput, setChatInput] = useState('');
   const [chatBusy, setChatBusy] = useState(false);
 
-  // Upload Document Form State
   const [showUpload, setShowUpload] = useState(false);
   const [docType, setDocType] = useState<DocType>('HLD');
   const [docTitle, setDocTitle] = useState('');
@@ -170,7 +168,7 @@ export function FacilitatorWorkspace({
         });
       }
       await onRefresh();
-      onNotify('Applied AI auto-drafted patches (review & confirm before submission).');
+      onNotify('Applied AI auto-drafted patches (review and confirm before submission).');
     } catch (err) {
       onNotify((err as Error).message, 'err');
     }
@@ -264,7 +262,7 @@ export function FacilitatorWorkspace({
     try {
       await api.submitSnapshot(detail.system.id);
       await onRefresh();
-      onNotify('Froze immutable Submission Snapshot & triggered Assessor AI Bot pre-audit!');
+      onNotify('Froze immutable Submission Snapshot and triggered Assessor AI pre-audit.');
     } catch (err) {
       onNotify((err as Error).message, 'err');
     } finally {
@@ -276,44 +274,38 @@ export function FacilitatorWorkspace({
   const openPlTasks = plTasks.filter((t) => t.status === 'OPEN' || t.status === 'IN_PROGRESS');
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 py-4 space-y-3 lg:h-[calc(100dvh-92px)] flex flex-col">
-      {/* Contextual Top Toolbar (Aegis Pattern) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+    <div className="max-w-[1440px] mx-auto px-4 py-5 space-y-4 lg:h-[calc(100dvh-146px)] flex flex-col">
+      {/* Contextual Top Toolbar */}
+      <div className="bg-[#f3f2f1] border border-[#b1b4b6] border-l-4 border-l-[#1d70b8] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
-          <div className={`w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0 ${branchCfg.accentText}`}>
+          <div className={`w-9 h-9 bg-white border border-[#b1b4b6] flex items-center justify-center shrink-0 ${branchCfg.accentText}`}>
             <BranchInsignia branch={detail.system.branch} className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <select
                 aria-label="Switch system in workspace"
                 value={detail.system.id}
                 onChange={(e) => onSelectSystem(e.target.value)}
-                className="font-display font-bold text-sm bg-transparent text-slate-900 dark:text-white focus:outline-none cursor-pointer max-w-[260px] truncate"
+                className="font-bold text-base bg-white border-2 border-[#0b0c0c] px-2 py-0.5 text-[#0b0c0c] cursor-pointer max-w-[300px] truncate"
               >
                 {allSystems.map((s) => (
-                  <option key={s.system.id} value={s.system.id} className="bg-white dark:bg-slate-900">
+                  <option key={s.system.id} value={s.system.id}>
                     {s.system.name} ({s.system.code})
                   </option>
                 ))}
               </select>
-              {detail.system.is_joint && (
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-300">
-                  JOINT
-                </span>
-              )}
-              {detail.metrics.is_blindspot && (
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">
-                  BLINDSPOT
-                </span>
-              )}
+              {detail.system.is_joint && <span className="govuk-tag govuk-tag--blue">Joint</span>}
+              {detail.metrics.is_blindspot && <span className="govuk-tag govuk-tag--red">Blindspot</span>}
             </div>
-            <div className="font-mono text-[10px] text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
+            <div className="font-mono text-[11px] text-[#505a5f] flex flex-wrap items-center gap-2 mt-1">
               <span>{branchCfg.authority}</span>
               <span>·</span>
-              <span>Claimed {detail.metrics.self_attested_pct}% / Verified {detail.metrics.verified_effective_pct}%</span>
+              <span className="text-[#0b0c0c] font-semibold">
+                Claimed {detail.metrics.self_attested_pct}% / Verified {detail.metrics.verified_effective_pct}%
+              </span>
               {detail.programme && (
-                <span className="text-emerald-600 dark:text-emerald-400">
+                <span className="text-[#00703c] font-semibold">
                   · Inherits {detail.metrics.inherited_verified_count} ctrls from {detail.programme.code}
                 </span>
               )}
@@ -323,23 +315,23 @@ export function FacilitatorWorkspace({
 
         <div className="flex flex-wrap items-center gap-2">
           {isReadOnly && (
-            <span className="font-mono text-[10px] px-2 py-1 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 inline-flex items-center gap-1">
-              <Lock className="w-3 h-3" /> READ-ONLY ({activePersona.role} SoD)
+            <span className="govuk-tag govuk-tag--yellow inline-flex items-center gap-1">
+              <Lock className="w-3 h-3" /> Read-only ({activePersona.role} SoD)
             </span>
           )}
           <button
             type="button"
             disabled={isReadOnly}
             onClick={onOpenTriage}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40"
+            className="govuk-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-40"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            Triage ({detail.system.scoping_tags.length})
+            Smart triage ({detail.system.scoping_tags.length})
           </button>
           <button
             type="button"
             onClick={onOpenOscal}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="govuk-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono"
           >
             <FileCode2 className="w-3.5 h-3.5" />
             OSCAL 1.1.2
@@ -348,67 +340,62 @@ export function FacilitatorWorkspace({
             type="button"
             disabled={isReadOnly || submittingSnap}
             onClick={handleSubmitSnapshot}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 disabled:opacity-40"
+            className="govuk-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs disabled:opacity-40"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             {submittingSnap
-              ? 'Freezing & Pre-Auditing...'
-              : `Submit Snapshot v${(detail.snapshots[0]?.revision_no ?? 0) + 1}`}
+              ? 'Freezing and pre-auditing...'
+              : `Submit snapshot v${(detail.snapshots[0]?.revision_no ?? 0) + 1}`}
           </button>
         </div>
       </div>
 
-      {/* Desktop Viewport-Locked 12-Col Split Body */}
+      {/* 12-Col Split Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
         {/* LEFT 5 COLS: Agent 1 Delivery Team Co-Pilot */}
-        <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden min-h-[460px] lg:min-h-0">
-          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/60">
+        <section className="lg:col-span-5 bg-white border border-[#b1b4b6] flex flex-col overflow-hidden min-h-[460px] lg:min-h-0">
+          <div className="px-4 py-3 border-b-2 border-[#0b0c0c] flex items-center justify-between gap-2 bg-[#f3f2f1]">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <div className="font-mono text-[10px] font-bold uppercase text-[#00703c] flex items-center gap-1.5">
                 <Bot className="w-3.5 h-3.5" /> AGENT 1 · DELIVERY CO-PILOT (GOOGLE ADK)
               </div>
-              <div className="text-xs font-semibold text-slate-900 dark:text-white">
-                Question Assistant &amp; Document Gap Pre-Check
+              <div className="text-sm font-bold text-[#0b0c0c]">
+                Question assistant &amp; document gap pre-check
               </div>
             </div>
             <button
               type="button"
               disabled={chatBusy}
               onClick={() => sendCopilot('Run a full pre-submission gap check on my answers and documents.', 'precheck')}
-              className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 hover:opacity-90 disabled:opacity-40 shrink-0"
+              className="govuk-btn-blue px-3 py-1.5 text-xs shrink-0 disabled:opacity-40"
             >
-              Run Pre-Check
+              Run pre-check
             </button>
           </div>
 
-          {/* Transcript */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-white">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`rounded-xl p-3.5 text-xs leading-relaxed ${
+                className={`p-3.5 text-xs leading-relaxed ${
                   m.role === 'user'
-                    ? 'ml-8 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
-                    : 'mr-2 bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
+                    ? 'ml-8 bg-[#1d70b8] text-white border border-[#003078]'
+                    : 'mr-2 bg-[#f3f2f1] border-l-4 border-[#00703c] text-[#0b0c0c]'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{m.text}</div>
                 {m.meta && (
-                  <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  <div className="mt-2.5 pt-2 border-t border-[#b1b4b6] space-y-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="govuk-tag govuk-tag--green inline-flex items-center gap-1">
                         <Cpu className="w-3 h-3" /> {m.meta.engine}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300">
-                        {m.meta.grounding_state}
-                      </span>
+                      <span className="govuk-tag govuk-tag--blue">{m.meta.grounding_state}</span>
                     </div>
                     {m.meta.citations.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {m.meta.citations.map((c) => (
-                          <span key={c} className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">
-                            {c}
-                          </span>
+                          <span key={c} className="govuk-tag govuk-tag--grey">{c}</span>
                         ))}
                       </div>
                     )}
@@ -416,9 +403,9 @@ export function FacilitatorWorkspace({
                       <button
                         type="button"
                         onClick={() => handleApplyPatches(m.meta!)}
-                        className="w-full py-1.5 rounded-md text-[11px] font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950"
+                        className="govuk-btn-primary w-full py-1.5 text-xs"
                       >
-                        Apply {m.meta.profile_patches.length + m.meta.control_patches.length} Auto-Draft Patch(es)
+                        Apply {m.meta.profile_patches.length + m.meta.control_patches.length} auto-draft patch(es)
                       </button>
                     )}
                   </div>
@@ -426,15 +413,14 @@ export function FacilitatorWorkspace({
               </div>
             ))}
             {chatBusy && (
-              <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono text-emerald-500 flex items-center gap-2">
+              <div className="govuk-inset govuk-inset--blue text-xs font-mono text-[#144e81] flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                Checking policy corpus, evidence chunks &amp; CySOC telemetry...
+                Checking policy corpus, evidence chunks and CySOC telemetry...
               </div>
             )}
           </div>
 
-          {/* Starter Prompt Chips + Composer */}
-          <div className="px-3 py-2 border-t border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto bg-slate-50 dark:bg-slate-950/40">
+          <div className="px-3 py-2 border-t border-[#b1b4b6] flex gap-1.5 overflow-x-auto bg-[#f3f2f1]">
             {[
               'Where do my uploaded documents fall short?',
               'How do I resolve Q3.4 PKI MFA contradiction?',
@@ -445,7 +431,7 @@ export function FacilitatorWorkspace({
                 type="button"
                 disabled={chatBusy}
                 onClick={() => sendCopilot(chip)}
-                className="shrink-0 text-[11px] px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500"
+                className="shrink-0 text-xs px-2.5 py-1 border border-[#0b0c0c] bg-white text-[#1d70b8] font-medium hover:bg-[#ffdd00] hover:text-[#0b0c0c]"
               >
                 {chip}
               </button>
@@ -456,89 +442,84 @@ export function FacilitatorWorkspace({
               e.preventDefault();
               sendCopilot(chatInput);
             }}
-            className="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2 bg-slate-50 dark:bg-slate-950/60"
+            className="p-3 border-t border-[#b1b4b6] flex gap-2 bg-[#f3f2f1]"
           >
             <input
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              placeholder="Paste notes or ask Co-Pilot to help with controls/docs..."
-              className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs"
+              placeholder="Paste notes or ask Co-Pilot to help with controls or docs..."
+              className="govuk-input flex-1 px-3 py-2 text-xs"
             />
             <button
               type="submit"
               disabled={chatBusy || !chatInput.trim()}
-              className="px-3 py-2 rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 text-xs font-semibold disabled:opacity-40"
+              className="govuk-btn-primary px-3.5 py-2 text-xs disabled:opacity-40"
             >
               <Send className="w-3.5 h-3.5" />
             </button>
           </form>
         </section>
 
-        {/* RIGHT 7 COLS: 7-Principle SbD Strip + 4 Segmented Detail Tabs */}
+        {/* RIGHT 7 COLS: 7-Principle SbD Strip + 4 Segmented GOV.UK Tabs */}
         <section className="lg:col-span-7 flex flex-col gap-3 min-h-0">
-          {/* Always-Visible 7-Principle JSP 440 SbD Readiness Strip */}
           <div className="grid grid-cols-7 gap-1.5 shrink-0">
             {detail.metrics.sbd_principles.map((p) => {
-              const ragCls =
+              const cls =
                 p.rag === 'GREEN'
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                  ? 'border-[#00703c] bg-[#cce2d8] text-[#005a30]'
                   : p.rag === 'AMBER'
-                    ? 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300'
-                    : 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300';
+                    ? 'border-[#f47738] bg-[#fff7bf] text-[#594d00]'
+                    : 'border-[#d4351c] bg-[#f6d7d2] text-[#942514]';
               return (
                 <div
                   key={p.id}
                   title={`${p.code}: ${p.title} (${p.controls_verified}/${p.controls_applicable} verified)`}
-                  className={`p-2 rounded-lg border text-center font-mono ${ragCls}`}
+                  className={`p-2 border-t-4 border text-center font-mono ${cls}`}
                 >
                   <div className="text-[10px] font-bold">{p.code}</div>
-                  <div className="text-sm font-extrabold tabular-nums mt-0.5">{p.maturity}</div>
-                  <div className="text-[9px] opacity-80 truncate">{p.discrepancy_count > 0 ? `${p.discrepancy_count} Flag` : p.rag}</div>
+                  <div className="text-base font-extrabold tabular-nums mt-0.5">{p.maturity}</div>
+                  <div className="text-[9px] font-bold uppercase truncate">
+                    {p.discrepancy_count > 0 ? `${p.discrepancy_count} Flag` : p.rag}
+                  </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Segmented Tab Card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex-1 flex flex-col overflow-hidden min-h-0">
-            <div className="px-4 pt-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-4 overflow-x-auto shrink-0">
+          <div className="bg-white border border-[#b1b4b6] flex-1 flex flex-col overflow-hidden min-h-0">
+            <div className="px-4 pt-2 border-b border-[#b1b4b6] bg-[#f3f2f1] flex items-center gap-5 overflow-x-auto shrink-0">
               {[
-                { id: 'documents', label: `Evidence & Doc Gaps (${detail.documents.length})`, badge: detail.metrics.stale_docs_count + detail.metrics.missing_doc_types.length },
-                { id: 'controls', label: `Scoped Controls (${detail.metrics.applicable_count}/108)`, badge: detail.metrics.unresolved_discrepancies },
-                { id: 'remediation', label: `Assessor Remediation Inbox (${openPlTasks.length})`, badge: openPlTasks.length },
-                { id: 'profile', label: 'Capability Profile (12)', badge: detail.metrics.auto_drafted_count },
+                { id: 'documents', label: `Evidence & doc gaps (${detail.documents.length})`, badge: detail.metrics.stale_docs_count + detail.metrics.missing_doc_types.length },
+                { id: 'controls', label: `Scoped controls (${detail.metrics.applicable_count}/108)`, badge: detail.metrics.unresolved_discrepancies },
+                { id: 'remediation', label: `Remediation inbox (${openPlTasks.length})`, badge: openPlTasks.length },
+                { id: 'profile', label: 'Capability profile (12)', badge: detail.metrics.auto_drafted_count },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setSubTab(t.id as typeof subTab)}
-                  className={`pb-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-1.5 ${
+                  className={`pb-2.5 pt-1 text-xs whitespace-nowrap border-b-4 transition-colors flex items-center gap-1.5 ${
                     subTab === t.id
-                      ? 'border-amber-500 text-slate-950 dark:text-white'
-                      : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                      ? 'border-[#1d70b8] font-bold text-[#0b0c0c]'
+                      : 'border-transparent font-medium text-[#1d70b8] hover:text-[#003078]'
                   }`}
                 >
                   <span>{t.label}</span>
-                  {t.badge > 0 && (
-                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 tabular-nums">
-                      {t.badge}
-                    </span>
-                  )}
+                  {t.badge > 0 && <span className="govuk-tag govuk-tag--red tabular-nums">{t.badge}</span>}
                 </button>
               ))}
             </div>
 
-            {/* Tab Content Area (Independently Scrollable) */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {/* TAB: EVIDENCE DOCUMENTS & AI GAP CHECKER */}
               {subTab === 'documents' && (
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <div className="text-xs font-semibold text-slate-900 dark:text-white">
-                        Submitted Evidence Vault &amp; AI Gap/Freshness Evaluator
+                      <div className="text-sm font-bold text-[#0b0c0c]">
+                        Submitted Evidence Vault and AI gap/freshness evaluator
                       </div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-xs text-[#505a5f]">
                         Upload HLD, ITHC, DPIA, DR Plan, or CycloneDX SBOMs to inspect clause shortfalls and staleness before submission.
                       </div>
                     </div>
@@ -546,21 +527,20 @@ export function FacilitatorWorkspace({
                       type="button"
                       disabled={isReadOnly}
                       onClick={() => setShowUpload((v) => !v)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 disabled:opacity-40"
+                      className="govuk-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs disabled:opacity-40"
                     >
                       <FileUp className="w-3.5 h-3.5" />
-                      {showUpload ? 'Close Uploader' : 'Upload / Paste Evidence'}
+                      {showUpload ? 'Close uploader' : 'Upload or paste evidence'}
                     </button>
                   </div>
 
-                  {/* Missing Core Document Alert Banner */}
                   {detail.metrics.missing_doc_types.length > 0 && (
-                    <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/35 text-xs text-amber-800 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
+                    <div className="govuk-inset govuk-inset--yellow text-xs text-[#0b0c0c] flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
+                        <AlertTriangle className="w-4 h-4 text-[#f47738] shrink-0" />
                         <span>
-                          <strong>Missing Baseline Artefacts:</strong>{' '}
-                          <span className="font-mono">{detail.metrics.missing_doc_types.join(', ')}</span>
+                          <strong>Missing baseline artefacts:</strong>{' '}
+                          <span className="font-mono font-bold">{detail.metrics.missing_doc_types.join(', ')}</span>
                         </span>
                       </div>
                       <button
@@ -569,23 +549,22 @@ export function FacilitatorWorkspace({
                           const dt = detail.metrics.missing_doc_types[0];
                           sendCopilot(`Draft the core sections we need for our missing ${dt} artefact.`, 'draft-section', dt);
                         }}
-                        className="font-mono text-[11px] px-2 py-1 rounded bg-amber-400 text-slate-950 font-semibold"
+                        className="govuk-btn-secondary px-2.5 py-1 text-xs"
                       >
                         Draft {detail.metrics.missing_doc_types[0]} in Co-Pilot
                       </button>
                     </div>
                   )}
 
-                  {/* Uploader Form */}
                   {showUpload && (
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-300 dark:border-slate-700 space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div className="p-4 bg-[#f3f2f1] border-2 border-[#0b0c0c] space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="block font-mono text-[10px] text-slate-500 mb-1">DOCUMENT TYPE</label>
+                          <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Document type</label>
                           <select
                             value={docType}
                             onChange={(e) => setDocType(e.target.value as DocType)}
-                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
+                            className="govuk-input w-full px-2.5 py-1.5 text-xs"
                           >
                             {DOC_TYPES.map((dt) => (
                               <option key={dt} value={dt}>{dt}</option>
@@ -593,32 +572,32 @@ export function FacilitatorWorkspace({
                           </select>
                         </div>
                         <div>
-                          <label className="block font-mono text-[10px] text-slate-500 mb-1">TITLE *</label>
+                          <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Title</label>
                           <input
                             value={docTitle}
                             onChange={(e) => setDocTitle(e.target.value)}
                             placeholder="e.g., Bowman OS HLD v2.0"
-                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
+                            className="govuk-input w-full px-2.5 py-1.5 text-xs"
                           />
                         </div>
                         <div>
-                          <label className="block font-mono text-[10px] text-slate-500 mb-1">VERSION</label>
+                          <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Version</label>
                           <input
                             value={docVersion}
                             onChange={(e) => setDocVersion(e.target.value)}
-                            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-mono"
+                            className="govuk-input w-full px-2.5 py-1.5 text-xs font-mono"
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="block font-mono text-[10px] text-slate-500 mb-1">
-                          ATTACH FILE (PDF / MARKDOWN / CYCLONEDX JSON) OR PASTE TEXT BELOW
+                        <label className="block text-xs font-bold text-[#0b0c0c] mb-1">
+                          Upload file (PDF, Markdown, CycloneDX JSON) or paste text below
                         </label>
                         <input
                           type="file"
                           accept=".pdf,.md,.txt,.json"
                           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
-                          className="text-xs text-slate-600 dark:text-slate-300"
+                          className="text-xs text-[#0b0c0c]"
                         />
                       </div>
                       <textarea
@@ -626,66 +605,54 @@ export function FacilitatorWorkspace({
                         value={docText}
                         onChange={(e) => setDocText(e.target.value)}
                         placeholder="Paste document sections here to run immediate clause-level gap & contradiction analysis..."
-                        className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono"
+                        className="govuk-input w-full px-3 py-2 text-xs font-mono"
                       />
                       <div className="flex justify-end gap-2">
-                        <button type="button" onClick={() => setShowUpload(false)} className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700">
+                        <button type="button" onClick={() => setShowUpload(false)} className="govuk-btn-secondary px-3 py-1.5 text-xs">
                           Cancel
                         </button>
                         <button
                           type="button"
                           disabled={uploadingDoc || !docTitle.trim()}
                           onClick={handleUploadDoc}
-                          className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40"
+                          className="govuk-btn-primary px-4 py-1.5 text-xs disabled:opacity-40"
                         >
-                          {uploadingDoc ? 'Parsing & Scoring...' : 'Ingest & Run Gap Analysis'}
+                          {uploadingDoc ? 'Parsing and scoring...' : 'Ingest and run gap analysis'}
                         </button>
                       </div>
                     </div>
                   )}
 
-                  {/* Document Cards */}
                   <div className="space-y-3">
                     {detail.documents.map((doc) => {
-                      const freshBadge =
+                      const freshTag =
                         doc.freshness_status === 'CURRENT'
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                          ? 'govuk-tag--green'
                           : doc.freshness_status === 'EXPIRING_SOON'
-                            ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40'
-                            : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40';
+                            ? 'govuk-tag--yellow'
+                            : doc.freshness_status === 'ARCH_DRIFT_STALE'
+                              ? 'govuk-tag--purple'
+                              : 'govuk-tag--red';
                       return (
-                        <div
-                          key={doc.id}
-                          className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2.5"
-                        >
+                        <div key={doc.id} className="p-4 border border-[#b1b4b6] bg-white space-y-2.5">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div className="flex items-start gap-2.5">
-                              <FileText className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />
+                              <FileText className="w-4 h-4 text-[#1d70b8] mt-0.5 shrink-0" />
                               <div>
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-bold">
-                                    {doc.doc_type}
-                                  </span>
-                                  <span className="text-xs font-bold text-slate-900 dark:text-white">{doc.title}</span>
-                                  <span className="font-mono text-[10px] text-slate-500">v{doc.version}</span>
-                                  {doc.programme_id && (
-                                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                                      INHERITED FROM PROGRAMME
-                                    </span>
-                                  )}
+                                  <span className="govuk-tag govuk-tag--grey">{doc.doc_type}</span>
+                                  <span className="text-sm font-bold text-[#0b0c0c]">{doc.title}</span>
+                                  <span className="font-mono text-xs text-[#505a5f]">v{doc.version}</span>
+                                  {doc.programme_id && <span className="govuk-tag govuk-tag--blue">Inherited</span>}
                                 </div>
-                                <div className="font-mono text-[10px] text-slate-500 mt-0.5">
+                                <div className="font-mono text-[11px] text-[#505a5f] mt-0.5">
                                   {doc.filename} · {doc.freshness_reason}
                                 </div>
                               </div>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <span className={`font-mono text-[10px] px-2 py-0.5 rounded border ${freshBadge}`}>
-                                {doc.freshness_status}
-                              </span>
-                              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-white dark:bg-slate-800 tabular-nums">
-                                Score {doc.gap_score}%
-                              </span>
+                              <span className={`govuk-tag ${freshTag}`}>{doc.freshness_status}</span>
+                              <span className="govuk-tag govuk-tag--grey tabular-nums">Score {doc.gap_score}%</span>
                               {!isReadOnly && doc.system_id && (
                                 <button
                                   type="button"
@@ -693,7 +660,7 @@ export function FacilitatorWorkspace({
                                     await api.deleteDocument(detail.system.id, doc.id);
                                     await onRefresh();
                                   }}
-                                  className="p-1 text-slate-400 hover:text-rose-500"
+                                  className="p-1 text-[#505a5f] hover:text-[#d4351c]"
                                   title="Delete document"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -702,31 +669,28 @@ export function FacilitatorWorkspace({
                             </div>
                           </div>
 
-                          {/* Clause-Level Gap Findings */}
                           {doc.gap_findings.length > 0 ? (
-                            <div className="space-y-1.5 pl-6">
+                            <div className="space-y-2 pl-6">
                               {doc.gap_findings.map((gf, i) => (
                                 <div
                                   key={i}
-                                  className={`p-2.5 rounded-lg border text-xs ${
-                                    gf.status === 'CONTRADICTORY'
-                                      ? 'bg-rose-500/10 border-rose-500/35 text-rose-800 dark:text-rose-200'
-                                      : 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200'
+                                  className={`govuk-inset text-xs ${
+                                    gf.status === 'CONTRADICTORY' ? 'govuk-inset--red' : 'govuk-inset--yellow'
                                   }`}
                                 >
-                                  <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px]">
-                                    <span className="font-bold">
+                                  <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[11px] font-bold text-[#0b0c0c]">
+                                    <span>
                                       [{gf.status} · {gf.severity}] {gf.control_id} · {gf.policy_reference}
                                     </span>
                                     {gf.cited_page && (
-                                      <span>
+                                      <span className="text-[#505a5f]">
                                         p.{gf.cited_page} {gf.cited_section ? `· ${gf.cited_section}` : ''}
                                       </span>
                                     )}
                                   </div>
-                                  <div className="mt-1">{gf.summary}</div>
-                                  <div className="text-[11px] opacity-85 mt-1">
-                                    <strong>Fix:</strong> {gf.recommendation}
+                                  <div className="mt-1 text-[#0b0c0c]">{gf.summary}</div>
+                                  <div className="text-xs text-[#505a5f] mt-1">
+                                    <strong className="text-[#0b0c0c]">Recommended fix:</strong> {gf.recommendation}
                                   </div>
                                 </div>
                               ))}
@@ -739,14 +703,14 @@ export function FacilitatorWorkspace({
                                     doc.doc_type
                                   )
                                 }
-                                className="text-[11px] font-mono text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
+                                className="text-xs font-bold text-[#1d70b8] underline hover:text-[#003078] inline-flex items-center gap-1"
                               >
-                                <Sparkles className="w-3 h-3" /> Draft missing section in Delivery Co-Pilot
+                                <Sparkles className="w-3.5 h-3.5" /> Draft missing section in Delivery Co-Pilot
                               </button>
                             </div>
                           ) : (
-                            <div className="pl-6 text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5" />
+                            <div className="pl-6 text-xs text-[#005a30] font-medium flex items-center gap-1.5">
+                              <CheckCircle2 className="w-4 h-4 text-[#00703c]" />
                               All mapped policy clauses satisfied with verifiable citations.
                             </div>
                           )}
@@ -757,14 +721,14 @@ export function FacilitatorWorkspace({
                 </div>
               )}
 
-              {/* TAB: SCOPED 108 CONTROLS (Smart Accordion + SME Delegation + Discrepancy Banners) */}
+              {/* TAB: SCOPED 108 CONTROLS */}
               {subTab === 'controls' && (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <select
                       value={selectedDomain}
                       onChange={(e) => setSelectedDomain(e.target.value)}
-                      className="rounded-lg text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5"
+                      className="govuk-input text-xs px-2.5 py-1.5"
                     >
                       <option value="ALL">All 10 Assurance Domains (108)</option>
                       {domains.map((d) => (
@@ -777,7 +741,7 @@ export function FacilitatorWorkspace({
                       value={ctrlSearch}
                       onChange={(e) => setCtrlSearch(e.target.value)}
                       placeholder="Filter Q-ID, title, or JSP ref..."
-                      className="flex-1 min-w-[160px] rounded-lg text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5"
+                      className="govuk-input flex-1 min-w-[160px] text-xs px-2.5 py-1.5"
                     />
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -785,8 +749,8 @@ export function FacilitatorWorkspace({
                       [
                         ['ALL', 'All'],
                         ['FLAGGED', 'Discrepancies'],
-                        ['INCOMPLETE', 'Needs Attention'],
-                        ['DELEGATED', 'SME Delegated'],
+                        ['INCOMPLETE', 'Needs attention'],
+                        ['DELEGATED', 'SME delegated'],
                         ['INHERITED', `Inherited (${detail.metrics.inherited_verified_count})`],
                         ['AUTO_NA', `Auto-N/A (${detail.metrics.auto_na_count})`],
                       ] as const
@@ -795,10 +759,10 @@ export function FacilitatorWorkspace({
                         key={id}
                         type="button"
                         onClick={() => setCtrlFilter(id)}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono border transition-colors ${
+                        className={`px-2.5 py-1 text-xs font-mono border ${
                           ctrlFilter === id
-                            ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-slate-900 dark:border-slate-100'
-                            : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                            ? 'bg-[#0b0c0c] text-white border-[#0b0c0c] font-bold'
+                            : 'bg-[#f3f2f1] text-[#0b0c0c] border-[#b1b4b6] hover:bg-[#dbdad9]'
                         }`}
                       >
                         {label}
@@ -818,12 +782,12 @@ export function FacilitatorWorkspace({
                       return (
                         <div
                           key={ctrl.id}
-                          className={`rounded-lg border overflow-hidden ${
+                          className={`border ${
                             isFlagged
-                              ? 'border-rose-500/50 bg-rose-500/5'
+                              ? 'border-[#d4351c] bg-[#fdf4f3]'
                               : resp?.scope_state === 'INHERITED_VERIFIED'
-                                ? 'border-emerald-500/30 bg-emerald-500/5'
-                                : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
+                                ? 'border-[#00703c] bg-[#f0f8f4]'
+                                : 'border-[#b1b4b6] bg-white'
                           }`}
                         >
                           <button
@@ -832,28 +796,26 @@ export function FacilitatorWorkspace({
                             className="w-full px-3 py-2.5 text-left flex items-center justify-between gap-2"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              {isOpen ? <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" /> : <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />}
-                              <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">{ctrl.id}</span>
-                              <span className="text-xs font-semibold text-slate-900 dark:text-white truncate">{ctrl.title}</span>
-                              <span className="hidden sm:inline font-mono text-[10px] text-slate-500">{ctrl.reference}</span>
+                              {isOpen ? <ChevronDown className="w-4 h-4 shrink-0 text-[#0b0c0c]" /> : <ChevronRight className="w-4 h-4 shrink-0 text-[#0b0c0c]" />}
+                              <span className="font-mono text-xs font-bold text-[#1d70b8]">{ctrl.id}</span>
+                              <span className="text-xs font-bold text-[#0b0c0c] truncate">{ctrl.title}</span>
+                              <span className="hidden sm:inline font-mono text-[10px] text-[#505a5f]">{ctrl.reference}</span>
                             </div>
-                            <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+                            <div className="flex items-center gap-1.5 shrink-0">
                               {delegatedUser && (
-                                <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-300">
+                                <span className="govuk-tag govuk-tag--blue">
                                   SME: {delegatedUser.display_name.split(' ')[1] || delegatedUser.display_name}
                                 </span>
                               )}
                               {resp?.provenance === 'auto-drafted' && (
-                                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                                  AUTO-DRAFTED
-                                </span>
+                                <span className="govuk-tag govuk-tag--yellow">Auto-drafted</span>
                               )}
                               {alert && (
-                                <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300">
-                                  {alert.status === 'WAIVED_BY_RBC' ? 'WAIVED RBC' : 'CySOC FLAG'}
+                                <span className={`govuk-tag ${alert.status === 'WAIVED_BY_RBC' ? 'govuk-tag--yellow' : 'govuk-tag--red'}`}>
+                                  {alert.status === 'WAIVED_BY_RBC' ? 'Waived RBC' : 'CySOC flag'}
                                 </span>
                               )}
-                              <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                              <span className="govuk-tag govuk-tag--grey">
                                 {resp?.scope_state === 'AUTO_NOT_APPLICABLE'
                                   ? 'AUTO-N/A'
                                   : resp?.scope_state === 'INHERITED_VERIFIED'
@@ -864,31 +826,31 @@ export function FacilitatorWorkspace({
                           </button>
 
                           {isOpen && resp && (
-                            <div className="px-4 pb-3.5 pt-1 border-t border-slate-200/70 dark:border-slate-800/70 space-y-2.5 text-xs">
+                            <div className="px-4 pb-3.5 pt-2 border-t border-[#b1b4b6] bg-white space-y-2.5 text-xs">
                               {alert && (
-                                <div className="p-2.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-800 dark:text-rose-200 flex items-start gap-2">
-                                  <AlertOctagon className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+                                <div className="govuk-inset govuk-inset--red flex items-start gap-2">
+                                  <AlertOctagon className="w-4 h-4 shrink-0 mt-0.5 text-[#d4351c]" />
                                   <div>
-                                    <div className="font-semibold">{alert.finding_title} ({alert.source})</div>
-                                    <div className="font-mono text-[11px] mt-0.5">
+                                    <div className="font-bold text-[#0b0c0c]">{alert.finding_title} ({alert.source})</div>
+                                    <div className="font-mono text-[11px] text-[#505a5f] mt-0.5">
                                       Observed: {alert.observed_value} · Expected: {alert.expected_value} · Status: {alert.status}
                                     </div>
                                   </div>
                                 </div>
                               )}
-                              <p className="text-slate-700 dark:text-slate-300">{ctrl.prompt}</p>
-                              <p className="text-[11px] text-slate-500">Guidance: {ctrl.guidance}</p>
+                              <p className="text-[#0b0c0c] font-medium">{ctrl.prompt}</p>
+                              <p className="text-xs text-[#505a5f]">Guidance: {ctrl.guidance}</p>
 
                               {resp.scope_state === 'AUTO_NOT_APPLICABLE' ? (
-                                <div className="p-2.5 rounded bg-slate-100 dark:bg-slate-900 font-mono text-[11px] text-slate-500 flex items-center justify-between">
+                                <div className="p-2.5 bg-[#f3f2f1] font-mono text-[11px] text-[#505a5f] flex items-center justify-between">
                                   <span>{resp.scope_reason}</span>
-                                  <button type="button" onClick={onOpenTriage} className="text-amber-500 hover:underline">
-                                    Adjust Triage
+                                  <button type="button" onClick={onOpenTriage} className="text-[#1d70b8] font-bold underline">
+                                    Adjust triage
                                   </button>
                                 </div>
                               ) : resp.scope_state === 'INHERITED_VERIFIED' ? (
-                                <div className="p-2.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] flex items-center gap-2">
-                                  <Layers className="w-3.5 h-3.5" />
+                                <div className="govuk-inset govuk-inset--green text-[#005a30] text-xs flex items-center gap-2">
+                                  <Layers className="w-4 h-4 shrink-0" />
                                   {resp.scope_reason} — no manual response required.
                                 </div>
                               ) : (
@@ -901,10 +863,10 @@ export function FacilitatorWorkspace({
                                           type="button"
                                           disabled={isReadOnly}
                                           onClick={() => handleControlSave(ctrl.id, { claim_status: st, provenance: 'confirmed' })}
-                                          className={`px-2 py-1 rounded text-[10px] font-mono border disabled:opacity-40 ${
+                                          className={`px-2.5 py-1 text-[10px] font-mono border disabled:opacity-40 ${
                                             resp.claim_status === st
-                                              ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 border-slate-900'
-                                              : 'border-slate-300 dark:border-slate-700'
+                                              ? 'bg-[#0b0c0c] text-white border-[#0b0c0c] font-bold'
+                                              : 'bg-[#f3f2f1] text-[#0b0c0c] border-[#b1b4b6]'
                                           }`}
                                         >
                                           {st}
@@ -912,12 +874,12 @@ export function FacilitatorWorkspace({
                                       ))}
                                     </div>
                                     <div className="flex items-center gap-1.5">
-                                      <UserPlus className="w-3.5 h-3.5 text-sky-500" />
+                                      <UserPlus className="w-3.5 h-3.5 text-[#1d70b8]" />
                                       <select
                                         disabled={isReadOnly}
                                         value={resp.delegated_to_user_id ?? ''}
                                         onChange={(e) => handleDelegate(ctrl.id, e.target.value)}
-                                        className="rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-[11px]"
+                                        className="govuk-input px-2 py-1 text-[11px]"
                                       >
                                         <option value="">Delegate to SME...</option>
                                         {users.map((u) => (
@@ -938,8 +900,8 @@ export function FacilitatorWorkspace({
                                         handleControlSave(ctrl.id, { answer_text: e.target.value, provenance: 'confirmed' });
                                       }
                                     }}
-                                    placeholder="Evidence statement & justification (auto-confirms on blur)..."
-                                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs disabled:opacity-60"
+                                    placeholder="Evidence statement and justification (auto-confirms on blur)..."
+                                    className="govuk-input w-full px-2.5 py-1.5 text-xs"
                                   />
                                   <input
                                     disabled={isReadOnly}
@@ -950,7 +912,7 @@ export function FacilitatorWorkspace({
                                       }
                                     }}
                                     placeholder="1LA Local Working Note (OFFICIAL DB only — automatically stripped by OSCAL 1.1.2 export)..."
-                                    className="w-full rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1 text-[11px] font-mono text-slate-500"
+                                    className="w-full border border-dashed border-[#505a5f] bg-[#f3f2f1] px-2.5 py-1 text-[11px] font-mono text-[#505a5f]"
                                   />
                                 </div>
                               )}
@@ -963,37 +925,31 @@ export function FacilitatorWorkspace({
                 </div>
               )}
 
-              {/* TAB: ASSESSOR REMEDIATION INBOX (Closed Feedback Loop!) */}
+              {/* TAB: ASSESSOR REMEDIATION INBOX */}
               {subTab === 'remediation' && (
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs font-semibold text-slate-900 dark:text-white">
-                      Assessor-Dispatched Remediation Actions ({plTasks.length})
+                    <div className="text-sm font-bold text-[#0b0c0c]">
+                      Assessor-dispatched remediation actions ({plTasks.length})
                     </div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-xs text-[#505a5f]">
                       Action items pushed directly here via 1LA/2LA 1-Click Dispatch. Address each task and submit a new immutable Snapshot to close the loop.
                     </div>
                   </div>
                   {plTasks.length === 0 ? (
-                    <div className="p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
-                      <ClipboardCheck className="w-6 h-6 mx-auto mb-2 text-emerald-500" />
+                    <div className="p-6 border border-[#b1b4b6] bg-[#f3f2f1] text-center text-xs text-[#505a5f]">
+                      <ClipboardCheck className="w-6 h-6 mx-auto mb-2 text-[#00703c]" />
                       No dispatched Assessor remediation tasks open for {detail.system.name}.
                     </div>
                   ) : (
                     plTasks.map((t) => (
                       <div
                         key={t.id}
-                        className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex flex-wrap items-start justify-between gap-3"
+                        className="p-4 border border-[#b1b4b6] border-l-4 border-l-[#d4351c] bg-white flex flex-wrap items-start justify-between gap-3"
                       >
                         <div className="space-y-1 max-w-xl">
-                          <div className="flex items-center gap-2 font-mono text-[10px]">
-                            <span
-                              className={`px-1.5 py-0.5 rounded font-bold ${
-                                t.priority === 'IMMEDIATE'
-                                  ? 'bg-rose-500/20 text-rose-600 dark:text-rose-300'
-                                  : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                              }`}
-                            >
+                          <div className="flex items-center gap-2">
+                            <span className={`govuk-tag ${t.priority === 'IMMEDIATE' ? 'govuk-tag--red' : 'govuk-tag--yellow'}`}>
                               {t.priority}
                             </span>
                             {t.control_id && (
@@ -1004,15 +960,15 @@ export function FacilitatorWorkspace({
                                   setCtrlSearch(t.control_id!);
                                   setSubTab('controls');
                                 }}
-                                className="text-sky-600 dark:text-sky-400 hover:underline"
+                                className="text-xs font-bold text-[#1d70b8] underline"
                               >
                                 Jump to {t.control_id}
                               </button>
                             )}
-                            <span className="text-slate-500">Due {t.due_at?.slice(0, 10) ?? 'TBD'}</span>
+                            <span className="font-mono text-[11px] text-[#505a5f]">Due {t.due_at?.slice(0, 10) ?? 'TBD'}</span>
                           </div>
-                          <div className="text-xs font-bold text-slate-900 dark:text-white">{t.title}</div>
-                          <div className="text-xs text-slate-600 dark:text-slate-400">{t.action_detail}</div>
+                          <div className="text-sm font-bold text-[#0b0c0c]">{t.title}</div>
+                          <div className="text-xs text-[#505a5f]">{t.action_detail}</div>
                         </div>
                         <select
                           disabled={isReadOnly}
@@ -1022,7 +978,7 @@ export function FacilitatorWorkspace({
                             await onRefresh();
                             onNotify(`Task ${t.id} marked ${e.target.value}.`);
                           }}
-                          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-mono"
+                          className="govuk-input px-2.5 py-1.5 text-xs font-mono"
                         >
                           <option value="OPEN">OPEN</option>
                           <option value="IN_PROGRESS">IN_PROGRESS</option>
@@ -1034,44 +990,42 @@ export function FacilitatorWorkspace({
                 </div>
               )}
 
-              {/* TAB: CAPABILITY PROFILE (Aegis 12 Fields with Provenance) */}
+              {/* TAB: CAPABILITY PROFILE */}
               {subTab === 'profile' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs text-slate-500">
-                      Human-confirmed fields are protected from silent AI overwrites (`409 Provenance Guard`).
+                    <div className="text-xs text-[#505a5f]">
+                      Human-confirmed fields are protected from silent AI overwrites (<code className="font-mono">409 Provenance Guard</code>).
                     </div>
                     {!isReadOnly && (
                       <button
                         type="button"
                         onClick={handleConfirmAll}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white"
+                        className="govuk-btn-primary inline-flex items-center gap-1 px-3 py-1.5 text-xs"
                       >
-                        <Check className="w-3.5 h-3.5" /> Confirm All Drafted
+                        <Check className="w-3.5 h-3.5" /> Confirm all drafted
                       </button>
                     )}
                   </div>
                   {PROFILE_SECTIONS.map((sec) => (
                     <div key={sec.title} className="space-y-2.5">
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800 pb-1">
+                      <div className="text-sm font-bold text-[#0b0c0c] border-b-2 border-[#0b0c0c] pb-1">
                         {sec.title}
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {sec.fields.map((f) => {
                           const pf = detail.system.profile[f.key] ?? { value: '', provenance: 'empty', updated_at: '', source_note: '' };
-                          const pBadge =
+                          const pTag =
                             pf.provenance === 'confirmed'
-                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                              ? 'govuk-tag--green'
                               : pf.provenance === 'auto-drafted'
-                                ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                                : 'bg-slate-200 dark:bg-slate-800 text-slate-500';
+                                ? 'govuk-tag--yellow'
+                                : 'govuk-tag--grey';
                           return (
                             <div key={f.key} className="space-y-1">
                               <div className="flex items-center justify-between">
-                                <label className="text-xs font-medium text-slate-700 dark:text-slate-300">{f.label}</label>
-                                <span className={`font-mono text-[9px] uppercase px-1.5 py-0.5 rounded ${pBadge}`}>
-                                  {pf.provenance}
-                                </span>
+                                <label className="text-xs font-bold text-[#0b0c0c]">{f.label}</label>
+                                <span className={`govuk-tag ${pTag}`}>{pf.provenance}</span>
                               </div>
                               <textarea
                                 rows={2}
@@ -1090,7 +1044,7 @@ export function FacilitatorWorkspace({
                                   }
                                 }}
                                 placeholder={f.placeholder}
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs disabled:opacity-60"
+                                className="govuk-input w-full px-2.5 py-1.5 text-xs"
                               />
                             </div>
                           );

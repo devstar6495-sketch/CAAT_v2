@@ -6,7 +6,6 @@ import {
   ClipboardList,
   Layers,
   Plus,
-  Sparkles,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -90,67 +89,64 @@ export function FrontDoorView({
   const systems = dashboard?.systems ?? [];
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 py-6 space-y-8">
-      {/* Hero Banner */}
-      <section className="cmd-grid-bg rounded-xl border border-slate-800 p-6 md:p-8 text-white">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div>
+      {/* GOV.UK Product Masthead (#1d70b8) */}
+      <section className="govuk-masthead">
+        <div className="max-w-[1440px] mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-3">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-amber-400 flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              UK MOD SECURE BY DESIGN (JSP 440 LEAFLET 5C) · AI-ACCELERATED CAAT
+            <div className="font-mono text-xs uppercase tracking-wider text-white/85">
+              UK Ministry of Defence · JSP 440 Leaflet 5C (Secure by Design)
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
-              Speed up the full cyber assurance loop — from system initiation to Statement of Assurance.
+            <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+              Register, assure and monitor Defence cyber capabilities faster
             </h1>
-            <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-              Register one or multiple systems with automatic <strong className="text-white">Programme Inheritance</strong> &amp;{' '}
-              <strong className="text-white">Smart Triage</strong>, verify documents for gaps and staleness in real time, interrogate portfolio risks with the{' '}
-              <strong className="text-amber-300">SRO AI Advisor</strong>, and accelerate 1LA/2LA iteration via{' '}
-              <strong className="text-emerald-300">1-Click Assessor Pack Dispatch</strong>.
+            <p className="text-base text-white/95 max-w-3xl leading-relaxed">
+              Use Aegis CAAT to register one or multiple systems with automatic <strong>Programme Inheritance</strong> and{' '}
+              <strong>Smart Triage</strong>, check documents for gaps and staleness before submission, interrogate
+              portfolio risks with the <strong>SRO AI Advisor</strong>, and accelerate 1LA/2LA review via{' '}
+              <strong>1-Click Remediation Pack Dispatch</strong>.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={onOpenDashboard}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors"
+                className="bg-white text-[#1d70b8] hover:bg-[#f3f2f1] font-bold text-sm px-4 py-2.5 inline-flex items-center gap-2 border-2 border-transparent shadow-[0_2px_0_#003078]"
               >
-                Open Executive Portfolio Dashboard
+                Open Executive Portfolio
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={onOpenAssessor}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors"
+                className="bg-[#003078] text-white hover:bg-[#0b0c0c] font-bold text-sm px-4 py-2.5 border border-white/30"
               >
-                Assessor 1LA/2LA Workbench
+                Go to Assessor workbench
               </button>
             </div>
           </div>
 
-          {/* Right: Live Session Status & Role Context */}
-          <div className="lg:col-span-4 bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">ACTIVE ABAC PERSONA</span>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                {bootstrap.active_persona.role}
-              </span>
+          {/* Right: Crisp White GOV.UK Summary Panel */}
+          <div className="lg:col-span-4 bg-white text-[#0b0c0c] border-t-4 border-[#0b0c0c] p-5 space-y-3 shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#b1b4b6] pb-2">
+              <span className="text-xs font-bold uppercase text-[#505a5f]">Active ABAC persona</span>
+              <span className="govuk-tag govuk-tag--blue">{bootstrap.active_persona.role}</span>
             </div>
             <div>
-              <div className="font-semibold text-white">{bootstrap.active_persona.display_name}</div>
-              <div className="text-xs text-slate-400">{bootstrap.active_persona.rank_or_title}</div>
+              <div className="text-base font-bold text-[#0b0c0c]">{bootstrap.active_persona.display_name}</div>
+              <div className="text-xs text-[#505a5f]">{bootstrap.active_persona.rank_or_title}</div>
             </div>
-            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 font-mono">
-              <div className="bg-slate-900/90 rounded-lg p-2">
-                <div className="text-[10px] text-slate-400">SYSTEMS</div>
-                <div className="text-lg font-bold text-white tabular-nums">{systems.length}</div>
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#b1b4b6] font-mono">
+              <div className="bg-[#f3f2f1] p-2.5">
+                <div className="text-[10px] text-[#505a5f]">SYSTEMS</div>
+                <div className="text-xl font-bold text-[#0b0c0c] tabular-nums">{systems.length}</div>
               </div>
-              <div className="bg-slate-900/90 rounded-lg p-2">
-                <div className="text-[10px] text-slate-400">BLINDSPOTS</div>
-                <div className="text-lg font-bold text-rose-400 tabular-nums">{dashboard?.blindspot_count ?? 0}</div>
+              <div className="bg-[#f6d7d2] p-2.5">
+                <div className="text-[10px] text-[#942514]">BLINDSPOTS</div>
+                <div className="text-xl font-bold text-[#942514] tabular-nums">{dashboard?.blindspot_count ?? 0}</div>
               </div>
-              <div className="bg-slate-900/90 rounded-lg p-2">
-                <div className="text-[10px] text-slate-400">VERIFIED</div>
-                <div className="text-lg font-bold text-emerald-400 tabular-nums">
+              <div className="bg-[#cce2d8] p-2.5">
+                <div className="text-[10px] text-[#005a30]">VERIFIED</div>
+                <div className="text-xl font-bold text-[#005a30] tabular-nums">
                   {dashboard?.mean_verified_effective_pct ?? 0}%
                 </div>
               </div>
@@ -159,312 +155,319 @@ export function FrontDoorView({
         </div>
       </section>
 
-      {/* Personal Action Strip: My SME Delegations & Assessor Remediation Tasks */}
-      {(bootstrap.my_delegations.length > 0 || bootstrap.my_remediation_tasks.length > 0) && (
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2 font-semibold text-sm text-slate-900 dark:text-slate-100">
-                <UserCheck className="w-4 h-4 text-sky-500" />
-                My SME Delegated Controls
+      <div className="max-w-[1440px] mx-auto px-4 py-8 space-y-10">
+        {/* Personal Action Strip: My SME Delegations & Assessor Remediation Tasks */}
+        {(bootstrap.my_delegations.length > 0 || bootstrap.my_remediation_tasks.length > 0) && (
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="border border-[#b1b4b6] bg-white p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#b1b4b6] pb-2.5">
+                <div className="flex items-center gap-2 font-bold text-base text-[#0b0c0c]">
+                  <UserCheck className="w-4 h-4 text-[#1d70b8]" />
+                  My SME delegated controls
+                </div>
+                <span className="govuk-tag govuk-tag--blue tabular-nums">{bootstrap.my_delegations.length} assigned</span>
               </div>
-              <span className="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 tabular-nums">
-                {bootstrap.my_delegations.length} assigned
-              </span>
+              {bootstrap.my_delegations.length === 0 ? (
+                <p className="text-sm text-[#505a5f]">No controls currently delegated to {bootstrap.active_persona.display_name}.</p>
+              ) : (
+                <div className="divide-y divide-[#b1b4b6]">
+                  {bootstrap.my_delegations.slice(0, 3).map((d) => (
+                    <button
+                      key={`${d.system_id}-${d.control_id}`}
+                      type="button"
+                      onClick={() => onOpenSystem(d.system_id, 'controls')}
+                      className="w-full text-left py-2.5 hover:bg-[#f3f2f1] px-2 -mx-2 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-[#1d70b8] underline truncate">
+                          <span className="font-mono mr-1.5">{d.control_id}</span>
+                          {d.control_title}
+                        </div>
+                        <div className="text-xs text-[#505a5f] truncate mt-0.5">
+                          {d.system_name} — {d.note}
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#1d70b8] shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-            {bootstrap.my_delegations.length === 0 ? (
-              <p className="text-xs text-slate-500">No controls currently delegated to {bootstrap.active_persona.display_name}.</p>
-            ) : (
-              <div className="space-y-2">
-                {bootstrap.my_delegations.slice(0, 3).map((d) => (
-                  <button
-                    key={`${d.system_id}-${d.control_id}`}
-                    type="button"
-                    onClick={() => onOpenSystem(d.system_id, 'controls')}
-                    className="w-full text-left p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition-colors flex items-center justify-between gap-2"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                        <span className="font-mono text-sky-600 dark:text-sky-400 mr-1.5">{d.control_id}</span>
-                        {d.control_title}
-                      </div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">
-                        {d.system_name} · {d.note}
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </button>
-                ))}
+
+            <div className="border border-[#b1b4b6] bg-white p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#b1b4b6] pb-2.5">
+                <div className="flex items-center gap-2 font-bold text-base text-[#0b0c0c]">
+                  <ClipboardList className="w-4 h-4 text-[#d4351c]" />
+                  Assessor remediation tasks waiting
+                </div>
+                <span className="govuk-tag govuk-tag--red tabular-nums">{bootstrap.my_remediation_tasks.length} open</span>
               </div>
+              {bootstrap.my_remediation_tasks.length === 0 ? (
+                <p className="text-sm text-[#505a5f]">All dispatched Assessor remediation actions are closed.</p>
+              ) : (
+                <div className="divide-y divide-[#b1b4b6]">
+                  {bootstrap.my_remediation_tasks.slice(0, 3).map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => onOpenSystem(t.system_id, 'remediation')}
+                      className="w-full text-left py-2.5 hover:bg-[#f3f2f1] px-2 -mx-2 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-[#1d70b8] underline truncate">
+                          <span className="govuk-tag govuk-tag--yellow mr-2">{t.priority}</span>
+                          {t.title}
+                        </div>
+                        <div className="text-xs text-[#505a5f] truncate mt-0.5">{t.action_detail}</div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#1d70b8] shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* 6-Column Asymmetric UK Defence Branch Launch Grid (GOV.UK Square Cards) */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#0b0c0c] pb-3">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#505a5f]">
+                Step 1 · Select Defence Service Domain
+              </div>
+              <h2 className="text-2xl font-bold text-[#0b0c0c] mt-0.5">
+                Register a new capability with policy grounding and inheritance
+              </h2>
+            </div>
+            {!canCreate && (
+              <span className="govuk-tag govuk-tag--yellow">
+                Switch persona to Delivery Lead or Admin to register systems
+              </span>
             )}
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2 font-semibold text-sm text-slate-900 dark:text-slate-100">
-                <ClipboardList className="w-4 h-4 text-amber-500" />
-                Assessor Remediation Tasks Waiting
-              </div>
-              <span className="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 tabular-nums">
-                {bootstrap.my_remediation_tasks.length} open
-              </span>
-            </div>
-            {bootstrap.my_remediation_tasks.length === 0 ? (
-              <p className="text-xs text-slate-500">All dispatched Assessor remediation actions are closed.</p>
-            ) : (
-              <div className="space-y-2">
-                {bootstrap.my_remediation_tasks.slice(0, 3).map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => onOpenSystem(t.system_id, 'remediation')}
-                    className="w-full text-left p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-colors flex items-center justify-between gap-2"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                        <span className="font-mono text-amber-600 dark:text-amber-400 mr-1.5">[{t.priority}]</span>
-                        {t.title}
-                      </div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">{t.action_detail}</div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {BRANCH_ORDER.map((branchId) => {
+              const cfg = BRANCH_CONFIGS[branchId];
+              const brSystems = systems.filter((s) => s.system.branch === branchId);
+              return (
+                <div
+                  key={branchId}
+                  className={`${cfg.bentoSpan} border border-[#b1b4b6] bg-white flex flex-col`}
+                >
+                  <div className="relative h-44 overflow-hidden bg-[#0b0c0c]">
+                    <img
+                      src={cfg.image}
+                      alt={cfg.label}
+                      className="w-full h-full object-cover opacity-85"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0c]/95 via-[#0b0c0c]/30 to-transparent" />
+                    <div className="absolute top-3 right-3 bg-white text-[#0b0c0c] font-mono text-[11px] font-bold px-2 py-0.5 tabular-nums">
+                      {brSystems.length} {brSystems.length === 1 ? 'SYSTEM' : 'SYSTEMS'}
                     </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </button>
-                ))}
-              </div>
-            )}
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center gap-3">
+                      <div className="w-10 h-10 bg-[#0b0c0c]/85 border border-white/40 flex items-center justify-center text-white shrink-0">
+                        <BranchInsignia branch={branchId} className="w-6 h-6" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-bold text-white text-lg leading-tight">{cfg.label}</h3>
+                        <div className="text-xs text-white/80 truncate">{cfg.authority}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-4 bg-[#f3f2f1]/50">
+                    <div className="space-y-2">
+                      <p className="text-sm text-[#0b0c0c] leading-relaxed">{cfg.description}</p>
+                      <div className="font-mono text-xs text-[#505a5f]">
+                        Gate: <strong className="text-[#0b0c0c]">{cfg.gateLabel}</strong>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={!canCreate}
+                      onClick={() => openModal(branchId)}
+                      className="govuk-btn-primary w-full py-2 px-3 text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
+                    >
+                      <Plus className="w-4 h-4" />
+                      Register {cfg.label} system
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
-      )}
 
-      {/* Aegis Signature 6-Column Asymmetric UK Defence Branch Photography Bento */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              SELECT DEFENCE SERVICE DOMAIN
+        {/* Authorised Capability Registry */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#0b0c0c] pb-3">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#505a5f]">
+                Authorised Capability Registry
+              </div>
+              <h2 className="text-2xl font-bold text-[#0b0c0c] mt-0.5">
+                Resume an existing system assurance workspace
+              </h2>
             </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Register a New Capability with Branch Policy Grounding &amp; Inheritance
-            </h2>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#505a5f]">
+              <Layers className="w-4 h-4 text-[#00703c]" />
+              {bootstrap.programmes.length} active parent programmes
+            </div>
           </div>
-          {!canCreate && (
-            <span className="text-xs font-mono text-amber-600 dark:text-amber-400">
-              Switch to a Delivery Lead or Admin persona to register new systems
-            </span>
-          )}
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
-          {BRANCH_ORDER.map((branchId) => {
-            const cfg = BRANCH_CONFIGS[branchId];
-            const brSystems = systems.filter((s) => s.system.branch === branchId);
-            return (
-              <div
-                key={branchId}
-                className={`${cfg.bentoSpan} group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col`}
-              >
-                <div className="relative h-48 overflow-hidden bg-slate-950">
-                  <img
-                    src={cfg.image}
-                    alt={cfg.label}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
-                  <div className="absolute top-3 right-3 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/80 text-slate-200 border border-white/15 tabular-nums">
-                    {brSystems.length} {brSystems.length === 1 ? 'SYSTEM' : 'SYSTEMS'}
-                  </div>
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 flex items-center justify-center text-white shrink-0">
-                      <BranchInsignia branch={branchId} className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {systems.map((item) => {
+              const cfg = BRANCH_CONFIGS[item.system.branch];
+              return (
+                <div
+                  key={item.system.id}
+                  className="border border-[#b1b4b6] border-t-4 border-t-[#1d70b8] bg-white p-4 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className={cfg.accentText}>
+                          <BranchInsignia branch={item.system.branch} className="w-5 h-5" />
+                        </span>
+                        <span className="font-mono text-xs text-[#505a5f]">{item.system.code}</span>
+                      </div>
+                      {item.metrics.is_blindspot ? (
+                        <span className="govuk-tag govuk-tag--red">
+                          <AlertTriangle className="w-3 h-3" /> Blindspot
+                        </span>
+                      ) : (
+                        <span className="govuk-tag govuk-tag--green">
+                          <CheckCircle2 className="w-3 h-3" /> {item.metrics.soa_status}
+                        </span>
+                      )}
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="font-display font-bold text-white text-base leading-tight">{cfg.label}</h3>
-                      <div className="text-[11px] text-slate-300 truncate">{cfg.authority}</div>
-                    </div>
-                  </div>
-                </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-2">
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{cfg.description}</p>
-                    <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                      GATE: {cfg.gateLabel}
+                    <div>
+                      <h3 className="font-bold text-base text-[#0b0c0c]">{item.system.name}</h3>
+                      {item.programme_name && (
+                        <div className="text-xs text-[#00703c] font-semibold mt-0.5">
+                          Inherits {item.metrics.inherited_verified_count} verified controls from {item.programme_name}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs tabular-nums">
+                      <div className="p-2 bg-[#f3f2f1] border border-[#b1b4b6]">
+                        <div className="text-[10px] text-[#505a5f]">VERIFIED</div>
+                        <div className="text-base font-bold text-[#0b0c0c]">{item.metrics.verified_effective_pct}%</div>
+                      </div>
+                      <div className="p-2 bg-[#f3f2f1] border border-[#b1b4b6]">
+                        <div className="text-[10px] text-[#505a5f]">SbD MAT</div>
+                        <div className="text-base font-bold text-[#0b0c0c]">{item.metrics.overall_sbd_maturity}/5</div>
+                      </div>
+                      <div className="p-2 bg-[#f3f2f1] border border-[#b1b4b6]">
+                        <div className="text-[10px] text-[#505a5f]">STALE DOCS</div>
+                        <div className={`text-base font-bold ${item.metrics.stale_docs_count > 0 ? 'text-[#d4351c]' : 'text-[#00703c]'}`}>
+                          {item.metrics.stale_docs_count}
+                        </div>
+                      </div>
                     </div>
                   </div>
+
                   <button
                     type="button"
-                    disabled={!canCreate}
-                    onClick={() => openModal(branchId)}
-                    className={`w-full py-2 px-3 rounded-lg text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 ${cfg.accentBg}`}
+                    onClick={() => onOpenSystem(item.system.id)}
+                    className="govuk-btn-secondary w-full py-2 text-sm inline-flex items-center justify-center gap-1.5"
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    Register {cfg.label} System
+                    Open facilitator workspace
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Authorised Systems & Programmes Quick Resume Grid */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              AUTHORISED CAPABILITY REGISTRY
-            </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Resume System Assurance Workspace
-            </h2>
+              );
+            })}
           </div>
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-            <Layers className="w-3.5 h-3.5 text-emerald-500" />
-            {bootstrap.programmes.length} Active Parent Programmes
-          </div>
-        </div>
+        </section>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {systems.map((item) => {
-            const cfg = BRANCH_CONFIGS[item.system.branch];
-            return (
-              <div
-                key={item.system.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between gap-3 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className={`${cfg.accentText}`}>
-                        <BranchInsignia branch={item.system.branch} className="w-5 h-5" />
-                      </span>
-                      <span className="font-mono text-[11px] text-slate-500">{item.system.code}</span>
-                    </div>
-                    {item.metrics.is_blindspot ? (
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 inline-flex items-center gap-1">
-                        <AlertTriangle className="w-3 h-3" /> BLINDSPOT
-                      </span>
-                    ) : (
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> {item.metrics.soa_status}
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">{item.system.name}</h3>
-                    {item.programme_name && (
-                      <div className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">
-                        Inherits: {item.programme_name} ({item.metrics.inherited_verified_count} ctrls)
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs tabular-nums">
-                    <div className="p-2 rounded bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                      <div className="text-[10px] text-slate-500">VERIFIED</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{item.metrics.verified_effective_pct}%</div>
-                    </div>
-                    <div className="p-2 rounded bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                      <div className="text-[10px] text-slate-500">SbD MAT</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{item.metrics.overall_sbd_maturity}/5</div>
-                    </div>
-                    <div className="p-2 rounded bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                      <div className="text-[10px] text-slate-500">STALE DOCS</div>
-                      <div className={`font-bold ${item.metrics.stale_docs_count > 0 ? 'text-rose-500' : 'text-emerald-500'}`}>
-                        {item.metrics.stale_docs_count}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenSystem(item.system.id)}
-                  className="w-full py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 hover:opacity-90 inline-flex items-center justify-center gap-1.5"
-                >
-                  Open Facilitator Workspace
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* New System Registration Modal (Programme Inheritance + Smart Triage) */}
+      {/* GOV.UK System Registration Modal */}
       {modalBranch && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="cmd-grid-bg px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-[#0b0c0c]/75 flex items-center justify-center p-4">
+          <div className="bg-white border-2 border-[#0b0c0c] max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="bg-[#0b0c0c] text-white px-6 py-4 border-b-4 border-[#1d70b8] flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-amber-400">
-                  <BranchInsignia branch={modalBranch} className="w-5 h-5" />
-                </div>
+                <BranchInsignia branch={modalBranch} className="w-6 h-6 text-white" />
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                    NEW CAPABILITY INITIATION · {BRANCH_CONFIGS[modalBranch].label}
+                  <div className="font-mono text-xs text-[#b1b4b6]">
+                    NEW CAPABILITY REGISTRATION · {BRANCH_CONFIGS[modalBranch].label}
                   </div>
-                  <h2 className="text-base font-bold text-white">Register System with Auto-Inheritance &amp; Smart Triage</h2>
+                  <h2 className="text-lg font-bold text-white">Register system with inheritance and smart triage</h2>
                 </div>
               </div>
-              <button type="button" onClick={() => setModalBranch(null)} className="text-slate-400 hover:text-white">
+              <button type="button" onClick={() => setModalBranch(null)} className="text-white hover:text-[#ffdd00]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="p-6 overflow-y-auto space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-mono text-slate-500 mb-1">CAPABILITY / SYSTEM NAME *</label>
+                  <label className="block text-sm font-bold text-[#0b0c0c] mb-1">Capability or system name</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g., Project Sentinel Littoral Sensor Hub"
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                    className="govuk-input w-full px-3 py-2 text-sm"
                   />
                 </div>
-                <div className="flex items-end pb-1">
-                  <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
-                    <input type="checkbox" checked={isJoint} onChange={(e) => setIsJoint(e.target.checked)} />
-                    Joint / Multi-Service Overlay
+                <div className="flex items-end pb-2">
+                  <label className="flex items-center gap-2 text-sm font-medium cursor-pointer text-[#0b0c0c]">
+                    <input
+                      type="checkbox"
+                      checked={isJoint}
+                      onChange={(e) => setIsJoint(e.target.checked)}
+                      className="w-4 h-4 accent-[#0b0c0c]"
+                    />
+                    Joint / Multi-Service
                   </label>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-500 mb-1">
-                  PARENT PROGRAMME / HOSTING PLATFORM (AUTO-INHERIT VERIFIED CONTROLS)
+                <label className="block text-sm font-bold text-[#0b0c0c] mb-1">
+                  Parent programme or hosting platform
                 </label>
+                <p className="text-xs text-[#505a5f] mb-1.5">
+                  Automatically inherits verified platform controls so multi-system teams do not answer them twice.
+                </p>
                 <select
                   value={programmeId}
                   onChange={(e) => setProgrammeId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                  className="govuk-input w-full px-3 py-2 text-sm"
                 >
-                  <option value="">Standalone (No Parent Inheritance)</option>
+                  <option value="">Standalone (No parent inheritance)</option>
                   {bootstrap.programmes.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} ({p.code}) — Auto-inherits {p.inheritable_control_ids.length} controls
+                      {p.name} ({p.code}) — Inherits {p.inheritable_control_ids.length} verified controls
                     </option>
                   ))}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-500 mb-1">OPERATIONAL PURPOSE</label>
+                <label className="block text-sm font-bold text-[#0b0c0c] mb-1">Operational purpose</label>
                 <input
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Short plain-English summary of what this capability does..."
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                  className="govuk-input w-full px-3 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-500 mb-1.5">
-                  SMART ARCHITECTURAL TRIAGE TAGS (AUTO-TRIMS IRRELEVANT CONTROLS)
+                <label className="block text-sm font-bold text-[#0b0c0c] mb-1">
+                  Architectural smart triage tags
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <p className="text-xs text-[#505a5f] mb-2">
+                  Select all that apply to automatically trim non-applicable baseline controls.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {bootstrap.scoping_tags.map((t: ScopingTagDef) => {
                     const active = tags.includes(t.id);
                     return (
@@ -472,14 +475,17 @@ export function FrontDoorView({
                         key={t.id}
                         type="button"
                         onClick={() => toggleTag(t.id)}
-                        className={`text-left p-2.5 rounded-lg border text-xs transition-colors ${
+                        className={`text-left p-3 border-2 text-xs transition-colors ${
                           active
-                            ? 'border-emerald-500 bg-emerald-500/10 text-slate-900 dark:text-white'
-                            : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                            ? 'border-[#00703c] bg-[#f0f8f4] text-[#0b0c0c]'
+                            : 'border-[#b1b4b6] bg-white text-[#0b0c0c] hover:bg-[#f3f2f1]'
                         }`}
                       >
-                        <div className="font-semibold">{t.label}</div>
-                        <div className="font-mono text-[10px] text-amber-600 dark:text-amber-400 mt-0.5">{t.trim_summary}</div>
+                        <div className="font-bold flex items-center justify-between">
+                          <span>{t.label}</span>
+                          {active && <span className="govuk-tag govuk-tag--green">Selected</span>}
+                        </div>
+                        <div className="font-mono text-[11px] text-[#505a5f] mt-1">{t.trim_summary}</div>
                       </button>
                     );
                   })}
@@ -487,30 +493,30 @@ export function FrontDoorView({
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-500 mb-1">
-                  ROUGH ENGINEERING NOTES (OPTIONAL — DELIVERY CO-PILOT WILL AUTO-DRAFT FIELDS)
+                <label className="block text-sm font-bold text-[#0b0c0c] mb-1">
+                  Rough engineering notes (optional)
                 </label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Paste any rough deployment, edge, or security notes..."
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                  placeholder="Paste any rough deployment, edge, or security notes for Delivery Co-Pilot auto-drafting..."
+                  className="govuk-input w-full px-3 py-2 text-sm"
                 />
               </div>
             </div>
 
-            <div className="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3 bg-slate-50 dark:bg-slate-950/60">
-              <button type="button" onClick={() => setModalBranch(null)} className="px-4 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700">
+            <div className="px-6 py-4 border-t border-[#b1b4b6] bg-[#f3f2f1] flex items-center justify-end gap-3">
+              <button type="button" onClick={() => setModalBranch(null)} className="govuk-btn-secondary px-4 py-2 text-sm">
                 Cancel
               </button>
               <button
                 type="button"
                 disabled={submitting || !name.trim()}
                 onClick={handleRegister}
-                className="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 disabled:opacity-40"
+                className="govuk-btn-primary px-5 py-2 text-sm disabled:opacity-40"
               >
-                {submitting ? 'Creating & Auto-Scoping...' : 'Register System & Launch Workspace'}
+                {submitting ? 'Creating and scoping...' : 'Register system and continue'}
               </button>
             </div>
           </div>

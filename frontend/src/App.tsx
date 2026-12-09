@@ -12,6 +12,7 @@ import { AssessorWorkbench } from './components/AssessorWorkbench';
 import { ExecutiveDashboard } from './components/ExecutiveDashboard';
 import { FacilitatorWorkspace } from './components/FacilitatorWorkspace';
 import { FrontDoorView } from './components/FrontDoorView';
+import { GovUkFooter } from './components/GovUkFooter';
 import { OscalModal } from './components/OscalModal';
 import { SmartTriageModal } from './components/SmartTriageModal';
 import { SroAdvisorDrawer } from './components/SroAdvisorDrawer';
@@ -19,11 +20,6 @@ import { SroSignOffModal } from './components/SroSignOffModal';
 import { TopShell, type ActiveTab } from './components/TopShell';
 
 export default function App() {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem('aegis_caat_theme');
-    return saved ? saved === 'dark' : true; // Aegis dark-first default
-  });
-
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [personaId, setPersonaId] = useState<string>('usr-vance');
   const [health, setHealth] = useState({ gcp_location: 'europe-west2', vertex_model: 'gemini-3.5-flash' });
@@ -43,18 +39,12 @@ export default function App() {
     q: '',
   });
 
-  // Modals & SRO Chatbot Drawer
   const [sroDrawerOpen, setSroDrawerOpen] = useState(false);
   const [sroFocus, setSroFocus] = useState<{ id: string | null; name: string | null }>({ id: null, name: null });
   const [showTriage, setShowTriage] = useState(false);
   const [showOscal, setShowOscal] = useState(false);
   const [signOffItem, setSignOffItem] = useState<SystemWithMetrics | null>(null);
   const [toast, setToast] = useState<{ text: string; tone: 'ok' | 'err' } | null>(null);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem('aegis_caat_theme', isDark ? 'dark' : 'light');
-  }, [isDark]);
 
   const notify = useCallback((text: string, tone: 'ok' | 'err' = 'ok') => {
     setToast({ text, tone });
@@ -109,8 +99,13 @@ export default function App() {
 
   if (!bootstrap || !dashboard) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-200 flex items-center justify-center font-mono text-sm">
-        Initializing Aegis CAAT Sovereign Assurance Hub (GCP europe-west2)...
+      <div className="min-h-screen bg-white text-[#0b0c0c] flex flex-col items-center justify-center font-sans gap-2">
+        <div className="bg-[#0b0c0c] text-white px-4 py-1.5 font-bold tracking-tight border-b-4 border-[#1d70b8]">
+          GOV.UK · Aegis CAAT
+        </div>
+        <div className="text-sm text-[#505a5f]">
+          Loading UK Defence Cyber Assurance &amp; Risk Hub (GCP europe-west2)...
+        </div>
       </div>
     );
   }
@@ -119,7 +114,7 @@ export default function App() {
   const myActionCount = bootstrap.my_delegations.length + bootstrap.my_remediation_tasks.length;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white text-[#0b0c0c] flex flex-col">
       <TopShell
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -127,10 +122,8 @@ export default function App() {
         activePersona={bootstrap.active_persona}
         onChangePersona={(pid) => {
           setPersonaId(pid);
-          notify('Switched active ABAC / RBAC persona — portfolio & permissions updated.');
+          notify('Switched active ABAC / RBAC persona — portfolio and permissions updated.');
         }}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((v) => !v)}
         onOpenSroAdvisor={() => {
           setSroFocus({ id: null, name: null });
           setSroDrawerOpen(true);
@@ -146,17 +139,17 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-lg border shadow-xl text-xs font-medium max-w-md ${
+          className={`fixed bottom-4 right-4 z-50 px-4 py-3 border-2 shadow-xl text-xs font-bold max-w-md ${
             toast.tone === 'err'
-              ? 'bg-rose-950 text-rose-100 border-rose-500/60'
-              : 'bg-slate-900 text-slate-100 border-emerald-500/50'
+              ? 'bg-[#fdf4f3] text-[#942514] border-[#d4351c]'
+              : 'bg-[#f0f8f4] text-[#005a30] border-[#00703c]'
           }`}
         >
           {toast.text}
         </div>
       )}
 
-      <main>
+      <main className="flex-1">
         {activeTab === 'front-door' && (
           <FrontDoorView
             bootstrap={bootstrap}
@@ -176,7 +169,7 @@ export default function App() {
               const res = await api.createSystem(body);
               await loadAll(res.system.id);
               setActiveTab('workspace');
-              notify(`Registered ${body.name} with automatic inheritance & Smart Triage!`);
+              notify(`Registered ${body.name} with automatic inheritance and Smart Triage.`);
             }}
           />
         )}
@@ -240,7 +233,8 @@ export default function App() {
         )}
       </main>
 
-      {/* Modals & Slide-Over SRO AI Advisor */}
+      {activeTab !== 'workspace' && <GovUkFooter />}
+
       <SroAdvisorDrawer
         open={sroDrawerOpen}
         onClose={() => setSroDrawerOpen(false)}
@@ -260,7 +254,7 @@ export default function App() {
           onSave={async (scopingTags, progId) => {
             await api.updateTriage(systemDetail.system.id, { scoping_tags: scopingTags, programme_id: progId });
             await loadAll(systemDetail.system.id);
-            notify('Smart Triage & Programme Inheritance applied; document freshness recalculated.');
+            notify('Smart Triage and Programme Inheritance applied; document freshness recalculated.');
           }}
         />
       )}
@@ -287,7 +281,7 @@ export default function App() {
           onCreateRbc={async (body) => {
             await api.createOrSignRbc(body);
             await loadAll();
-            notify('Signed time-bound Risk Balance Case & updated telemetry discrepancy state.');
+            notify('Signed time-bound Risk Balance Case and updated telemetry discrepancy state.');
           }}
         />
       )}

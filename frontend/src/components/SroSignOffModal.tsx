@@ -83,65 +83,65 @@ export function SroSignOffModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl">
-        <div className="cmd-grid-bg px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-[#0b0c0c]/75 flex items-center justify-center p-4">
+      <div className="bg-white border-2 border-[#0b0c0c] max-w-2xl w-full overflow-hidden shadow-2xl">
+        <div className="bg-[#0b0c0c] text-white px-6 py-4 border-b-4 border-[#1d70b8] flex items-center justify-between">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <div className="font-mono text-xs text-[#b1b4b6] flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5" />
-              SRO Governance Authority · KMS-Signed Audit Ledger
+              SRO GOVERNANCE AUTHORITY · KMS-SIGNED AUDIT LEDGER
             </div>
             <h2 className="text-lg font-bold text-white mt-0.5">
-              {item.system.name} <span className="font-mono text-xs text-slate-400">({item.system.code})</span>
+              {item.system.name} <span className="font-mono text-xs text-[#b1b4b6]">({item.system.code})</span>
             </h2>
           </div>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <button type="button" onClick={onClose} className="text-white hover:text-[#ffdd00]">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-6 space-y-4">
           {!canSign && (
-            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200">
+            <div className="govuk-inset govuk-inset--yellow text-xs text-[#0b0c0c]">
               Switch persona to an <strong>SRO</strong> (e.g., Brig H. Sterling) or <strong>ADMIN</strong> to execute formal cryptographic sign-off.
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setMode('SOA')}
-              className={`p-3 rounded-lg border text-left transition-colors ${
+              className={`p-3 border-2 text-left transition-colors ${
                 mode === 'SOA'
-                  ? 'border-amber-500 bg-amber-500/10 text-slate-900 dark:text-white'
-                  : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                  ? 'border-[#1d70b8] bg-[#f4f8fb]'
+                  : 'border-[#b1b4b6] bg-white hover:bg-[#f3f2f1]'
               }`}
             >
-              <div className="font-semibold text-sm">Statement of Assurance (SoA)</div>
-              <div className="text-xs opacity-75 mt-0.5">Issue, renew, accept risk, or escalate capability SoA</div>
+              <div className="font-bold text-sm text-[#0b0c0c]">Statement of Assurance (SoA)</div>
+              <div className="text-xs text-[#505a5f] mt-0.5">Issue, renew, accept risk, or escalate capability SoA</div>
             </button>
             <button
               type="button"
               onClick={() => setMode('RBC')}
-              className={`p-3 rounded-lg border text-left transition-colors ${
+              className={`p-3 border-2 text-left transition-colors ${
                 mode === 'RBC'
-                  ? 'border-emerald-500 bg-emerald-500/10 text-slate-900 dark:text-white'
-                  : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                  ? 'border-[#00703c] bg-[#f0f8f4]'
+                  : 'border-[#b1b4b6] bg-white hover:bg-[#f3f2f1]'
               }`}
             >
-              <div className="font-semibold text-sm">Time-Bound Risk Balance Case</div>
-              <div className="text-xs opacity-75 mt-0.5">Waive telemetry discrepancy with compensating controls</div>
+              <div className="font-bold text-sm text-[#0b0c0c]">Time-bound Risk Balance Case</div>
+              <div className="text-xs text-[#505a5f] mt-0.5">Waive telemetry discrepancy with compensating controls</div>
             </button>
           </div>
 
           {mode === 'SOA' ? (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">DECISION</label>
+                <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Governance decision</label>
                 <select
                   value={soaStatus}
                   onChange={(e) => setSoaStatus(e.target.value as 'VALID' | 'RISK_ACCEPTED' | 'ESCALATED')}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                  className="govuk-input w-full px-3 py-2 text-sm"
                 >
                   <option value="VALID">Issue / Renew Valid SoA</option>
                   <option value="RISK_ACCEPTED">Conditional SoA (Residual Risk Accepted)</option>
@@ -149,11 +149,11 @@ export function SroSignOffModal({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">VALIDITY WINDOW</label>
+                <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Validity window</label>
                 <select
                   value={validMonths}
                   onChange={(e) => setValidMonths(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                  className="govuk-input w-full px-3 py-2 text-sm"
                 >
                   <option value={3}>3 Months (Short Conditional)</option>
                   <option value={6}>6 Months (Interim)</option>
@@ -165,8 +165,8 @@ export function SroSignOffModal({
             <div className="space-y-3">
               {activeAlerts.length > 0 && (
                 <div>
-                  <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">
-                    WAIVE ACTIVE TELEMETRY CONTRADICTION (TIME-BOUND)
+                  <label className="block text-xs font-bold text-[#0b0c0c] mb-1">
+                    Waive active telemetry contradiction (time-bound)
                   </label>
                   <select
                     value={selectedAlertId}
@@ -179,76 +179,68 @@ export function SroSignOffModal({
                         setRbcTitle(`Time-Bound RBC: ${a.finding_title}`);
                       }
                     }}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                    className="govuk-input w-full px-3 py-2 text-sm"
                   >
                     {activeAlerts.map((a) => (
                       <option key={a.id} value={a.id}>
                         [{a.id} · {a.control_id}] {a.finding_title} ({a.observed_value})
                       </option>
                     ))}
-                    <option value="">General Control RBC (No Telemetry Alert Linked)</option>
+                    <option value="">General Control RBC (No telemetry alert linked)</option>
                   </select>
                 </div>
               )}
               <div className="grid grid-cols-3 gap-3">
                 <div className="col-span-2">
-                  <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">RBC TITLE</label>
-                  <input
-                    value={rbcTitle}
-                    onChange={(e) => setRbcTitle(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
-                  />
+                  <label className="block text-xs font-bold text-[#0b0c0c] mb-1">RBC title</label>
+                  <input value={rbcTitle} onChange={(e) => setRbcTitle(e.target.value)} className="govuk-input w-full px-3 py-2 text-sm" />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">EXPIRY (DAYS)</label>
+                  <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Expiry (days)</label>
                   <input
                     type="number"
                     min={14}
                     max={180}
                     value={dueDays}
                     onChange={(e) => setDueDays(Number(e.target.value))}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-mono"
+                    className="govuk-input w-full px-3 py-2 text-sm font-mono"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">COMPENSATING CONTROLS</label>
+                <label className="block text-xs font-bold text-[#0b0c0c] mb-1">Compensating controls</label>
                 <input
                   value={compensating}
                   onChange={(e) => setCompensating(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+                  className="govuk-input w-full px-3 py-2 text-sm"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">SRO GOVERNANCE RATIONALE</label>
+            <label className="block text-xs font-bold text-[#0b0c0c] mb-1">SRO governance rationale</label>
             <textarea
               rows={3}
               value={rationale}
               onChange={(e) => setRationale(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"
+              className="govuk-input w-full px-3 py-2 text-sm"
             />
           </div>
         </div>
 
-        <div className="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3 bg-slate-50 dark:bg-slate-950/60">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm border border-slate-300 dark:border-slate-700"
-          >
+        <div className="px-6 py-3.5 border-t border-[#b1b4b6] bg-[#f3f2f1] flex items-center justify-end gap-3">
+          <button type="button" onClick={onClose} className="govuk-btn-secondary px-4 py-2 text-sm">
             Cancel
           </button>
           <button
             type="button"
             disabled={!canSign || busy || !rationale.trim()}
             onClick={handleSubmit}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 disabled:opacity-40"
+            className="govuk-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-sm disabled:opacity-40"
           >
             <ShieldCheck className="w-4 h-4" />
-            {busy ? 'Signing Ledger...' : mode === 'SOA' ? 'Sign & Record SoA' : 'Approve Time-Bound RBC'}
+            {busy ? 'Signing ledger...' : mode === 'SOA' ? 'Sign and record SoA' : 'Approve time-bound RBC'}
           </button>
         </div>
       </div>

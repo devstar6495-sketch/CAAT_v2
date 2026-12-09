@@ -1,12 +1,4 @@
-import {
-  Bot,
-  FileCode2,
-  Moon,
-  Shield,
-  ShieldAlert,
-  Sun,
-  UserCheck,
-} from 'lucide-react';
+import { Bot, FileCode2, ShieldAlert, UserCheck } from 'lucide-react';
 import type { UserPersona } from '../types/aegis';
 
 export type ActiveTab = 'front-door' | 'dashboard' | 'workspace' | 'assessor';
@@ -17,8 +9,6 @@ interface TopShellProps {
   users: UserPersona[];
   activePersona: UserPersona;
   onChangePersona: (personaId: string) => void;
-  isDark: boolean;
-  onToggleTheme: () => void;
   onOpenSroAdvisor: () => void;
   onOpenOscal: () => void;
   pendingAssessorCount: number;
@@ -27,14 +17,25 @@ interface TopShellProps {
   vertexModel: string;
 }
 
+function GovUkCrownSvg() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 36 30"
+      className="w-8 h-7 fill-current shrink-0"
+    >
+      <path d="M18 3.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2.5c-2.6 0-4.7 1.7-5.5 4.2-.8-1.1-2.1-1.8-3.6-1.8-2.4 0-4.4 2-4.4 4.4 0 1.4.6 2.6 1.6 3.4L4.5 22h27l-1.6-5.8c1-.8 1.6-2 1.6-3.4 0-2.4-2-4.4-4.4-4.4-1.5 0-2.8.7-3.6 1.8-.8-2.5-2.9-4.2-5.5-4.2zm-12.5 18h25v3.5h-25V24z" />
+    </svg>
+  );
+}
+
 export function TopShell({
   activeTab,
   onSelectTab,
   users,
   activePersona,
   onChangePersona,
-  isDark,
-  onToggleTheme,
   onOpenSroAdvisor,
   onOpenOscal,
   pendingAssessorCount,
@@ -43,93 +44,53 @@ export function TopShell({
   vertexModel,
 }: TopShellProps) {
   const navItems: Array<{ id: ActiveTab; label: string; badge?: number }> = [
-    { id: 'front-door', label: 'Front Door' },
-    { id: 'dashboard', label: 'Executive Portfolio' },
-    { id: 'workspace', label: 'Facilitator Workspace', badge: myActionCount > 0 ? myActionCount : undefined },
-    { id: 'assessor', label: 'Assessor Workbench', badge: pendingAssessorCount > 0 ? pendingAssessorCount : undefined },
+    { id: 'front-door', label: 'Front door' },
+    { id: 'dashboard', label: 'Executive portfolio' },
+    { id: 'workspace', label: 'Facilitator workspace', badge: myActionCount > 0 ? myActionCount : undefined },
+    { id: 'assessor', label: 'Assessor workbench', badge: pendingAssessorCount > 0 ? pendingAssessorCount : undefined },
   ];
 
   return (
     <header className="sticky top-0 z-30">
-      {/* Persistent UK MOD Classification & Handling Strip */}
-      <div
-        role="banner"
-        className="bg-slate-950 border-b border-amber-500/30 text-amber-300 px-4 py-1.5 text-[11px] font-mono tracking-wider flex flex-wrap items-center justify-between gap-2"
-      >
-        <div className="flex items-center gap-2">
-          <ShieldAlert className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-          <span className="font-semibold">OFFICIAL-SENSITIVE // UK EYES ONLY</span>
-          <span className="hidden md:inline text-slate-400">
-            · ABAC COMPARTMENTED · NEVER ENTER SECRET / TOP SECRET MATERIAL
-          </span>
-        </div>
-        <div className="flex items-center gap-3 text-[10px] text-slate-400">
-          <span className="hidden sm:inline">GCP {gcpLocation} (London)</span>
-          <span className="text-emerald-400">ADK · {vertexModel}</span>
-        </div>
-      </div>
-
-      {/* Aegis 3-Zone Sticky Enterprise Header */}
-      <nav className="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-[1440px] mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          {/* Left: Bold Brand Wordmark */}
-          <button
-            type="button"
-            onClick={() => onSelectTab('front-door')}
-            className="flex items-center gap-2.5 text-left group shrink-0"
-          >
-            <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 flex items-center justify-center">
-              <Shield className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-display font-bold text-sm tracking-tight text-slate-900 dark:text-slate-50 leading-none">
+      {/* 1. Official GOV.UK Black Crown Header with 10px GOV.UK Blue bottom rule */}
+      <div className="bg-[#0b0c0c] text-white border-b-[10px] border-[#1d70b8]">
+        <div className="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onSelectTab('front-door')}
+              className="flex items-center gap-2 text-white hover:underline underline-offset-4 decoration-2 text-left"
+            >
+              <GovUkCrownSvg />
+              <span className="text-xl font-bold tracking-tight">GOV.UK</span>
+            </button>
+            <span className="hidden sm:inline-block h-6 w-px bg-white/30" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => onSelectTab('dashboard')}
+              className="text-left group"
+            >
+              <div className="text-base font-bold text-white group-hover:underline underline-offset-4 leading-tight">
                 Aegis CAAT
               </div>
-              <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                UK DEFENCE SbD HUB
+              <div className="text-[11px] text-[#b1b4b6] leading-tight hidden sm:block">
+                Ministry of Defence · Cyber Assurance &amp; Risk Hub
               </div>
-            </div>
-          </button>
-
-          {/* Center: Minimal Horizontal Navigation */}
-          <div className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => {
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectTab(item.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`text-sm font-medium transition-colors flex items-center gap-1.5 py-1 ${
-                    active
-                      ? 'text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-amber-500'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {item.badge !== undefined && (
-                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 tabular-nums">
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+            </button>
           </div>
 
-          {/* Right: Live Persona Switcher + OSCAL + SRO AI Advisor + Theme */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1">
-              <UserCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          {/* Right: Live ABAC Persona Selector + OSCAL + SRO AI */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 bg-[#ffffff] text-[#0b0c0c] border-2 border-[#ffffff] px-2 py-1">
+              <UserCheck className="w-3.5 h-3.5 text-[#00703c] shrink-0" />
               <select
                 aria-label="Switch active RBAC/ABAC persona"
                 value={activePersona.id}
                 onChange={(e) => onChangePersona(e.target.value)}
-                className="bg-transparent text-xs font-medium text-slate-900 dark:text-slate-100 focus:outline-none max-w-[175px] truncate cursor-pointer"
+                className="bg-white text-xs font-bold text-[#0b0c0c] focus:outline-none max-w-[195px] truncate cursor-pointer"
               >
                 {users.map((u) => (
-                  <option key={u.id} value={u.id} className="bg-white dark:bg-slate-900">
+                  <option key={u.id} value={u.id}>
                     {u.display_name} ({u.role})
                   </option>
                 ))}
@@ -140,50 +101,79 @@ export function TopShell({
               type="button"
               onClick={onOpenOscal}
               title="Inspect strict NIST OSCAL 1.1.2 cross-domain package"
-              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-semibold bg-[#f3f2f1] text-[#0b0c0c] hover:bg-[#dbdad9]"
             >
               <FileCode2 className="w-3.5 h-3.5" />
-              <span>OSCAL</span>
+              <span>OSCAL 1.1.2</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenSroAdvisor}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors shrink-0"
+              className="govuk-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs shrink-0"
             >
               <Bot className="w-3.5 h-3.5" />
-              <span>SRO AI</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label="Toggle light and dark theme"
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              <span>Ask SRO AI</span>
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Nav Row */}
-        <div className="flex md:hidden items-center gap-2 overflow-x-auto px-4 pb-2 border-t border-slate-200/60 dark:border-slate-800/60 pt-2">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectTab(item.id)}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ${
-                activeTab === item.id
-                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
-                  : 'text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+      {/* 2. GOV.UK Service Navigation Bar (#f3f2f1 with 4px #1d70b8 active underline) */}
+      <nav aria-label="Service navigation" className="bg-[#f3f2f1] border-b border-[#b1b4b6]">
+        <div className="max-w-[1440px] mx-auto px-4 flex items-center justify-between gap-4 overflow-x-auto">
+          <div className="flex items-center gap-6">
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`py-3 text-sm whitespace-nowrap border-b-4 transition-colors flex items-center gap-1.5 ${
+                    active
+                      ? 'border-[#1d70b8] font-bold text-[#0b0c0c]'
+                      : 'border-transparent font-medium text-[#1d70b8] hover:text-[#003078] hover:border-[#b1b4b6]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.badge !== undefined && (
+                    <span className="govuk-tag govuk-tag--red tabular-nums">{item.badge}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-[#505a5f] shrink-0">
+            <span>SDD v1.1.0</span>
+            <span>·</span>
+            <span>GCP {gcpLocation}</span>
+            <span>·</span>
+            <span className="text-[#00703c] font-semibold">ADK {vertexModel}</span>
+          </div>
         </div>
       </nav>
+
+      {/* 3. Official GOV.UK Phase & Classification Banner */}
+      <div role="banner" className="bg-white border-b border-[#b1b4b6]">
+        <div className="max-w-[1440px] mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#0b0c0c]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="govuk-tag govuk-tag--solid-blue">BETA</span>
+            <span className="govuk-tag govuk-tag--yellow inline-flex items-center gap-1">
+              <ShieldAlert className="w-3 h-3" />
+              OFFICIAL-SENSITIVE // UK EYES ONLY
+            </span>
+            <span className="text-[#505a5f]">
+              Internal UK MOD Secure by Design service (ABAC compartmented).{' '}
+              <strong className="text-[#0b0c0c]">Never enter SECRET or TOP SECRET information.</strong>
+            </span>
+          </div>
+          <span className="font-mono text-[11px] text-[#505a5f] hidden md:inline">
+            Signed in as {activePersona.display_name} · {activePersona.clearance_sphere}
+          </span>
+        </div>
+      </div>
     </header>
   );
 }
