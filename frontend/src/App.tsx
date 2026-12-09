@@ -13,6 +13,7 @@ import { ExecutiveDashboard } from './components/ExecutiveDashboard';
 import { FacilitatorWorkspace } from './components/FacilitatorWorkspace';
 import { FrontDoorView } from './components/FrontDoorView';
 import { GovUkFooter } from './components/GovUkFooter';
+import { GuidanceView, type GuidanceSection } from './components/GuidanceView';
 import { OscalModal } from './components/OscalModal';
 import { SmartTriageModal } from './components/SmartTriageModal';
 import { SroAdvisorDrawer } from './components/SroAdvisorDrawer';
@@ -20,7 +21,14 @@ import { SroSignOffModal } from './components/SroSignOffModal';
 import { TopShell, type ActiveTab } from './components/TopShell';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return hash === 'glossary' || hash === 'faq' ? 'guidance' : 'dashboard';
+  });
+  const [guidanceSection, setGuidanceSection] = useState<GuidanceSection>(() =>
+    window.location.hash === '#faq' ? 'faq' : 'glossary'
+  );
+  const [guidanceScrollNonce, setGuidanceScrollNonce] = useState(0);
   const [personaId, setPersonaId] = useState<string>('usr-vance');
   const [health, setHealth] = useState({ gcp_location: 'europe-west2', vertex_model: 'gemini-3.5-flash' });
   const [bootstrap, setBootstrap] = useState<BootstrapPayload | null>(null);
@@ -83,6 +91,20 @@ export default function App() {
     loadAll().catch((err) => notify((err as Error).message, 'err'));
   }, [personaId, filters]);
 
+  const openGuidance = useCallback((section: GuidanceSection) => {
+    setGuidanceSection(section);
+    setGuidanceScrollNonce((n) => n + 1);
+    setActiveTab('guidance');
+    window.history.replaceState(null, '', `#${section}`);
+  }, []);
+
+  const handleSelectTab = useCallback((tab: ActiveTab) => {
+    setActiveTab(tab);
+    if (tab !== 'guidance' && (window.location.hash === '#glossary' || window.location.hash === '#faq')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+
   const handleSelectSystem = async (sysId: string, focusSubTab?: string, domainId?: string) => {
     setActiveSystemId(sysId);
     if (focusSubTab) {
@@ -118,7 +140,7 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#0b0c0c] flex flex-col">
       <TopShell
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         users={bootstrap.users}
         activePersona={bootstrap.active_persona}
         onChangePersona={(pid) => {
@@ -156,8 +178,9 @@ export default function App() {
             bootstrap={bootstrap}
             dashboard={dashboard}
             onOpenSystem={(sid, tab) => handleSelectSystem(sid, tab)}
-            onOpenDashboard={() => setActiveTab('dashboard')}
-            onOpenAssessor={() => setActiveTab('assessor')}
+            onOpenDashboard={() => handleSelectTab('dashboard')}
+            onOpenAssessor={() => handleSelectTab('assessor')}
+            onOpenGuidance={openGuidance}
             onCreateSystem={async (body: {
               name: string;
               branch: BranchId;
@@ -233,9 +256,18 @@ export default function App() {
             onNotify={notify}
           />
         )}
+
+        {activeTab === 'guidance' && (
+          <GuidanceView
+            initialSection={guidanceSection}
+            scrollNonce={guidanceScrollNonce}
+            onBackToFrontDoor={() => handleSelectTab('front-door')}
+            onNavigateTab={handleSelectTab}
+          />
+        )}
       </main>
 
-      {activeTab !== 'workspace' && <GovUkFooter />}
+      {activeTab !== 'workspace' && <GovUkFooter onOpenGuidance={openGuidance} />}
 
       <SroAdvisorDrawer
         open={sroDrawerOpen}

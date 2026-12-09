@@ -2,14 +2,17 @@ import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   ClipboardList,
+  HelpCircle,
   Layers,
   Plus,
   UserCheck,
   X,
 } from 'lucide-react';
 import { BRANCH_CONFIGS, BRANCH_ORDER } from '../domain/branches';
+import { FAQ_ITEMS, GLOSSARY_ENTRIES } from '../data/guidance';
 import type {
   BootstrapPayload,
   BranchId,
@@ -17,6 +20,7 @@ import type {
   ScopingTagDef,
 } from '../types/aegis';
 import { BranchInsignia } from './BranchInsignia';
+import type { GuidanceSection } from './GuidanceView';
 
 interface FrontDoorViewProps {
   bootstrap: BootstrapPayload;
@@ -24,6 +28,7 @@ interface FrontDoorViewProps {
   onOpenSystem: (systemId: string, focusTab?: string) => void;
   onOpenDashboard: () => void;
   onOpenAssessor: () => void;
+  onOpenGuidance: (section: GuidanceSection) => void;
   onCreateSystem: (body: {
     name: string;
     branch: BranchId;
@@ -41,6 +46,7 @@ export function FrontDoorView({
   onOpenSystem,
   onOpenDashboard,
   onOpenAssessor,
+  onOpenGuidance,
   onCreateSystem,
 }: FrontDoorViewProps) {
   const [modalBranch, setModalBranch] = useState<BranchId | null>(null);
@@ -382,6 +388,75 @@ export function FrontDoorView({
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* Bottom Guidance & Reference Links: Glossary & FAQ (SDD v1.4.0 / ADR-0006) */}
+        <section
+          aria-labelledby="front-door-guidance-heading"
+          className="border-t-2 border-[#0b0c0c] pt-6 space-y-4"
+        >
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#505a5f]">
+              Guidance and reference
+            </div>
+            <h2 id="front-door-guidance-heading" className="text-2xl font-bold text-[#0b0c0c] mt-0.5">
+              Glossary and frequently asked questions
+            </h2>
+            <p className="text-sm text-[#505a5f] mt-1 max-w-3xl">
+              New to UK MOD Secure by Design (JSP 440 Leaflet 5C) or Aegis CAAT? Use the reference sections below
+              for plain-English acronym definitions and step-by-step assurance guidance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <a
+              href="#glossary"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenGuidance('glossary');
+              }}
+              className="group bg-[#f3f2f1] hover:bg-white border border-[#b1b4b6] border-l-4 border-l-[#1d70b8] p-5 flex items-start justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#1d70b8] shrink-0" />
+                  <span className="govuk-tag govuk-tag--blue">{GLOSSARY_ENTRIES.length} terms</span>
+                </div>
+                <div className="text-lg font-bold text-[#1d70b8] group-hover:text-[#003078] underline underline-offset-4 decoration-2">
+                  Glossary of Defence cyber assurance terms
+                </div>
+                <p className="text-sm text-[#0b0c0c] leading-relaxed">
+                  Searchable A–Z definitions for TLB, SbD, SoA, RBC, PoA&amp;M, 1LA/2LA, CySOC, ABAC, Dual Staleness,
+                  Blindspots, and NIST OSCAL 1.1.2.
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-[#1d70b8] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+            </a>
+
+            <a
+              href="#faq"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenGuidance('faq');
+              }}
+              className="group bg-[#f3f2f1] hover:bg-white border border-[#b1b4b6] border-l-4 border-l-[#00703c] p-5 flex items-start justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <HelpCircle className="w-4 h-4 text-[#00703c] shrink-0" />
+                  <span className="govuk-tag govuk-tag--green">{FAQ_ITEMS.length} questions</span>
+                </div>
+                <div className="text-lg font-bold text-[#1d70b8] group-hover:text-[#003078] underline underline-offset-4 decoration-2">
+                  Frequently asked questions (FAQ)
+                </div>
+                <p className="text-sm text-[#0b0c0c] leading-relaxed">
+                  Practical answers on registering capabilities, Programme Inheritance, TLB Spider Diagrams, clearing
+                  CySOC blindspots, Separation of Duties, and classification rules.
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-[#1d70b8] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+            </a>
           </div>
         </section>
       </div>

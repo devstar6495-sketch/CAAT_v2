@@ -1,7 +1,7 @@
 import { Bot, FileCode2, ShieldAlert, UserCheck } from 'lucide-react';
 import type { UserPersona } from '../types/aegis';
 
-export type ActiveTab = 'front-door' | 'dashboard' | 'workspace' | 'assessor';
+export type ActiveTab = 'front-door' | 'dashboard' | 'workspace' | 'assessor' | 'guidance';
 
 interface TopShellProps {
   activeTab: ActiveTab;
@@ -146,7 +146,7 @@ export function TopShell({
             })}
           </div>
           <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-[#505a5f] shrink-0">
-            <span>SDD v1.2.0</span>
+            <span>SDD v1.4.0</span>
             <span>·</span>
             <span>GCP {gcpLocation}</span>
             <span>·</span>

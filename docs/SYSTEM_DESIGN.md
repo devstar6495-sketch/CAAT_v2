@@ -4,7 +4,7 @@
 | Document Control | Value |
 |---|---|
 | **Document ID** | `AEGIS-CAAT-SDD` |
-| **Version** | `v1.2.0` (SemVer — tagged `sdd-v1.2.0` in Git) |
+| **Version** | `v1.4.0` (SemVer — tagged `sdd-v1.4.0` in Git) |
 | **Status** | Approved Baseline |
 | **Classification Scope** | `OFFICIAL` / `OFFICIAL-SENSITIVE` (ABAC-Compartmented, OSCAL 1.1.2 Export-Ready) |
 | **Target Cloud Platform** | Google Cloud Platform (GCP) — `europe-west2` (London) |
@@ -17,6 +17,7 @@
 | `v1.0.0` | `2026-12-09` | Programme Architect / Approved | Initial ratified production architecture synthesizing `aegis-assurance-facilitator`, `mod-caat-cross-domain-assurance-prototype`, and `uk-defence-cyber-assurance-&-risk-hub` on GCP `europe-west2`. | `ADR-0001`..`0003` · `sdd-v1.0.0` |
 | `v1.1.0` | `2026-12-09` | Programme Architect / User Requested | Replaced dark-first slate theme with the official **GOV.UK Design System** visual language (`#0b0c0c` Crown header, `#1d70b8` GOV.UK Blue rule & links, `#ffffff`/`#f3f2f1` surfaces, `#00703c` green primary CTAs, `#ffdd00` yellow focus states, GOV.UK tags/banners, and Crown Copyright footer) while retaining all Aegis layouts and `uk-defence-cyber` dashboards. | `ADR-0004` · `sdd-v1.1.0` |
 | `v1.2.0` | `2026-12-09` | Programme Architect / User Requested | Added first-class UK MOD **Top Level Budget (TLB)** taxonomy (`Army Command`, `Navy Command`, `Air Command`, `UK Strategic Command`, `DE&S / Defence Digital`), deterministic 7-axis **TLB × SbD (`SbD-P1`–`SbD-P7`)** rollup analytics, and an interactive **3-Level Drill-Down Spider Diagram** on the Executive Portfolio Dashboard (Whole Defence → TLB Command Area → Individual Project) with SRO AI Advisor TLB integration. | `ADR-0005` · `sdd-v1.2.0` |
+| `v1.4.0` | `2026-12-09` | Programme Architect / User Requested | Added a GOV.UK **Guidance, Glossary & FAQ** link section at the bottom of the **Front Door** page navigating directly to searchable A–Z **Defence Cyber Assurance Glossary** (`#glossary`) and official GOV.UK Accordion **Frequently Asked Questions** (`#faq`) sections (plus Crown Copyright footer shortcuts). *(Version incremented directly to `v1.4.0` per programme request.)* | `ADR-0006` · `sdd-v1.4.0` |
 
 > [!IMPORTANT]
 > This blueprint synthesizes the strongest architectural, visual, data, and governance patterns from three reference prototypes — `aegis-assurance-facilitator`, `mod-caat-cross-domain-assurance-prototype`, and `uk-defence-cyber-assurance-&-risk-hub` — into a single cohesive, production-grade UK MOD enterprise system designed to compress the full Secure by Design (SbD) assurance loop from months to days.
@@ -412,10 +413,11 @@ Before promoting any prompt, tool, or model update to production, CI/CD runs **`
 
 The GOV.UK Crown Header + `#f3f2f1` Service Navigation bar (`Front Door`, `Executive Portfolio`, `Facilitator Workspace`, `Assessor Workbench`) hosts four core workspaces plus the slide-over `SRO AI` drawer:
 
-#### View 1 — Front Door & Multi-System Programme Hub (`aegis` + `uk-defence-cyber`)
+#### View 1 — Front Door & Multi-System Programme Hub (`aegis` + `uk-defence-cyber` + `v1.4.0` Guidance)
 - **Programme & Branch Launch Grid:** Aegis's 6-column asymmetric photographic bento (`Army`, `Navy`, `RAF` 3-up; `Cyber`, `Space` 2-up) plus a **"Register Under Existing Programme"** fast-path so multi-system teams immediately inherit parent controls & shared documents.
 - **Inline Smart Triage Wizard:** Conversational intake or 6-tag architectural selector (`MOD_CLOUD_OS`, `TACTICAL_EDGE`, `DEVSECOPS_PIPELINE`, etc.) showing live baseline reduction (e.g., *"31 controls auto-inherited from MODCloud + 18 Auto-N/A → only 59 controls needed"*).
 - **Personal Action Strip:** Quick cards for `"My Systems"`, `"My SME Delegations (N)"`, and `"Assessor Remediation Tasks Waiting (N)"`.
+- **Bottom Guidance & Reference Links (`v1.4.0` / `ADR-0006`):** GOV.UK-styled link strip at the bottom of the Front Door page linking straight to the **Glossary of Defence Cyber Assurance Terms (`#glossary`)** (searchable A–Z catalog with category filters) and **Frequently Asked Questions (`#faq`)** (GOV.UK Accordion Q&A covering onboarding, inheritance, CySOC blindspots, RBCs, TLB spider analytics, and classification hygiene).
 
 #### View 2 — Facilitator Assessment Workspace (`aegis` + `uk-defence-cyber`)
 - **Desktop Viewport-Locked 12-Column Split Layout:**

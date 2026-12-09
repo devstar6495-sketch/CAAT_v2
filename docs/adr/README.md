@@ -11,6 +11,7 @@ This directory captures immutable records of significant architectural decisions
 | [ADR-0003](0003-google-adk-multi-agent-hitl-dispatch.md) | Serverless GCP (`europe-west2`) + Google ADK 3-Agent Suite with Human-Gated Assessor Dispatch | Accepted | 2026-12-09 |
 | [ADR-0004](0004-govuk-design-system-ui.md) | Adopt Official GOV.UK Design System Visual Language (SDD v1.1.0) | Accepted | 2026-12-09 |
 | [ADR-0005](0005-tlb-sbd-spider-analytics.md) | Hierarchical TLB vs. Secure by Design (SbD) Spider Diagram Analytics (SDD v1.2.0) | Accepted | 2026-12-09 |
+| [ADR-0006](0006-frontdoor-glossary-and-faq.md) | Front Door Guidance Links, Defence Cyber Glossary & FAQ Sections (SDD v1.4.0) | Accepted | 2026-12-09 |
 
 ## Adding a New ADR
 
