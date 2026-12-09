@@ -10,7 +10,7 @@ export function GovUkFooter({ onOpenGuidance }: GovUkFooterProps) {
       <div className="max-w-[1440px] mx-auto px-4 py-8 flex flex-wrap items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
-            <span className="font-bold">Aegis CAAT · SDD v1.4.0 (GOV.UK Design System)</span>
+            <span className="font-bold">Aegis CAAT · SDD v1.5.0 (GOV.UK Design System)</span>
             <span className="text-[#505a5f]">JSP 440 Leaflet 5C (Secure by Design)</span>
             <span className="text-[#505a5f]">JSP 604 · NCSC CAF · NIST OSCAL 1.1.2</span>
             {onOpenGuidance && (
@@ -34,6 +34,26 @@ export function GovUkFooter({ onOpenGuidance }: GovUkFooterProps) {
                   className="text-[#0b0c0c] underline hover:text-[#1d70b8] font-semibold"
                 >
                   FAQ
+                </a>
+                <a
+                  href="#how-to-submit"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenGuidance('how-to-submit');
+                  }}
+                  className="text-[#0b0c0c] underline hover:text-[#1d70b8] font-semibold"
+                >
+                  How to submit
+                </a>
+                <a
+                  href="#policies-and-documents"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenGuidance('policies-and-documents');
+                  }}
+                  className="text-[#0b0c0c] underline hover:text-[#1d70b8] font-semibold"
+                >
+                  Policies &amp; docs
                 </a>
               </>
             )}

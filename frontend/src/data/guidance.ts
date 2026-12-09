@@ -14,20 +14,63 @@ export interface GlossaryEntry {
 }
 
 export type FaqCategory =
+  | 'How to Submit'
   | 'Getting Started'
   | 'Controls & Evidence'
   | 'Executive Risk & TLBs'
   | 'Security & AI';
+
+export interface ExternalReferenceLink {
+  label: string;
+  url: string;
+  source: string;
+}
 
 export interface FaqItem {
   id: string;
   question: string;
   category: FaqCategory;
   answer: string;
+  policyLinks?: ExternalReferenceLink[];
   relatedAction?: {
     label: string;
     target: 'front-door' | 'dashboard' | 'workspace' | 'assessor';
   };
+}
+
+export type PolicyCategory =
+  | 'Secure by Design & MOD Policy'
+  | 'Supply Chain & Supplier Assurance'
+  | 'Testing, Cloud & Data Protection'
+  | 'Cross-Domain & Standards';
+
+export interface PolicyDocumentLink {
+  id: string;
+  code: string;
+  title: string;
+  publisher: string;
+  category: PolicyCategory;
+  summary: string;
+  url: string;
+}
+
+export interface SubmissionDocRequirement {
+  docType: string;
+  name: string;
+  whenRequired: string;
+  whatToInclude: string;
+  freshnessRule: string;
+  guidanceLink: ExternalReferenceLink;
+}
+
+export interface SubmissionStep {
+  stepNumber: number;
+  title: string;
+  summary: string;
+  checklist: string[];
+  appTarget: 'front-door' | 'workspace' | 'assessor' | 'dashboard';
+  appActionLabel: string;
+  policyLinks: ExternalReferenceLink[];
 }
 
 export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
@@ -38,10 +81,433 @@ export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
 ];
 
 export const FAQ_CATEGORIES: FaqCategory[] = [
+  'How to Submit',
   'Getting Started',
   'Controls & Evidence',
   'Executive Risk & TLBs',
   'Security & AI',
+];
+
+export const POLICY_CATEGORIES: PolicyCategory[] = [
+  'Secure by Design & MOD Policy',
+  'Supply Chain & Supplier Assurance',
+  'Testing, Cloud & Data Protection',
+  'Cross-Domain & Standards',
+];
+
+export const ASSURANCE_POLICY_LINKS: PolicyDocumentLink[] = [
+  {
+    id: 'govuk-sbd-collection',
+    code: 'Secure by Design',
+    title: 'UK Government Secure by Design collection',
+    publisher: 'GOV.UK / Cabinet Office',
+    category: 'Secure by Design & MOD Policy',
+    summary:
+      'Official UK government Secure by Design principles, practical activities, and risk-driven delivery guidance aligned with MOD JSP 440 Leaflet 5C.',
+    url: 'https://www.gov.uk/government/collections/secure-by-design',
+  },
+  {
+    id: 'mod-sbd-problem-book',
+    code: 'MOD / Dstl SbD',
+    title: 'MOD Secure by Design Problem Book',
+    publisher: 'Ministry of Defence (Dstl) · GOV.UK',
+    category: 'Secure by Design & MOD Policy',
+    summary:
+      'Dstl publication detailing real-world Defence Secure by Design engineering, legacy platform, and supply-chain assurance challenges.',
+    url: 'https://www.gov.uk/government/publications/secure-by-design-problem-book',
+  },
+  {
+    id: 'govuk-gscp',
+    code: 'GSCP',
+    title: 'Government Security Classifications Policy',
+    publisher: 'Cabinet Office · GOV.UK',
+    category: 'Secure by Design & MOD Policy',
+    summary:
+      'Mandatory marking, handling, and protection rules for OFFICIAL, OFFICIAL-SENSITIVE, SECRET, and TOP SECRET information across HM Government.',
+    url: 'https://www.gov.uk/government/publications/government-security-classifications/government-security-classifications-policy-html',
+  },
+  {
+    id: 'mod-jsp-740',
+    code: 'JSP 740',
+    title: 'Acceptable Use Policy for MOD ICT and Services (JSP 740)',
+    publisher: 'Ministry of Defence · GOV.UK',
+    category: 'Secure by Design & MOD Policy',
+    summary:
+      'Ministry of Defence rules for acceptable operation, user behaviour, and security responsibilities across Defence ICT networks and services.',
+    url: 'https://www.gov.uk/government/publications/acceptable-use-policy-jsp-740',
+  },
+  {
+    id: 'maa-ra-5890',
+    code: 'MAA RA 5890',
+    title: 'RA 5890: Cyber Security for Airworthiness & Air Safety',
+    publisher: 'Military Aviation Authority · GOV.UK',
+    category: 'Secure by Design & MOD Policy',
+    summary:
+      'Mandatory airworthiness cyber security requirements for Air Command and aviation type designs, repairs, and safety-critical modifications.',
+    url: 'https://www.gov.uk/government/publications/regulatory-article-ra-5890-cyber-security-for-airworthiness-and-air-safety-type-design-and-changes-repairs-to-type-design',
+  },
+  {
+    id: 'defstan-05138',
+    code: 'Def Stan 05-138',
+    title: 'Cyber Security for Defence Suppliers (Def Stan 05-138, Issue 4)',
+    publisher: 'Ministry of Defence · GOV.UK',
+    category: 'Supply Chain & Supplier Assurance',
+    summary:
+      'Mandatory supplier cyber security control tiers (Cyber Risk Profiles Level 0–3) supporting SbD-P5 supply chain assurance and DEFCON 658 contracts.',
+    url: 'https://www.gov.uk/government/publications/cyber-security-for-defence-suppliers-def-stan-05-138-issue-4',
+  },
+  {
+    id: 'mod-csm',
+    code: 'MOD CSM',
+    title: 'Ministry of Defence Cyber Security Model (CSM)',
+    publisher: 'Ministry of Defence · GOV.UK',
+    category: 'Supply Chain & Supplier Assurance',
+    summary:
+      'How MOD delivery teams assess contract cyber risk profiles and verify prime and sub-tier supplier cyber compliance.',
+    url: 'https://www.gov.uk/guidance/cyber-security-model',
+  },
+  {
+    id: 'mod-dcpp',
+    code: 'DCPP',
+    title: 'Defence Cyber Protection Partnership (DCPP)',
+    publisher: 'Ministry of Defence · GOV.UK',
+    category: 'Supply Chain & Supplier Assurance',
+    summary:
+      'Joint MOD, NCSC, and industry partnership guidance for strengthening cyber resilience across the UK Defence supply chain.',
+    url: 'https://www.gov.uk/guidance/defence-cyber-protection-partnership',
+  },
+  {
+    id: 'ncsc-supply-chain',
+    code: 'NCSC Supply Chain',
+    title: 'NCSC Assessing Supply Chain Cyber Security',
+    publisher: 'NCSC',
+    category: 'Supply Chain & Supplier Assurance',
+    summary:
+      'Practical NCSC methodology for understanding supplier dependencies, SBOM expectations, and proportionate assurance evidence.',
+    url: 'https://www.ncsc.gov.uk/collection/assess-supply-chain-cyber-security',
+  },
+  {
+    id: 'ncsc-caf',
+    code: 'NCSC CAF',
+    title: 'NCSC Cyber Assessment Framework (CAF)',
+    publisher: 'NCSC',
+    category: 'Testing, Cloud & Data Protection',
+    summary:
+      'Outcome-based UK cyber resilience framework (4 objectives, 14 principles) cross-mapped across Aegis CAAT granular controls and GovAssure.',
+    url: 'https://www.ncsc.gov.uk/collection/cyber-assessment-framework',
+  },
+  {
+    id: 'govuk-ithc',
+    code: 'ITHC Guidance',
+    title: 'IT Health Check (ITHC) Supporting Guidance',
+    publisher: 'GOV.UK',
+    category: 'Testing, Cloud & Data Protection',
+    summary:
+      'How to scope, commission, review, and remediate an IT Health Check penetration test prior to assurance submission.',
+    url: 'https://www.gov.uk/government/publications/it-health-check-ithc-supporting-guidance/it-health-check-ithc-supporting-guidance',
+  },
+  {
+    id: 'ncsc-check',
+    code: 'NCSC CHECK',
+    title: 'NCSC CHECK Penetration Testing Scheme',
+    publisher: 'NCSC',
+    category: 'Testing, Cloud & Data Protection',
+    summary:
+      'Approved penetration testing companies and CHECK Team Leader standards required for UK Government and MOD ITHC evidence.',
+    url: 'https://www.ncsc.gov.uk/schemes/check/introduction',
+  },
+  {
+    id: 'ncsc-design-principles',
+    code: 'NCSC Design',
+    title: 'NCSC Cyber Security Design Principles',
+    publisher: 'NCSC',
+    category: 'Testing, Cloud & Data Protection',
+    summary:
+      'Foundational architecture patterns (context, attack surface minimisation, defence in depth, recovery) expected inside HLD/LLD artefacts.',
+    url: 'https://www.ncsc.gov.uk/collection/cyber-security-design-principles',
+  },
+  {
+    id: 'ncsc-cloud-principles',
+    code: 'NCSC Cloud',
+    title: 'NCSC 14 Cloud Security Principles',
+    publisher: 'NCSC',
+    category: 'Testing, Cloud & Data Protection',
+    summary:
+      'Assessment criteria for cloud-hosted Defence workloads (including MODCloud Official-Sensitive and sovereign UK cloud deployments).',
+    url: 'https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles',
+  },
+  {
+    id: 'ico-dpia',
+    code: 'ICO DPIA',
+    title: 'Data Protection Impact Assessments (DPIAs) Guidance',
+    publisher: 'ICO',
+    category: 'Testing, Cloud & Data Protection',
+    summary:
+      'Statutory UK GDPR guide and templates for documenting personal data flows, privacy risks, and mitigations in your DPIA submission.',
+    url: 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/',
+  },
+  {
+    id: 'nist-oscal',
+    code: 'NIST OSCAL 1.1.2',
+    title: 'NIST Open Security Controls Assessment Language (OSCAL)',
+    publisher: 'NIST',
+    category: 'Cross-Domain & Standards',
+    summary:
+      'Machine-readable JSON specification used by Aegis CAAT to export sanitized, CDS-ready System Security Plans, Findings, and PoA&M packages.',
+    url: 'https://pages.nist.gov/OSCAL/',
+  },
+  {
+    id: 'govuk-service-manual-sec',
+    code: 'GOV.UK Manual',
+    title: 'GOV.UK Service Manual — Securing Your Information',
+    publisher: 'GOV.UK / GDS',
+    category: 'Cross-Domain & Standards',
+    summary:
+      'Step-by-step service team guidance on threat modelling, security testing, governance sign-off, and continuous risk management.',
+    url: 'https://www.gov.uk/service-manual/technology/securing-your-information',
+  },
+];
+
+export const SUBMISSION_DOCUMENT_GUIDE: SubmissionDocRequirement[] = [
+  {
+    docType: 'HLD / LLD',
+    name: 'High-Level & Low-Level Architecture Design',
+    whenRequired: 'Mandatory for all systems',
+    whatToInclude:
+      'Trust boundaries, network zones, data flows, identity/MFA design (MOD PKI / FIDO2), encryption standards, and hosting topology.',
+    freshnessRule: 'Valid 12 months · Flagged ARCH_DRIFT_STALE immediately after any material architecture change.',
+    guidanceLink: {
+      label: 'NCSC Cyber Security Design Principles',
+      url: 'https://www.ncsc.gov.uk/collection/cyber-security-design-principles',
+      source: 'NCSC',
+    },
+  },
+  {
+    docType: 'ITHC',
+    name: 'CHECK / CREST IT Health Check Report & Remediation Plan',
+    whenRequired: 'Mandatory for all Pre-Live and Live systems',
+    whatToInclude:
+      'Full CHECK Team Leader scope, executive summary, CVSS findings table, and dated closure plan for Critical/High vulnerabilities.',
+    freshnessRule: 'Valid 12 months max (JSP 604 §5.3) · Must be re-scoped after major interconnection or edge changes.',
+    guidanceLink: {
+      label: 'GOV.UK IT Health Check Supporting Guidance',
+      url: 'https://www.gov.uk/government/publications/it-health-check-ithc-supporting-guidance/it-health-check-ithc-supporting-guidance',
+      source: 'GOV.UK',
+    },
+  },
+  {
+    docType: 'DPIA',
+    name: 'Data Protection Impact Assessment',
+    whenRequired: 'Mandatory where personal or personnel data is processed',
+    whatToInclude:
+      'Lawful basis, data categories, retention periods, UK sovereignty hosting details, and DPO review sign-off.',
+    freshnessRule: 'Annual review or upon change to data flows / processing purpose.',
+    guidanceLink: {
+      label: 'ICO DPIA Guidance & Templates',
+      url: 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/',
+      source: 'ICO',
+    },
+  },
+  {
+    docType: 'DR_PLAN',
+    name: 'Business Continuity & Disaster Recovery Plan',
+    whenRequired: 'Mandatory for all operational capabilities',
+    whatToInclude:
+      'RTO/RPO targets, cryptographically immutable backup schedules, and evidence of a live restoration test within the past 90 days.',
+    freshnessRule: 'Restoration test evidence required every 90 days (NCSC CAF D1.b).',
+    guidanceLink: {
+      label: 'NCSC Cyber Assessment Framework (Objective D)',
+      url: 'https://www.ncsc.gov.uk/collection/cyber-assessment-framework',
+      source: 'NCSC',
+    },
+  },
+  {
+    docType: 'SBOM',
+    name: 'Software Bill of Materials (CycloneDX 1.6 / SPDX)',
+    whenRequired: 'Required when DEVSECOPS_PIPELINE Smart Triage tag is active',
+    whatToInclude:
+      'Signed machine-readable inventory of third-party libraries, OS packages, container digests, and open CVE status per release.',
+    freshnessRule: 'Regenerated per production release build (Def Stan 05-138 / ISN 2025/02).',
+    guidanceLink: {
+      label: 'Def Stan 05-138 Issue 4 (GOV.UK)',
+      url: 'https://www.gov.uk/government/publications/cyber-security-for-defence-suppliers-def-stan-05-138-issue-4',
+      source: 'GOV.UK',
+    },
+  },
+  {
+    docType: 'SAFETY_CASE',
+    name: 'Cyber-Physical Safety / Airworthiness Case',
+    whenRequired: 'Required for Tactical Edge, Platform OT, or Aviation capabilities',
+    whatToInclude:
+      'Safety-security hazard analysis demonstrating cyber compromise cannot defeat physical safety interlocks or airworthiness.',
+    freshnessRule: 'Re-validated prior to every major hardware/firmware release.',
+    guidanceLink: {
+      label: 'MAA RA 5890 Cyber Airworthiness (GOV.UK)',
+      url: 'https://www.gov.uk/government/publications/regulatory-article-ra-5890-cyber-security-for-airworthiness-and-air-safety-type-design-and-changes-repairs-to-type-design',
+      source: 'GOV.UK',
+    },
+  },
+  {
+    docType: 'RBC / PoA&M',
+    name: 'Time-Bound Risk Balance Case & Plan of Action',
+    whenRequired: 'Required whenever residual risk, Critical CVEs, or CySOC discrepancies remain open',
+    whatToInclude:
+      'Plain-English operational rationale, documented compensating controls, named remediation owner, and explicit SRO expiry date.',
+    freshnessRule: 'Strict expiry date set by SRO (typically 30–90 days); reverts to active alert if expired.',
+    guidanceLink: {
+      label: 'UK Government Secure by Design Collection',
+      url: 'https://www.gov.uk/government/collections/secure-by-design',
+      source: 'GOV.UK',
+    },
+  },
+  {
+    docType: 'SOA',
+    name: 'Statement of Assurance (SoA) & OSCAL 1.1.2 Package',
+    whenRequired: 'Generated for formal SRO sign-off and renewal gates',
+    whatToInclude:
+      'Assessor-verified posture summary across SbD-P1–P7, inherited platform attestations, active RBCs, and KMS-signed audit hash.',
+    freshnessRule: 'Continuous monitoring with annual SRO renewal or upon major lifecycle gate.',
+    guidanceLink: {
+      label: 'NIST OSCAL 1.1.2 Specification',
+      url: 'https://pages.nist.gov/OSCAL/',
+      source: 'NIST',
+    },
+  },
+];
+
+export const HOW_TO_SUBMIT_STEPS: SubmissionStep[] = [
+  {
+    stepNumber: 1,
+    title: 'Register your capability, inherit platform controls & run Smart Triage',
+    summary:
+      'Start on the Front Door page so Aegis CAAT trims irrelevant controls before you write a single word.',
+    checklist: [
+      'Select your Defence Service Domain (Army, Royal Navy, RAF, Cyber, or Space) and click "Register system".',
+      'Link your Parent Programme / Hosting Platform (e.g. MODCloud Official-Sensitive) to auto-inherit verified controls as INHERITED_VERIFIED.',
+      'Tick all applicable Architectural Smart Triage tags (such as DEVSECOPS_PIPELINE or TACTICAL_EDGE) to automatically mark non-applicable controls AUTO_NOT_APPLICABLE.',
+      'Paste rough architecture or deployment notes so the Delivery Co-Pilot can pre-draft your capability profile.',
+    ],
+    appTarget: 'front-door',
+    appActionLabel: 'Start registration on Front door',
+    policyLinks: [
+      {
+        label: 'UK Government Secure by Design Collection',
+        url: 'https://www.gov.uk/government/collections/secure-by-design',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NCSC 14 Cloud Security Principles',
+        url: 'https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles',
+        source: 'NCSC',
+      },
+    ],
+  },
+  {
+    stepNumber: 2,
+    title: 'Complete the Capability Profile & confirm AI-drafted facts',
+    summary:
+      'Review the 12-field System Profile in the Facilitator Workspace and check classification hygiene.',
+    checklist: [
+      'Use Delivery Co-Pilot on the left pane to draft plain-English descriptions of boundaries, data flows, and users.',
+      'Verify every AUTO-DRAFTED field and click "Confirm" — the Provenance Guard ensures confirmed facts can never be overwritten by AI.',
+      'Ensure zero SECRET or TOP SECRET text is entered (Aegis CAAT is strictly OFFICIAL / OFFICIAL-SENSITIVE).',
+    ],
+    appTarget: 'workspace',
+    appActionLabel: 'Open Facilitator workspace',
+    policyLinks: [
+      {
+        label: 'Government Security Classifications Policy (GSCP)',
+        url: 'https://www.gov.uk/government/publications/government-security-classifications/government-security-classifications-policy-html',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'JSP 740 Acceptable Use Policy',
+        url: 'https://www.gov.uk/government/publications/acceptable-use-policy-jsp-740',
+        source: 'GOV.UK',
+      },
+    ],
+  },
+  {
+    stepNumber: 3,
+    title: 'Upload required assurance evidence & run the AI Pre-Submission Gap Check',
+    summary:
+      'Attach current, signed artefacts in the Evidence Documents tab and catch shortfalls weeks before Assessor review.',
+    checklist: [
+      'Upload every required document listed in the checklist (HLD/LLD, CHECK ITHC, DPIA, DR Plan, and CycloneDX SBOM where applicable).',
+      'Check Dual Staleness badges: replace any document flagged EXPIRED or ARCH_DRIFT_STALE before submission.',
+      'Click "Run AI Pre-Submission Gap Check" to get clause- and page-level gap findings and fix missing or contradictory sections.',
+    ],
+    appTarget: 'workspace',
+    appActionLabel: 'Upload documents & run gap check',
+    policyLinks: [
+      {
+        label: 'IT Health Check (ITHC) Supporting Guidance',
+        url: 'https://www.gov.uk/government/publications/it-health-check-ithc-supporting-guidance/it-health-check-ithc-supporting-guidance',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NCSC CHECK Penetration Testing Scheme',
+        url: 'https://www.ncsc.gov.uk/schemes/check/introduction',
+        source: 'NCSC',
+      },
+      {
+        label: 'ICO DPIA Guidance',
+        url: 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/',
+        source: 'ICO',
+      },
+    ],
+  },
+  {
+    stepNumber: 4,
+    title: 'Answer scoped controls, delegate specialist items & resolve CySOC alerts',
+    summary:
+      'Work through only the remaining non-inherited controls and link each claim to objective evidence.',
+    checklist: [
+      'Filter the 10-Domain Control list to unanswered or flagged controls and link uploaded documents to each answer.',
+      'Delegate niche technical controls (e.g. cryptography, supply-chain SBOMs, or logging) directly to named SMEs.',
+      'Inspect any red CySOC / Tenable telemetry contradictions: either remediate the live finding or prepare a time-bound Risk Balance Case (RBC) with compensating controls.',
+    ],
+    appTarget: 'workspace',
+    appActionLabel: 'Review scoped controls',
+    policyLinks: [
+      {
+        label: 'NCSC Cyber Assessment Framework (CAF)',
+        url: 'https://www.ncsc.gov.uk/collection/cyber-assessment-framework',
+        source: 'NCSC',
+      },
+      {
+        label: 'Def Stan 05-138 Issue 4 (Defence Suppliers)',
+        url: 'https://www.gov.uk/government/publications/cyber-security-for-defence-suppliers-def-stan-05-138-issue-4',
+        source: 'GOV.UK',
+      },
+    ],
+  },
+  {
+    stepNumber: 5,
+    title: 'Submit frozen snapshot, close 1LA/2LA Remediation Pack & obtain SRO sign-off',
+    summary:
+      'Freeze an immutable revision for independent 1LA/2LA audit, resolve any dispatched tasks, and record SRO sign-off.',
+    checklist: [
+      'Click "Submit for 1LA/2LA Assessment" to freeze an immutable Submission Snapshot (your workspace remains free for revision N+1 drafting).',
+      '1LA/2LA Assessors verify evidence in the Assessor Workbench and dispatch any remaining gaps straight into your Remediation Inbox.',
+      'Once verified (or governed by a time-bound RBC), the SRO signs the Statement of Assurance (SoA) in the Executive Portfolio — recorded in the SHA-256 hash-chained audit ledger.',
+      'If promoting to a higher classification domain, export the sanitized NIST OSCAL 1.1.2 package from the top bar.',
+    ],
+    appTarget: 'assessor',
+    appActionLabel: 'Inspect Assessor workbench',
+    policyLinks: [
+      {
+        label: 'GOV.UK Service Manual — Securing Your Information',
+        url: 'https://www.gov.uk/service-manual/technology/securing-your-information',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NIST OSCAL 1.1.2 Specification',
+        url: 'https://pages.nist.gov/OSCAL/',
+        source: 'NIST',
+      },
+    ],
+  },
 ];
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
@@ -274,11 +740,83 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    id: 'faq-how-to-fill-submission',
+    category: 'How to Submit',
+    question: 'How do I fill in and submit a complete assurance dossier step by step?',
+    answer:
+      'Follow the 5-step walkthrough above: (1) Register your system from the Front Door, attach any Parent Programme for automatic control inheritance, and tick your Architectural Smart Triage tags; (2) Complete and confirm all 12 Capability Profile fields in the Facilitator Workspace; (3) Upload your core evidence documents (HLD/LLD, CHECK ITHC, DPIA, DR Plan, and SBOM if DevSecOps) and run the AI Pre-Submission Gap Check; (4) Complete remaining non-inherited controls, delegate specialist items to SMEs, and address any red CySOC telemetry discrepancies; (5) Click "Submit for 1LA/2LA Assessment" to freeze an immutable snapshot for Assessor review and SRO Statement of Assurance sign-off.',
+    policyLinks: [
+      {
+        label: 'UK Government Secure by Design Collection',
+        url: 'https://www.gov.uk/government/collections/secure-by-design',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'GOV.UK Service Manual — Securing Your Information',
+        url: 'https://www.gov.uk/service-manual/technology/securing-your-information',
+        source: 'GOV.UK',
+      },
+    ],
+    relatedAction: { label: 'Open Facilitator workspace', target: 'workspace' },
+  },
+  {
+    id: 'faq-required-documents-policies',
+    category: 'How to Submit',
+    question: 'Which mandatory documents and UK MOD policies apply to my assurance submission?',
+    answer:
+      'Every UK MOD capability is governed by JSP 440 Leaflet 5C (Secure by Design), JSP 604 (Defence Networks Governance), Government Security Classifications Policy, and NCSC CAF. Supplier-built capabilities also align with Def Stan 05-138 Issue 4 and the MOD Cyber Security Model (plus MAA RA 5890 for aviation). At minimum, your Evidence Vault should include a current HLD/LLD, a CHECK/CREST IT Health Check (< 12 months old), a DPIA where personal data is handled, a Disaster Recovery Plan with 90-day restore test evidence, a CycloneDX SBOM for DevSecOps pipelines, and a signed Risk Balance Case for any residual risks.',
+    policyLinks: [
+      {
+        label: 'Def Stan 05-138 Issue 4 (Defence Suppliers)',
+        url: 'https://www.gov.uk/government/publications/cyber-security-for-defence-suppliers-def-stan-05-138-issue-4',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'IT Health Check (ITHC) Supporting Guidance',
+        url: 'https://www.gov.uk/government/publications/it-health-check-ithc-supporting-guidance/it-health-check-ithc-supporting-guidance',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NCSC Cyber Assessment Framework (CAF)',
+        url: 'https://www.ncsc.gov.uk/collection/cyber-assessment-framework',
+        source: 'NCSC',
+      },
+    ],
+    relatedAction: { label: 'Check evidence documents in workspace', target: 'workspace' },
+  },
+  {
+    id: 'faq-pass-first-time',
+    category: 'How to Submit',
+    question: 'What makes a submission pass 1LA / 2LA Assessor review on the first attempt?',
+    answer:
+      'First-time approvals share four habits: (1) Every claimed COMPLIANT control cites a specific uploaded document page or section rather than generic prose; (2) Zero EXPIRED or ARCH_DRIFT_STALE documents remain in the vault; (3) The Delivery Team runs the AI Pre-Submission Gap Check to spot contradictions against live CySOC/Tenable alerts before freezing the snapshot; and (4) Any Critical CVE or unmitigated legacy gap is transparently paired with a draft time-bound Risk Balance Case naming compensating controls and a closure date.',
+    policyLinks: [
+      {
+        label: 'MOD Secure by Design Problem Book (Dstl)',
+        url: 'https://www.gov.uk/government/publications/secure-by-design-problem-book',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NCSC Cyber Security Design Principles',
+        url: 'https://www.ncsc.gov.uk/collection/cyber-security-design-principles',
+        source: 'NCSC',
+      },
+    ],
+    relatedAction: { label: 'View Assessor workbench', target: 'assessor' },
+  },
+  {
     id: 'faq-register-system',
     category: 'Getting Started',
     question: 'How do I register a new capability or system without filling in 108 blank controls?',
     answer:
       'Select your Defence Service Domain on the Front Door page and click "Register system". Choose an existing Parent Programme (for example MODCloud Official-Sensitive or Type 26 Fleet Infrastructure) to automatically inherit verified platform controls, then tick the Architectural Smart Triage tags that match your design. Aegis CAAT automatically marks irrelevant controls as AUTO_NOT_APPLICABLE and opens the Facilitator Workspace ready for AI-assisted drafting.',
+    policyLinks: [
+      {
+        label: 'UK Government Secure by Design Collection',
+        url: 'https://www.gov.uk/government/collections/secure-by-design',
+        source: 'GOV.UK',
+      },
+    ],
     relatedAction: { label: 'Go to Front door registration', target: 'front-door' },
   },
   {
@@ -287,6 +825,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'How does Programme Inheritance work when my team runs multiple systems?',
     answer:
       'When systems share a parent hosting platform or programme with an active Statement of Assurance, common infrastructure controls (physical security, sovereign cloud boundaries, baseline IAM, and logging) inherit automatically as INHERITED_VERIFIED. You only answer and upload evidence for controls unique to your application layer. If the parent programme SoA expires, inherited controls automatically flip to INHERITED_STALE so nothing slips past unnoticed.',
+    policyLinks: [
+      {
+        label: 'NCSC 14 Cloud Security Principles',
+        url: 'https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles',
+        source: 'NCSC',
+      },
+    ],
     relatedAction: { label: 'Open Facilitator workspace', target: 'workspace' },
   },
   {
@@ -303,6 +848,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'How do SROs and Command Leaders use the TLB vs. Secure by Design Spider Diagram?',
     answer:
       'On the Executive Portfolio page, the interactive 7-axis Spider Diagram maps all 7 JSP 440 SbD Principles (SbD-P1 to SbD-P7) against the 4.0/5.0 target ring. Level 1 displays the Whole-Defence mean overlaid with toggleable Top Level Budgets (Army Command, Navy Command, Air Command, UK Strategic Command, DE&S / Defence Digital). Clicking any TLB drills into Level 2 (all projects in that Command), and clicking a project opens Level 3 comparing that single capability against its parent TLB average and highlighting CySOC discrepancy axes in red.',
+    policyLinks: [
+      {
+        label: 'UK Government Secure by Design Collection',
+        url: 'https://www.gov.uk/government/collections/secure-by-design',
+        source: 'GOV.UK',
+      },
+    ],
     relatedAction: { label: 'Open TLB spider diagram', target: 'dashboard' },
   },
   {
@@ -319,6 +871,18 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Why is an uploaded HLD or ITHC marked "Arch-Drift Stale" even though it has not expired?',
     answer:
       'Aegis CAAT runs a Dual Staleness engine. Even if a document is within its calendar validity window (for example, an ITHC less than 12 months old), it is automatically flagged ARCH_DRIFT_STALE if the system recorded a material architecture change after the document was issued. Upload an updated artefact or addendum in the Evidence Vault to restore CURRENT status.',
+    policyLinks: [
+      {
+        label: 'IT Health Check (ITHC) Supporting Guidance',
+        url: 'https://www.gov.uk/government/publications/it-health-check-ithc-supporting-guidance/it-health-check-ithc-supporting-guidance',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NCSC CHECK Penetration Testing Scheme',
+        url: 'https://www.ncsc.gov.uk/schemes/check/introduction',
+        source: 'NCSC',
+      },
+    ],
     relatedAction: { label: 'Check evidence freshness', target: 'workspace' },
   },
   {
@@ -350,6 +914,18 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'What security classification can I enter into Aegis CAAT, and how does SECRET transfer work?',
     answer:
       'This platform is strictly scoped to OFFICIAL and OFFICIAL-SENSITIVE (UK Eyes Only) data hosted in sovereign UK GCP (europe-west2, London). Never enter SECRET or TOP SECRET information — a built-in Classification Hygiene Gate automatically blocks prohibited markings with HTTP 422. For capabilities needing Low-to-High transfer, use the top-bar "OSCAL 1.1.2" export to generate a sanitized, quarantine-checked NIST OSCAL package ready for Cross-Domain Solution (CDS) review.',
+    policyLinks: [
+      {
+        label: 'Government Security Classifications Policy (GSCP)',
+        url: 'https://www.gov.uk/government/publications/government-security-classifications/government-security-classifications-policy-html',
+        source: 'GOV.UK',
+      },
+      {
+        label: 'NIST OSCAL 1.1.2 Specification',
+        url: 'https://pages.nist.gov/OSCAL/',
+        source: 'NIST',
+      },
+    ],
   },
   {
     id: 'faq-sro-chatbot',
@@ -364,6 +940,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Getting Started',
     question: 'How are changes to the Aegis CAAT System Design Document (SDD) tracked?',
     answer:
-      'Aegis CAAT follows a Docs-as-Code workflow in Git. Every architectural evolution (such as v1.1.0 GOV.UK Design System, v1.2.0 TLB Spider Diagrams, and v1.4.0 Front Door Glossary & FAQ) is captured in docs/SYSTEM_DESIGN.md alongside an immutable Architecture Decision Record (ADR) and a semantic release tag (sdd-v1.x.y).',
+      'Aegis CAAT follows a Docs-as-Code workflow in Git. Every architectural evolution (v1.1.0 GOV.UK Design System, v1.2.0 TLB Spider Diagrams, v1.4.0 Front Door Glossary & FAQ, and v1.5.0 Policy Links & Submission Guide) is captured in docs/SYSTEM_DESIGN.md alongside an immutable Architecture Decision Record (ADR) and a semantic release tag (sdd-v1.x.y).',
   },
 ];

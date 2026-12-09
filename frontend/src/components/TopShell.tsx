@@ -146,7 +146,7 @@ export function TopShell({
             })}
           </div>
           <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-[#505a5f] shrink-0">
-            <span>SDD v1.4.0</span>
+            <span>SDD v1.5.0</span>
             <span>·</span>
             <span>GCP {gcpLocation}</span>
             <span>·</span>

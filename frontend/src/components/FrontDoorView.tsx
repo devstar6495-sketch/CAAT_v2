@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { BRANCH_CONFIGS, BRANCH_ORDER } from '../domain/branches';
-import { FAQ_ITEMS, GLOSSARY_ENTRIES } from '../data/guidance';
+import { ASSURANCE_POLICY_LINKS, FAQ_ITEMS, GLOSSARY_ENTRIES } from '../data/guidance';
 import type {
   BootstrapPayload,
   BranchId,
@@ -434,29 +434,54 @@ export function FrontDoorView({
               <ArrowRight className="w-5 h-5 text-[#1d70b8] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
             </a>
 
-            <a
-              href="#faq"
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenGuidance('faq');
-              }}
-              className="group bg-[#f3f2f1] hover:bg-white border border-[#b1b4b6] border-l-4 border-l-[#00703c] p-5 flex items-start justify-between gap-4 transition-colors"
-            >
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-[#00703c] shrink-0" />
-                  <span className="govuk-tag govuk-tag--green">{FAQ_ITEMS.length} questions</span>
+            <div className="bg-[#f3f2f1] hover:bg-white border border-[#b1b4b6] border-l-4 border-l-[#00703c] p-5 flex flex-col justify-between gap-3 transition-colors">
+              <a
+                href="#faq"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenGuidance('faq');
+                }}
+                className="group flex items-start justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <HelpCircle className="w-4 h-4 text-[#00703c] shrink-0" />
+                    <span className="govuk-tag govuk-tag--green">{FAQ_ITEMS.length} questions</span>
+                    <span className="govuk-tag govuk-tag--blue">{ASSURANCE_POLICY_LINKS.length} policy links</span>
+                  </div>
+                  <div className="text-lg font-bold text-[#1d70b8] group-hover:text-[#003078] underline underline-offset-4 decoration-2">
+                    Frequently asked questions, policies &amp; submission guide
+                  </div>
+                  <p className="text-sm text-[#0b0c0c] leading-relaxed">
+                    Answers on Programme Inheritance, TLB Spider Diagrams, and CySOC blindspots — plus a 5-step guide on
+                    how to fill in a submission and links to applicable UK MOD, GOV.UK, and NCSC policies.
+                  </p>
                 </div>
-                <div className="text-lg font-bold text-[#1d70b8] group-hover:text-[#003078] underline underline-offset-4 decoration-2">
-                  Frequently asked questions (FAQ)
-                </div>
-                <p className="text-sm text-[#0b0c0c] leading-relaxed">
-                  Practical answers on registering capabilities, Programme Inheritance, TLB Spider Diagrams, clearing
-                  CySOC blindspots, Separation of Duties, and classification rules.
-                </p>
+                <ArrowRight className="w-5 h-5 text-[#1d70b8] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+              <div className="pt-2 border-t border-[#b1b4b6]/70 flex flex-wrap items-center gap-4 text-xs font-bold">
+                <a
+                  href="#how-to-submit"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenGuidance('how-to-submit');
+                  }}
+                  className="text-[#1d70b8] hover:text-[#003078] underline underline-offset-2"
+                >
+                  How to fill in a submission (5 steps)
+                </a>
+                <a
+                  href="#policies-and-documents"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenGuidance('policies-and-documents');
+                  }}
+                  className="text-[#1d70b8] hover:text-[#003078] underline underline-offset-2"
+                >
+                  Applicable policies &amp; required documents
+                </a>
               </div>
-              <ArrowRight className="w-5 h-5 text-[#1d70b8] shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
-            </a>
+            </div>
           </div>
         </section>
       </div>
