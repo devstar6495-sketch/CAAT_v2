@@ -20,14 +20,22 @@ import { SroAdvisorDrawer } from './components/SroAdvisorDrawer';
 import { SroSignOffModal } from './components/SroSignOffModal';
 import { TopShell, type ActiveTab } from './components/TopShell';
 
+const GUIDANCE_HASHES = new Set<GuidanceSection>([
+  'glossary',
+  'faq',
+  'how-to-submit',
+  'policies-and-documents',
+]);
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
-    const hash = window.location.hash.replace('#', '');
-    return hash === 'glossary' || hash === 'faq' ? 'guidance' : 'dashboard';
+    const hash = window.location.hash.replace('#', '') as GuidanceSection;
+    return GUIDANCE_HASHES.has(hash) ? 'guidance' : 'dashboard';
   });
-  const [guidanceSection, setGuidanceSection] = useState<GuidanceSection>(() =>
-    window.location.hash === '#faq' ? 'faq' : 'glossary'
-  );
+  const [guidanceSection, setGuidanceSection] = useState<GuidanceSection>(() => {
+    const hash = window.location.hash.replace('#', '') as GuidanceSection;
+    return GUIDANCE_HASHES.has(hash) ? hash : 'glossary';
+  });
   const [guidanceScrollNonce, setGuidanceScrollNonce] = useState(0);
   const [personaId, setPersonaId] = useState<string>('usr-vance');
   const [health, setHealth] = useState({ gcp_location: 'europe-west2', vertex_model: 'gemini-3.5-flash' });
@@ -100,7 +108,8 @@ export default function App() {
 
   const handleSelectTab = useCallback((tab: ActiveTab) => {
     setActiveTab(tab);
-    if (tab !== 'guidance' && (window.location.hash === '#glossary' || window.location.hash === '#faq')) {
+    const hash = window.location.hash.replace('#', '') as GuidanceSection;
+    if (tab !== 'guidance' && GUIDANCE_HASHES.has(hash)) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }, []);
@@ -261,6 +270,7 @@ export default function App() {
           <GuidanceView
             initialSection={guidanceSection}
             scrollNonce={guidanceScrollNonce}
+            policyExcerpts={bootstrap.policy_excerpts}
             onBackToFrontDoor={() => handleSelectTab('front-door')}
             onNavigateTab={handleSelectTab}
           />
